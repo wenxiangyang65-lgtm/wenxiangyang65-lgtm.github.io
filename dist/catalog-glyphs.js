@@ -2,8 +2,11 @@
 window.initializeCatalogGlyphs = function (reduced) {
   const catalog = document.querySelector('#catalog');
   const cover = catalog.querySelector('.catalog-letter-cover');
+  const index = catalog.querySelector('#catalog-index');
   const typeset = catalog.querySelector('.catalog-typeset');
-  const rows = [...typeset.querySelectorAll('h3, .catalog-category-label')];
+  const headingRows = [...typeset.querySelectorAll('h3, .catalog-selected-works span')];
+  const rows = [...headingRows, ...typeset.querySelectorAll('.catalog-category-label')];
+  const rowOrder = index => Math.max(0, index - headingRows.length + 1);
   const art = cover.querySelector('.catalog-letter-art');
   const canvas = art.querySelector('canvas');
   const compose = art.querySelector('.catalog-compose');
@@ -280,6 +283,7 @@ window.initializeCatalogGlyphs = function (reduced) {
       mask.width = Math.ceil(bounds.width) + 4;
       mask.height = Math.ceil(bounds.height) + 4;
       ink.font = font;
+      ink.letterSpacing = style.letterSpacing === 'normal' ? '0px' : style.letterSpacing;
       ink.fillStyle = '#000';
       ink.textBaseline = 'middle';
       const mid = mask.height / 2;
@@ -295,7 +299,7 @@ window.initializeCatalogGlyphs = function (reduced) {
       for (let y = 1; y < mask.height; y += step) {
         for (let x = 1; x < mask.width; x += step) {
           if (pixels[(y * mask.width + x) * 4 + 3] < 115) continue;
-          points.push({x: bounds.left - frame.left + x - 2, y: bounds.top - frame.top + y - 2, row: index});
+          points.push({x: bounds.left - frame.left + x - 2, y: bounds.top - frame.top + y - 2, row: rowOrder(index)});
         }
       }
     });
@@ -316,7 +320,7 @@ window.initializeCatalogGlyphs = function (reduced) {
     if (!flights.length) return;
     if (transfer !== lastTransfer) {
       rows.forEach((row, i) => {
-        const inkAmount = unit((transfer - .67 - i * .029) / .145);
+        const inkAmount = unit((transfer - .67 - rowOrder(i) * .029) / .145);
         row.style.setProperty('--catalog-row-ink', inkAmount.toFixed(3));
       });
       lastTransfer = transfer;
@@ -350,7 +354,9 @@ window.initializeCatalogGlyphs = function (reduced) {
     if (!width || !dots.length) return;
     const rect = cover.getBoundingClientRect();
     const settled = progress * (2 - progress);
-    const landing = typeset.getBoundingClientRect().top - rect.top - Math.min(86, innerHeight * .12);
+    const typesetLanding = typeset.getBoundingClientRect().top - rect.top - Math.min(86, innerHeight * .12);
+    const indexLanding = index.getBoundingClientRect().top - rect.top - 16;
+    const landing = Math.min(typesetLanding, indexLanding);
     const transfer = reduced.matches ? 1 : unit((-rect.top - 12) / Math.max(100, landing - 12));
     drawTransfer(transfer, settled);
     if (rect.bottom <= 0 || rect.top > innerHeight || !rect.height) {
@@ -481,7 +487,6 @@ window.initializeCatalogGlyphs = function (reduced) {
     if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
     directoryScroll?.abort();
-    const index = document.getElementById('catalog-index');
     const route = '#' + index.id;
     if (location.hash === '#resume') location.hash = route;
     else if (location.hash !== route) history.pushState(history.state, '', route);

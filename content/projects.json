@@ -682,6 +682,43 @@
     ]
   },
   {
+    "n": 14,
+    "slug": "mr-chen",
+    "title": "陈先生 · 向全网亮剑",
+    "label": "陈先生·向全网亮剑",
+    "year": 2026,
+    "description": "以铸剑喻初心，以万剑喻众心。陈先生《剑成·亮剑》AI影像与视觉设计作品集。",
+    "entry": "projects/mr-chen/index.html",
+    "template": "sleeve",
+    "cover": "assets/disc-mr-chen.webp",
+    "category": "品牌影像",
+    "films": [
+      {
+        "label": "1080P 高清成片",
+        "src": "projects/mr-chen/assets/film.mp4",
+        "poster": "projects/mr-chen/assets/p77.webp"
+      }
+    ],
+    "catalogItems": [
+      {
+        "id": "mr-chen",
+        "title": "陈先生 · 剑成与亮剑",
+        "group": "film",
+        "summary": "以铸剑和万剑响应，呈现初心与信任。",
+        "tags": [
+          "创意概念",
+          "美术风格",
+          "AIGC"
+        ],
+        "year": "2026",
+        "image": "assets/disc-mr-chen.webp",
+        "entry": "projects/mr-chen/index.html",
+        "featured": false,
+        "filmFirst": true
+      }
+    ]
+  },
+  {
     "n": 9,
     "slug": "churuixue",
     "title": "初瑞雪 · 逆境中开花",
@@ -897,43 +934,6 @@
         "image": "assets/disc-xinxuan-campaign-hero.webp",
         "entry": "projects/xinxuan-campaign/index.html",
         "featured": false
-      }
-    ]
-  },
-  {
-    "n": 14,
-    "slug": "mr-chen",
-    "title": "陈先生 · 向全网亮剑",
-    "label": "陈先生·向全网亮剑",
-    "year": 2026,
-    "description": "以铸剑喻初心，以万剑喻众心。陈先生《剑成·亮剑》AI影像与视觉设计作品集。",
-    "entry": "projects/mr-chen/index.html",
-    "template": "sleeve",
-    "cover": "assets/disc-mr-chen.webp",
-    "category": "品牌影像",
-    "films": [
-      {
-        "label": "1080P 高清成片",
-        "src": "projects/mr-chen/assets/film.mp4",
-        "poster": "projects/mr-chen/assets/p77.webp"
-      }
-    ],
-    "catalogItems": [
-      {
-        "id": "mr-chen",
-        "title": "陈先生 · 剑成与亮剑",
-        "group": "film",
-        "summary": "以铸剑和万剑响应，呈现初心与信任。",
-        "tags": [
-          "创意概念",
-          "美术风格",
-          "AIGC"
-        ],
-        "year": "2026",
-        "image": "assets/disc-mr-chen.webp",
-        "entry": "projects/mr-chen/index.html",
-        "featured": false,
-        "filmFirst": true
       }
     ]
   },

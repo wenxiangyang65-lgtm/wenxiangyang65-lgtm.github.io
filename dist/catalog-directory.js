@@ -2,7 +2,7 @@
 window.createPortfolioDirectory = function ({projects, filmPreview, reduced, restoreProjectGallery}) {
   const groups = [
     {id: 'integrated', name: '品牌整合与营销设计'},
-    {id: 'film', name: '品牌影像与内容设计'},
+    {id: 'film', name: '品牌营销与内容设计'},
     {id: 'operations', name: '运营视觉与节点传播'},
     {id: 'ip', name: '品牌 IP 与三维设计'},
     {id: 'explore', name: '个人设计探索'}
@@ -202,6 +202,9 @@ window.createPortfolioDirectory = function ({projects, filmPreview, reduced, res
     const label = document.createElement('span');
     label.className = 'catalog-category-label';
     label.setAttribute('aria-hidden', 'true');
+    const ordinal = document.createElement('span');
+    ordinal.className = 'catalog-category-number';
+    label.append(ordinal);
     Array.from(labelText).forEach((character, position) => {
       if (character === ' ') {
         label.append(character);
@@ -224,7 +227,7 @@ window.createPortfolioDirectory = function ({projects, filmPreview, reduced, res
         fragment.style.setProperty('--code-angle', `${Math.round(Math.random() * 36 - 18)}deg`);
         letter.append(fragment);
       });
-      label.append(letter);
+      (position < 2 ? ordinal : label).append(letter);
     });
     const bits = document.createElement('span');
     bits.className = 'catalog-category-bits';
