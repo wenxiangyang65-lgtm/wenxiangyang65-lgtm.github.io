@@ -55,6 +55,11 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outlin
 .motion-picker button[aria-pressed="true"] { color: var(--fg); box-shadow: inset 0 -2px var(--accent); }
 .motion-toggle { text-decoration: underline; text-underline-offset: 4px; }
 .motion-controls .single-caption { padding: 0; }
+.motion-gallery h2 { margin-bottom:12px; font-size:14px; font-weight:550; }
+.motion-gallery-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px; }
+.motion-gallery-grid .motion-frame { width:100%; max-width:none; }
+.motion-gallery-grid video { border-radius:6px; }
+.motion-gallery-grid figcaption { padding-top:5px; }
 
 .case-brief {
   display: grid;
@@ -101,4 +106,5 @@ figcaption { padding-top: 7px; }
   .case-header { display: block; }
   .case-header p { margin-top: 4px; }
   .motion-picker { gap: 0 12px; }
+  .motion-gallery-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
 }

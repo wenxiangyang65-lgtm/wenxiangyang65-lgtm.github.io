@@ -84,6 +84,25 @@
     }
   }
 
+  const galleryVideos = document.querySelectorAll('.motion-gallery video');
+  if (galleryVideos.length && !staticPreview && !reduced.matches && 'IntersectionObserver' in window) {
+    const automatic = new WeakSet();
+    const pausedOffscreen = new WeakSet();
+    const observer = new IntersectionObserver(entries => {
+      for (const {target: video, isIntersecting} of entries) {
+        if (isIntersecting && !reduced.matches && (!automatic.has(video) || pausedOffscreen.has(video))) {
+          automatic.add(video);
+          pausedOffscreen.delete(video);
+          video.play().catch(() => {});
+        } else if (!isIntersecting && !video.paused) {
+          pausedOffscreen.add(video);
+          video.pause();
+        }
+      }
+    }, {threshold: 0.25});
+    galleryVideos.forEach(video => observer.observe(video));
+  }
+
   document.addEventListener('click', event => {
     const button = event.target.closest('[data-zoom]');
     if (!button) return;

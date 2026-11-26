@@ -153,6 +153,7 @@
 }
 .catalog-index {
   --directory-unit: clamp(.57px, calc(100vw / 1536), 1px);
+  --directory-type-scale: .7;
   --catalog-type: 'Catalog MiSans', 'Helvetica Neue', 'PingFang SC', sans-serif;
   display: grid;
   place-items: center;
@@ -174,7 +175,7 @@
   align-items: center;
   margin-inline-start: calc(164 * var(--directory-unit));
   font-family: 'Catalog Figures', var(--catalog-type);
-  font-size: calc(51 * var(--directory-unit));
+  font-size: calc(51 * var(--directory-unit) * var(--directory-type-scale));
   font-weight: 200;
   line-height: calc(56 * var(--directory-unit));
   transform: translateY(calc(-5 * var(--directory-unit)));
@@ -183,13 +184,13 @@
 .catalog-typeset h3 {
   margin: 0 0 0 calc(505 * var(--directory-unit));
   font-family: 'Catalog Han', var(--catalog-type);
-  font-size: calc(56 * var(--directory-unit));
+  font-size: calc(56 * var(--directory-unit) * var(--directory-type-scale));
   font-weight: 200;
   line-height: calc(56 * var(--directory-unit));
 }
 .catalog-selected-works {
   margin: calc(-12 * var(--directory-unit)) 0 calc(6 * var(--directory-unit));
-  font-size: calc(55 * var(--directory-unit));
+  font-size: calc(55 * var(--directory-unit) * var(--directory-type-scale));
   font-weight: 200;
   line-height: calc(46 * var(--directory-unit));
   letter-spacing: .075em;
@@ -213,7 +214,7 @@
   background: transparent;
   color: inherit;
   font: inherit;
-  font-size: calc(50 * var(--directory-unit));
+  font-size: calc(50 * var(--directory-unit) * var(--directory-type-scale));
   line-height: 1;
   white-space: nowrap;
   text-align: left;

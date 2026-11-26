@@ -254,28 +254,28 @@
   },
   {
     "n": 17,
-    "slug": "operations-new-car",
-    "title": "天猫汽车 · 超新月刊",
-    "label": "天猫汽车 · 超新月刊",
+    "slug": "operations-top-talk",
+    "title": "天猫家享生活 · 双 11 Top Talk",
+    "label": "天猫家享生活 · 双 11 Top Talk",
     "year": 2025,
-    "description": "用月刊建立阅读秩序，让商品动态成为每一期的焦点。",
-    "entry": "projects/operations-new-car/index.html",
+    "description": "围绕双 11 私享会制作超宽屏动态主视觉，以环形装置串联家居场景与品牌亮相。",
+    "entry": "projects/operations-top-talk/index.html",
     "template": "sleeve",
-    "cover": "assets/catalog/operations-covers/02-new-car.webp",
+    "cover": "assets/catalog/operations-covers/02-top-talk.webp",
     "category": "运营视觉",
     "catalogItems": [
       {
-        "id": "new-car",
-        "title": "天猫汽车 · 超新月刊",
+        "id": "top-talk",
+        "title": "天猫家享生活 · 双 11 Top Talk",
         "group": "operations",
-        "summary": "用月刊建立阅读秩序，让商品动态成为每一期的焦点。",
+        "summary": "围绕双 11 私享会制作超宽屏动态主视觉，以环形装置串联家居场景与品牌亮相。",
         "tags": [
-          "系列海报",
-          "动态流程"
+          "动态主视觉",
+          "超宽大屏"
         ],
         "year": "2025",
-        "image": "assets/catalog/operations-covers/02-new-car.webp",
-        "entry": "projects/operations-new-car/index.html",
+        "image": "assets/catalog/operations-covers/02-top-talk.webp",
+        "entry": "projects/operations-top-talk/index.html",
         "featured": false,
         "filmFirst": false,
         "imageFocus": [

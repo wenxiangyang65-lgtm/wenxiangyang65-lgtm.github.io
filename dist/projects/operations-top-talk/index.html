@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN" style="--bg:#17120e;--fg:#f2e4ca;--muted:#c4ad8c;--accent:#efbf76">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#17120e">
+  <meta name="description" content="2025 天猫家享生活双 11 私享会的超宽屏动态主视觉和 Top Talk 标志扫光动效。">
+  <title>天猫家享生活 · 双 11 Top Talk</title>
+  <link rel="stylesheet" href="../../operations-case.css">
+  <script src="../../operations-case.js" defer></script>
+  <script src="../../project-navigation.js" defer></script>
+  <script src="../../desktop-preview.js" defer></script>
+  <style>
+    .top-talk video { display:block; width:100%; height:auto; aspect-ratio:26/5; background:#090704; border-radius:7px; }
+    .top-talk .case-cover figcaption { text-align:left; }
+    .top-talk .case-brief { margin-bottom:clamp(24px,4vw,52px); }
+    .top-talk .case-section { margin-top:clamp(24px,4vw,48px); }
+    .top-talk .case-gallery { --columns:3; }
+    .top-talk .artwork img { border-radius:5px; }
+  </style>
+</head>
+<body>
+  <main class="case-page top-talk">
+    <header class="case-header">
+      <h1>天猫家享生活 · 双 11 Top Talk</h1>
+      <p>双 11 私享会 · 2025</p>
+    </header>
+    <figure class="case-cover" id="motion">
+      <video src="assets/main.mp4" poster="assets/main.webp" width="3120" height="600" controls playsinline preload="none" aria-label="双 11 私享会动态主视觉"></video>
+      <figcaption>超宽主屏动态主视觉</figcaption>
+    </figure>
+    <dl class="case-brief" aria-label="项目简介">
+      <div><dt>项目内容</dt><dd>为天猫家享生活双 11 私享会制作超宽大屏主视觉与标志动效。</dd></div>
+      <div><dt>视觉设计</dt><dd>两翼保留活动信息，中屏以金色环形装置贯穿家居场景，最终汇聚为 Top Talk 标志。</dd></div>
+    </dl>
+    <section class="case-section">
+      <h2>主视觉场景</h2>
+      <div class="case-grid case-gallery">
+        <figure class="case-art">
+          <button class="artwork" type="button" data-zoom="assets/lounge.webp" data-label="日光客厅" aria-label="放大：日光客厅">
+            <img src="assets/lounge.webp" alt="带金色光环的日光客厅" width="1110" height="368" loading="lazy" decoding="async">
+          </button>
+          <figcaption>日光客厅</figcaption>
+        </figure>
+        <figure class="case-art">
+          <button class="artwork" type="button" data-zoom="assets/sofa.webp" data-label="暖调会客空间" aria-label="放大：暖调会客空间">
+            <img src="assets/sofa.webp" alt="环形装置围绕沙发的暖调会客空间" width="1110" height="368" loading="lazy" decoding="async">
+          </button>
+          <figcaption>暖调会客空间</figcaption>
+        </figure>
+        <figure class="case-art">
+          <button class="artwork" type="button" data-zoom="assets/cafe.webp" data-label="咖啡吧台" aria-label="放大：咖啡吧台">
+            <img src="assets/cafe.webp" alt="金色环形台面与咖啡吧台" width="1110" height="368" loading="lazy" decoding="async">
+          </button>
+          <figcaption>咖啡吧台</figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="case-section">
+      <h2>Top Talk 标志扫光</h2>
+      <video src="assets/logo.mp4" poster="assets/logo.webp" width="3120" height="600" controls playsinline preload="none" aria-label="Top Talk 标志扫光动效"></video>
+    </section>
+  </main>
+  <dialog class="art-dialog" aria-label="查看作品大图">
+    <div class="dialog-toolbar">
+      <span id="art-title">作品大图</span>
+      <div>
+        <button id="art-zoom" type="button" aria-pressed="false">放大细节</button>
+        <button id="art-close" type="button" autofocus>关闭</button>
+      </div>
+    </div>
+    <div class="dialog-stage"><img id="art-image" alt=""></div>
+  </dialog>
+</body>
+</html>

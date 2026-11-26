@@ -125,7 +125,7 @@ body > footer[aria-label="网站备案信息"] {
 #main #film .reel-foot small,
 #main #screen-l1 .screen-orientation-copy dd,
 #main #screen-l1 .screen-orientation .shot figcaption,
-#main :is(.list-pair-notes, .product-screen-caption p) {
+#main .product-screen-caption p {
   color: var(--type-caption-color);
   font-size: var(--type-caption);
   line-height: 1.55;
@@ -216,6 +216,9 @@ body > footer[aria-label="网站备案信息"] {
   padding: clamp(15px, 2.5vw, 34px);
   border-radius: 12px;
   color: var(--type-secondary-color);
+  font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  font-weight: 400;
+  font-synthesis: none;
 }
 
 .overview-business,
@@ -225,7 +228,23 @@ body > footer[aria-label="网站备案信息"] {
 }
 
 .overview-business { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-.overview-method { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.source-overview .overview-method-board {
+  overflow-x: auto;
+  padding-block: 0;
+}
+
+.overview-method-content {
+  display: grid;
+  align-content: center;
+  min-width: 840px;
+  aspect-ratio: 1.93;
+}
+
+.overview-method {
+  grid-template-columns: minmax(0, 1fr) minmax(0, .9fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(30px, 5cqw, 88px);
+}
 
 .overview-card {
   min-width: 0;
@@ -323,8 +342,7 @@ body > footer[aria-label="网站备案信息"] {
   position: relative;
   display: grid;
   place-content: center;
-  width: min(100%, 220px);
-  min-height: 171px;
+  width: min(100%, clamp(155px, 21cqw, 280px));
   aspect-ratio: 1;
   border-radius: 50%;
   padding: 12px;
@@ -359,9 +377,6 @@ body > footer[aria-label="网站备案信息"] {
 }
 
 @media (max-width: 760px) {
-  .overview-method { grid-template-columns: 1fr; gap: 20px; }
-  .method-group { gap: 9px; }
-  .method-core { width: min(100%, 180px); }
   .overview-card h3 + .overview-image,
   .overview-card h3 + .overview-cover-grid { margin-top: 12px; }
 }

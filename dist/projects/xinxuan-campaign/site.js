@@ -310,10 +310,10 @@ function listLongView(key,title,note){
 $('list-panel').innerHTML='<div class="list-comparison" aria-label="商品清单修改前后对照">'+
   lists.map(([key,title,oldNote,newNote])=>
     '<section class="list-pair"><h3>'+words(title)+'</h3>'+
-    art([key+'-old',title+' · 改前','','','改前'])+
-    art([key+'-new',title+' · 改后','','','改后'])+
-    '<dl class="list-pair-notes"><div><dt>问题</dt><dd>'+words(oldNote)+'</dd></div>'+
-    '<div><dt>改法</dt><dd>'+words(newNote)+'</dd></div></dl></section>').join('')+'</div>';
+    '<div class="list-version">'+art([key+'-old',title+' · 改前','','','改前'])+
+    '<p><strong>问题</strong> '+words(oldNote)+'</p></div>'+
+    '<div class="list-version is-revised">'+art([key+'-new',title+' · 改后','','','改后'])+
+    '<p><strong>改法</strong> '+words(newNote)+'</p></div></section>').join('')+'</div>';
 $('list-full').innerHTML=listLongView('campaign-list-original','改前完整原图','活动首屏到直播入口')+
   listLongView('campaign-list-revised','改后完整长图','五个存档模块按页面顺序汇总');
 const screenGroups=[
@@ -499,7 +499,19 @@ const mockup=screenWork.proof.find(item=>item.key==='mockup');
 $('screen-proof').innerHTML='<div class="screen-proof-grid">'+extras.map(item=>
   '<figure>'+screenAsset(item)+'<figcaption>'+words(item.title)+'</figcaption></figure>'
 ).join('')+screenGallery([mockup])+'</div>';
-$('screen-product-library').innerHTML='<div class="screen-minis">'+screenGallery(screenWork.ref)+'</div>';
+const floorScreenTitles=[
+  '雪花秀 · 韩妆之巅','中秋礼蟹','光影草地研究人员','启高钙','寿仙谷','庭院','慕思',
+  '正山堂','汤臣倍健','生命壹号','米其林餐厅','船','夜晚城市','家居','牛奶',
+  '第六届直播电商节','美食街','衣柜','运动鞋','陈李济','雅顿','集结','民生货架墙',
+  '教室','草地','雪花秀','克罗心项链','双十一收官之战','吉林敖东','天美健',
+  '希沃','焦电手表','草原奶牛','辛选双十一食品专区','运动相机','运动腰带','黄埔双十一 · 慕思'
+];
+const floorScreens=floorScreenTitles.map((title,index)=>({
+  key:'screen-archive/'+String(index+1).padStart(2,'0'),
+  title
+}));
+$('screen-product-library').innerHTML='<div class="screen-minis screen-archive-grid">'+screenGallery(floorScreens)+
+  '</div><h4 class="screen-archive-subtitle">同类商品屏参考</h4><div class="screen-minis">'+screenGallery(screenWork.ref)+'</div>';
 
 const grades=[
   {tab:'P1 · 第一梯队',groups:[
@@ -540,10 +552,6 @@ const grades=[
       ['p1-06','《一封家书》','手写家书'],
       ['p1-01','《对谈》','双人访谈'],
       ['cover-xinxuan-story','《我在，辛选就在》','个人与品牌']
-    ]},
-    {title:'科普视频',items:[
-      ['cover-bed-testing','辛选品控 · 实测慕思','床垫实测'],
-      ['cover-linen','亚麻 · 为质感而生','面料讲解']
     ]}
   ]},
   {tab:'P2 · 福利品',groups:[
@@ -715,25 +723,17 @@ const coverRevisions=[
 $('cover-revision-groups').innerHTML=coverRevisions.map(([title,style,items])=>
   '<section class="cover-revision '+style+'"><h3>'+words(title)+'</h3>'+
   gallery(items,'gallery cover-revision-grid')+'</section>').join('');
-const typographyCategories=['毛笔书法','情绪手写','时尚细体','金属立体','促销图形','现代组合排版'];
+const typographyCategories=['书法与手写','时尚与金属','促销与现代排版'];
 const typographyNumber=index=>String(index+1).padStart(2,'0');
-const typographyBoards=[
-  ...typographyCategories.map((title,index)=>({
-    title,path:'six-title-crops/board-'+typographyNumber(index)
-  })),
-  ...typographyCategories.map((title,index)=>({
-    title:title+' · 一级封面补充',path:'p1-title-crops/board-'+typographyNumber(index)
-  }))
-];
 const typographySlide=$('work-type-slide');
-const typographyPath=index=>src('typography/'+typographyBoards[index].path);
-projectCarousel($('work-type-controls'),typographySlide,typographyBoards.map(board=>board.title),i=>{
-  const label=typographyNumber(i)+' · '+typographyBoards[i].title;
+const typographyPath=index=>src('typography/collections/board-'+typographyNumber(index));
+projectCarousel($('work-type-controls'),typographySlide,typographyCategories,i=>{
+  const label=typographyNumber(i)+' · '+typographyCategories[i];
   typographySlide.innerHTML='<button class="source-board" type="button" data-source-board aria-label="放大查看 '+words(label)+'">'+
     '<img src="'+typographyPath(i)+'" alt="'+words(label)+'" width="3840" height="2160" loading="lazy" decoding="async"></button>';
   const image=typographySlide.querySelector('img');
   image.addEventListener('load',()=>{
-    if(image.isConnected) new Image().src=typographyPath((i+1)%typographyBoards.length);
+    if(image.isConnected) new Image().src=typographyPath((i+1)%typographyCategories.length);
   },{once:true});
 },{kind:'张字样图',delay:5600,slideFromLeft:true,visibilityTarget:typographySlide.parentElement});
 

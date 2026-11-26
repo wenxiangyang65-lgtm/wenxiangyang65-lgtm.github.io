@@ -17,43 +17,41 @@
       <h1>中国凉方</h1>
       <p>巴黎奥运会营销 · 2024</p>
     </header>
-    <section id="motion" class="case-media case-motion" aria-label="项目动态">
-      <div class="motion-controls">
-        <div class="motion-picker" role="group" aria-label="选择动态">
-          <button type="button" aria-pressed="true" aria-controls="motion-1">大卫</button>
-          <button type="button" aria-pressed="false" aria-controls="motion-2">思考者</button>
-          <button type="button" aria-pressed="false" aria-controls="motion-3">卢浮宫</button>
-          <button type="button" aria-pressed="false" aria-controls="motion-4">凯旋门</button>
-          <button type="button" aria-pressed="false" aria-controls="motion-5">诺曼底大桥</button>
-          <button type="button" aria-pressed="false" aria-controls="motion-6">埃菲尔铁塔</button>
-          <button type="button" aria-pressed="false" aria-controls="motion-7">塞纳河</button>
-          <button type="button" aria-pressed="false" aria-controls="motion-8">蒙娜丽莎</button>
-        </div>
-        <button type="button" class="motion-toggle" hidden>播放动态</button>
-      </div>
-      <div class="motion-frame" id="motion-1" style="--aspect: 0.50000">
-        <video width="750" height="1500" poster="assets/images/v001-poster.webp" data-src="assets/videos/v001.mp4" preload="none" playsinline muted loop aria-label="大卫"></video>
-      </div>
-      <div class="motion-frame" id="motion-2" style="--aspect: 0.50000" hidden>
-        <video width="600" height="1200" data-poster="assets/images/v005-poster.webp" data-src="assets/videos/v005.mp4" preload="none" playsinline muted loop aria-label="思考者"></video>
-      </div>
-      <div class="motion-frame" id="motion-3" style="--aspect: 0.50000" hidden>
-        <video width="600" height="1200" data-poster="assets/images/v002-poster.webp" data-src="assets/videos/v002.mp4" preload="none" playsinline muted loop aria-label="卢浮宫"></video>
-      </div>
-      <div class="motion-frame" id="motion-4" style="--aspect: 0.50000" hidden>
-        <video width="750" height="1500" data-poster="assets/images/v008-poster.webp" data-src="assets/videos/v008.mp4" preload="none" playsinline muted loop aria-label="凯旋门"></video>
-      </div>
-      <div class="motion-frame" id="motion-5" style="--aspect: 0.50000" hidden>
-        <video width="750" height="1500" data-poster="assets/images/v006-poster.webp" data-src="assets/videos/v006.mp4" preload="none" playsinline muted loop aria-label="诺曼底大桥"></video>
-      </div>
-      <div class="motion-frame" id="motion-6" style="--aspect: 0.50000" hidden>
-        <video width="600" height="1200" data-poster="assets/images/v007-poster.webp" data-src="assets/videos/v007.mp4" preload="none" playsinline muted loop aria-label="埃菲尔铁塔"></video>
-      </div>
-      <div class="motion-frame" id="motion-7" style="--aspect: 0.50083" hidden>
-        <video width="600" height="1198" data-poster="assets/images/v004-poster.webp" data-src="assets/videos/v004.mp4" preload="none" playsinline muted loop aria-label="塞纳河"></video>
-      </div>
-      <div class="motion-frame" id="motion-8" style="--aspect: 0.50000" hidden>
-        <video width="600" height="1200" data-poster="assets/images/v003-poster.webp" data-src="assets/videos/v003.mp4" preload="none" playsinline muted loop aria-label="蒙娜丽莎"></video>
+    <section id="motion" class="case-media motion-gallery" aria-labelledby="motion-heading">
+      <h2 id="motion-heading">项目动态</h2>
+      <div class="motion-gallery-grid">
+        <figure class="motion-frame" id="motion-1" style="--aspect: 0.50000">
+          <video width="750" height="1500" poster="assets/images/v001-poster.webp" src="assets/videos/v001.mp4" controls preload="none" playsinline muted loop aria-label="大卫"></video>
+          <figcaption>大卫</figcaption>
+        </figure>
+        <figure class="motion-frame" id="motion-2" style="--aspect: 0.50000">
+          <video width="600" height="1200" poster="assets/images/v005-poster.webp" src="assets/videos/v005.mp4" controls preload="none" playsinline muted loop aria-label="思考者"></video>
+          <figcaption>思考者</figcaption>
+        </figure>
+        <figure class="motion-frame" id="motion-3" style="--aspect: 0.50000">
+          <video width="600" height="1200" poster="assets/images/v002-poster.webp" src="assets/videos/v002.mp4" controls preload="none" playsinline muted loop aria-label="卢浮宫"></video>
+          <figcaption>卢浮宫</figcaption>
+        </figure>
+        <figure class="motion-frame" id="motion-4" style="--aspect: 0.50000">
+          <video width="750" height="1500" poster="assets/images/v008-poster.webp" src="assets/videos/v008.mp4" controls preload="none" playsinline muted loop aria-label="凯旋门"></video>
+          <figcaption>凯旋门</figcaption>
+        </figure>
+        <figure class="motion-frame" id="motion-5" style="--aspect: 0.50000">
+          <video width="750" height="1500" poster="assets/images/v006-poster.webp" src="assets/videos/v006.mp4" controls preload="none" playsinline muted loop aria-label="诺曼底大桥"></video>
+          <figcaption>诺曼底大桥</figcaption>
+        </figure>
+        <figure class="motion-frame" id="motion-6" style="--aspect: 0.50000">
+          <video width="600" height="1200" poster="assets/images/v007-poster.webp" src="assets/videos/v007.mp4" controls preload="none" playsinline muted loop aria-label="埃菲尔铁塔"></video>
+          <figcaption>埃菲尔铁塔</figcaption>
+        </figure>
+        <figure class="motion-frame" id="motion-7" style="--aspect: 0.50083">
+          <video width="600" height="1198" poster="assets/images/v004-poster.webp" src="assets/videos/v004.mp4" controls preload="none" playsinline muted loop aria-label="塞纳河"></video>
+          <figcaption>塞纳河</figcaption>
+        </figure>
+        <figure class="motion-frame" id="motion-8" style="--aspect: 0.50000">
+          <video width="600" height="1200" poster="assets/images/v003-poster.webp" src="assets/videos/v003.mp4" controls preload="none" playsinline muted loop aria-label="蒙娜丽莎"></video>
+          <figcaption>蒙娜丽莎</figcaption>
+        </figure>
       </div>
     </section>
     <dl class="case-brief" aria-label="项目简介">
