@@ -1,7 +1,8 @@
 'use strict';
 const $ = (id) => document.getElementById(id);
 const src = (id) => './media/' + id + '.webp';
-const videoSrc = (id) => window.PORTFOLIO_VIDEO_SOURCES?.[id] || './media/'+id+'.mp4';
+const campaignVideoSources = {'ready-return-show':'./media/ready-return-show.mp4'};
+const videoSrc = (id) => window.PORTFOLIO_VIDEO_SOURCES?.[id] || campaignVideoSources[id] || './media/'+id+'.mp4';
 const words = (s = '') => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 const projectNotes={
   structure:'场地编号图，用来对照中屏、两翼、楼梯屏与现场位置。',
