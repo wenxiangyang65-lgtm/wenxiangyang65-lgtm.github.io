@@ -1,69 +1,384 @@
-/* Shared type scale for all live page text. Original artwork keeps its own lettering. */
+/* The chapter, card, label and caption ratios follow the project overview reference. */
 :root {
-  --type-hero:24px;
-  --type-chapter:18px;
-  --type-section:15px;
-  --type-case:12px;
-  --type-body:11px;
-  --type-caption:10px;
-  --type-control:10px;
-  --type-meta:9px;
-  --type-source:14px;
-  --type-arrow:15px;
+  --type-scale: .7;
+  --type-family: SourceQihei, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --type-hero: calc(24px * var(--type-scale));
+  --type-chapter: calc(20px * var(--type-scale));
+  --type-section: calc(17px * var(--type-scale));
+  --type-case: calc(15px * var(--type-scale));
+  --type-body: calc(13px * var(--type-scale));
+  --type-caption: calc(12px * var(--type-scale));
+  --type-control: calc(13px * var(--type-scale));
+  --type-meta: calc(11px * var(--type-scale));
+  --type-source: calc(17px * var(--type-scale));
+  --type-arrow: calc(18px * var(--type-scale));
+  --type-main-color: #f4f1f2;
+  --type-secondary-color: #ded9dd;
+  --type-caption-color: #a9a3ab;
+  --type-accent: #ff3c63;
 }
-@media(max-width:760px) {
+
+@media (max-width: 760px) {
   :root {
-    --type-hero:16px;
-    --type-chapter:13px;
-    --type-section:12px;
-    --type-case:11px;
-    --type-body:9px;
-    --type-caption:9px;
-    --type-control:9px;
-    --type-meta:8px;
-    --type-source:10px;
-    --type-arrow:14px;
+    --type-hero: calc(16px * var(--type-scale));
+    --type-chapter: calc(19px * var(--type-scale));
+    --type-section: calc(16px * var(--type-scale));
+    --type-case: calc(14px * var(--type-scale));
+    --type-body: calc(13px * var(--type-scale));
+    --type-caption: calc(12px * var(--type-scale));
+    --type-control: calc(12px * var(--type-scale));
+    --type-meta: calc(11px * var(--type-scale));
+    --type-source: calc(14px * var(--type-scale));
+    --type-arrow: calc(17px * var(--type-scale));
   }
 }
-#main .hero h1 {font-size:var(--type-hero);line-height:1.3;font-weight:650}
-#main .chapter .source-sectionhead h2 {font-size:var(--type-chapter);line-height:1.3;font-weight:750;letter-spacing:-.025em}
-#main .source-kicker,#main .chapter .source-sectionhead>.source-folio {font-size:var(--type-source);font-weight:400}
-#main :is(.screen-grade-head h3,.subhead h3,.cover-group h3,.panel h3,.appendix-heading strong) {
-  font-size:var(--type-section);line-height:1.35;font-weight:600;letter-spacing:0;
+
+body {
+  font-family: var(--type-family);
+  font-size: var(--type-body);
+  line-height: 1.6;
 }
-#main #film-poster-heading,#main #film .story-toolbar h3 {font-size:var(--type-section);line-height:1.35;font-weight:600}
-#main :is(.project-carousel-title,.screen-comparison-heading h4,.screen-grade-head h4,.cover-group h4,.screen-materials h5,.card-media-board h5,.screen-orientation-copy h4,.list-comparison h3,.portrait-wardrobe h4) {
-  font-size:var(--type-case);line-height:1.4;font-weight:550;
+
+body .portfolio-return {
+  font-family: var(--type-family) !important;
+  font-size: var(--type-control) !important;
+  letter-spacing: normal !important;
 }
-#main #screen-l1 .screen-orientation-copy h4 {font-size:var(--type-case)}
-#main :is(.film-brief,.hero-copy>p,.film-note,.panel>p,.screen-comparison-heading p,.screen-caption p,.clip-summary,.steps span,.list-comparison .shot small,.overview-background-copy) {
-  font-size:var(--type-body);line-height:1.65;font-weight:400;
+
+body > footer[aria-label="网站备案信息"] {
+  font: var(--type-meta)/1.5 var(--type-family) !important;
 }
-#main #film .film-note,#main #film .film-note strong {font-size:var(--type-body);line-height:1.65}
-#main .film-note strong {font-weight:550}
-#main :is(.shot figcaption,.screen-caption h4,.screen-comparison-item h5,.screen-comparison-item>p,.card-media-tile figcaption,.reel-foot p,.source-level-key,.film-cycle-note) {
-  font-size:var(--type-caption);line-height:1.5;font-weight:400;
+
+#main .hero h1 {
+  font-size: var(--type-hero);
+  line-height: 1.3;
+  font-weight: 650;
 }
-#main :is(.cover-grid figcaption,.film-card>.shot figcaption) {font-size:var(--type-case);line-height:1.4;font-weight:500}
-#main :is(.cover-grid figcaption small,.shot figcaption small,.film-card>.shot figcaption small,.reel-foot small,.story-frame-title) {
-  font-size:var(--type-caption);line-height:1.5;font-weight:400;
+
+#main .chapter .source-sectionhead h2 {
+  color: #ff003f;
+  font: 650 var(--type-chapter)/1.25 var(--type-family);
+  letter-spacing: -.025em;
+  overflow-wrap: anywhere;
 }
-#main :is(.story-count,.project-carousel-count,.story-frame-meta,.appendix-heading small,.list-long-hint,.list-long-grid figcaption small,.screen-grade-head b,.screen-grade-index b,.card-materials h6) {
-  font-size:var(--type-meta);line-height:1.5;font-weight:400;
+
+#main .source-kicker,
+#main .chapter .source-sectionhead > .source-folio {
+  font-size: var(--type-source);
+  font-weight: 400;
+  line-height: 1.12;
 }
-#main #screen-l1 .screen-orientation-copy dt {font-size:var(--type-caption);line-height:1.5;font-weight:550}
-#main #screen-l1 .screen-orientation-copy dd,#main #screen-l1 .screen-orientation-copy>p {font-size:var(--type-meta);line-height:1.5}
-#main :is(.card-materials .screen-minis .shot figcaption,.card-materials .screen-minis .shot figcaption small,.screen-picks span,.screen-minis .shot small) {
-  font-size:var(--type-meta);line-height:1.45;
+
+#main :is(.screen-grade-head h3, .subhead h3, .cover-group h3,
+          .panel h3, .appendix-heading strong, .cover-revision h3, .clip-group h3,
+          .overview-card h3, .method-group h3),
+#main #film-poster-heading,
+#main #film .story-toolbar h3 {
+  color: var(--type-main-color);
+  font: 500 var(--type-section)/1.35 var(--type-family);
+  letter-spacing: 0;
 }
-#main :is(.project-carousel-actions button,.cover-rail-controls button,.story-arrow) {font-size:var(--type-arrow);line-height:1.25}
-#main :is(.tabs button,.chip,.cta,.project-carousel-actions .project-carousel-auto,.stage-view-tabs button,.film-trigger,.frame-trigger,.case-link,.screen-extra summary,.archive summary,.list-full-details>summary,.appendix-action,.screen-grade-index a,.source-board-tools button) {
-  font-size:var(--type-control);line-height:1.4;font-weight:400;
+
+#main :is(.project-carousel-title, .screen-comparison-heading h4,
+          .screen-grade-head h4, .cover-group h4, .screen-materials h5,
+          .card-media-board h5, .screen-orientation-copy h4,
+          .portrait-wardrobe h4, .steps strong,
+          .overview-card h4, .method-group h4, .method-nodes dt),
+#main #screen-l1 .screen-orientation-copy h4 {
+  color: var(--type-secondary-color);
+  font: 500 var(--type-case)/1.4 var(--type-family);
 }
-#main #film .film-trigger {font-size:var(--type-control)}
-.top nav a {font-size:var(--type-control);line-height:1.5}
-.wordmark {font-size:12px;line-height:1.5}
-#viewer p,#viewer .source-board-tools button {font-size:var(--type-caption);line-height:1.5}
-@media(max-width:760px){.wordmark{font-size:11px}}
-#main .case-contribution {font-size:var(--type-caption);line-height:1.5}
-#main .case-contribution dt {font-size:var(--type-meta);line-height:1.5}
+
+#main :is(.film-brief, .hero-copy > p, .film-note, .panel > p,
+          .screen-comparison-heading p, .screen-caption p, .clip-summary, .steps span,
+          .overview-background-copy, .method-flow, .method-core p),
+#main #film .film-note,
+#main #film .film-note strong,
+#main #screen-on-site-panel .screen-comparison-heading p {
+  font-size: var(--type-body);
+  line-height: 1.65;
+}
+
+#main .film-note strong { font-weight: 550; }
+#main #film :is(.film-brief, .film-cycle-note) {
+  font-family: var(--type-family);
+  font-weight: 400;
+  font-synthesis: none;
+}
+
+#main :is(.shot figcaption, .screen-caption h4, .screen-reference h4,
+          .screen-comparison-item h5, .card-media-tile figcaption,
+          .reel-foot p, .case-contribution dd, .list-long-grid figcaption strong,
+          .screen-motion-library figcaption, .screen-proof-grid figcaption, .overview-card figcaption,
+          .product-screen-caption h4) {
+  color: #c8c1c9;
+  font-size: var(--type-caption);
+  line-height: 1.45;
+  font-weight: 400;
+}
+
+#main :is(.film-cycle-note, .subhead > p,
+          .screen-grade-head p, .screen-comparison-item > p, .cover-grid figcaption small,
+          .shot figcaption small, .film-card > .shot figcaption small, .reel-foot small,
+          .story-frame-title, .overview-note, .overview-notes, .method-nodes dd,
+          .list-long-hint),
+#main #film .reel-foot small,
+#main #screen-l1 .screen-orientation-copy dd,
+#main #screen-l1 .screen-orientation .shot figcaption,
+#main :is(.list-pair-notes, .product-screen-caption p) {
+  color: var(--type-caption-color);
+  font-size: var(--type-caption);
+  line-height: 1.55;
+  font-weight: 400;
+}
+
+#main :is(.story-count, .project-carousel-count, .story-frame-meta,
+          .appendix-heading small, .list-long-grid figcaption small, .case-contribution dt,
+          .screen-grade-head b, .screen-grade-index b, .card-materials h6, .screen-picks span,
+          .screen-picks .pick-mark, .overview-category) {
+  font-size: var(--type-meta);
+  line-height: 1.45;
+  font-weight: 400;
+}
+
+#main :is(.case-contribution, .screen-picks span, .screen-minis .shot small) {
+  font-size: var(--type-caption);
+  line-height: 1.45;
+}
+
+#main #screen-l1 .screen-orientation-copy dt {
+  font-size: var(--type-caption);
+  line-height: 1.45;
+  font-weight: 550;
+}
+
+#main :is(.project-carousel-actions button, .cover-rail-controls button, .story-arrow, .portrait-arrow) {
+  font-size: var(--type-arrow);
+  line-height: 1.2;
+}
+
+#main :is(.tabs button, .chip, .cta, .project-carousel-actions .project-carousel-auto,
+          .stage-view-tabs button, .film-trigger, .frame-trigger, .case-link, .screen-extra summary,
+          .screen-footage summary, .archive summary, .list-full-details > summary, .appendix-action,
+          .screen-grade-index a),
+#main #film .film-trigger,
+.top nav a, .wordmark, #viewer .source-board-tools button {
+  font-family: var(--type-family);
+  font-size: var(--type-control);
+  line-height: 1.4;
+}
+
+#main .project-carousel-actions button,
+#main .cover-rail-controls button,
+#main .story-arrow {
+  min-width: 36px;
+  min-height: 36px;
+}
+
+#main #screen-product-tabs .project-carousel-actions button {
+  min-width:28px;
+  min-height:28px;
+  padding:3px 6px;
+}
+#main #list-upgrade .appendix-heading strong { font-size:var(--type-case); }
+#main #list-upgrade :is(.appendix-action, .list-comparison .shot figcaption) { font-size:var(--type-meta); }
+#main #list-upgrade .list-comparison h3 { font-size:var(--type-caption); }
+
+#main .film-trigger span:first-child { font-size: calc(9px * var(--type-scale)); }
+#main .screen-picks i { font-size: calc(8px * var(--type-scale)); }
+
+#viewer .close {
+  font-size: calc(26px * var(--type-scale));
+  min-width: 28px;
+  min-height: 44px;
+}
+
+.wordmark { white-space: nowrap; }
+
+.footer,
+#viewer p {
+  font-family: var(--type-family);
+  font-size: var(--type-caption);
+  line-height: 1.45;
+}
+
+.footer > a { white-space: nowrap; }
+
+.source-overview .overview-section {
+  padding: clamp(25px, 4vw, 68px) 4.427083% clamp(22px, 3.5vw, 60px);
+}
+
+.overview-section .source-sectionhead > div { min-width: 0; }
+
+.overview-background-copy {
+  min-height: 0;
+  margin: 0;
+  padding: clamp(15px, 2.5vw, 34px);
+  border-radius: 12px;
+  color: var(--type-secondary-color);
+}
+
+.overview-business,
+.overview-method {
+  display: grid;
+  gap: 12px;
+}
+
+.overview-business { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.overview-method { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+.overview-card {
+  min-width: 0;
+  padding: 12px 13px 15px;
+  border-top: 3px solid #e43d5d;
+  border-radius: 13px 13px 0 0;
+  background: #28272c;
+}
+
+#main .overview-card h3 { margin: 2px 0 12px; font-weight: 400; }
+.overview-card h4 { margin: 13px 0 8px; }
+.overview-card h3 + .overview-image,
+.overview-card h3 + .overview-cover-grid { margin-top: 24px; }
+
+.overview-category,
+.overview-card h4 > span,
+.overview-assets-notes dt { color: var(--type-accent); }
+
+.overview-card h4 > span { margin-right: 5px; }
+
+.overview-screen-pair,
+.overview-cover-grid,
+.overview-film-pair {
+  display: grid;
+  gap: 6px;
+}
+
+.overview-screen-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.overview-cover-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.overview-film-pair { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); margin-top: 6px; }
+.overview-film-pair h4 { margin: 0 0 5px; }
+.overview-film-pair .overview-notes { margin: 0; }
+
+.overview-card figure { margin: 0; }
+.overview-card figcaption { margin-top: 5px; text-align: center; }
+.overview-note { margin: 12px 0 0; }
+.overview-subtitle { margin-top: 4px; }
+.overview-notes { display: grid; gap: 5px; margin: 14px 0 0; padding: 0; list-style: none; }
+.overview-assets-notes > div { display: grid; grid-template-columns: auto 1fr; gap: 8px; }
+.overview-assets-notes dd, .method-nodes dd { margin: 0; }
+
+.artwork-crop {
+  display: block;
+  width: 100%;
+  aspect-ratio: var(--w) / var(--h);
+  border-radius: 6px;
+  background-image: var(--board-art);
+  background-size: calc(1500 / var(--w) * 100%) auto;
+  background-position:
+    calc(var(--x) / (1500 - var(--w)) * 100%)
+    calc(var(--y) / (var(--board-height) - var(--h)) * 100%);
+  background-repeat: no-repeat;
+}
+
+.overview-image {
+  --board-art: url('./media/overview-original-business.webp');
+  --board-height: 859.375;
+}
+
+.method-group {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.method-group h3 { text-align: center; }
+
+.method-nodes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+  width: 100%;
+  padding: 14px;
+  border: 1px dashed #4b484f;
+  border-radius: 26px;
+  background: #141417;
+}
+
+.method-nodes > div {
+  min-width: 0;
+  display: grid;
+  align-content: center;
+  gap: 4px;
+  padding: 10px;
+  border-radius: 10px;
+  background: #222126;
+}
+
+.method-nodes > div:nth-child(3) { grid-column: 1 / -1; }
+
+.method-core {
+  position: relative;
+  display: grid;
+  place-content: center;
+  width: min(100%, 220px);
+  min-height: 171px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  padding: 12px;
+  background: #e90037;
+  text-align: center;
+}
+
+.method-core::before,
+.method-core::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: clamp(11px, 2vw, 26px);
+  height: 14px;
+  background: linear-gradient(90deg, transparent 0%, #d9d7e477 100%);
+  clip-path: polygon(0 35%, 57% 35%, 57% 0, 100% 50%, 57% 100%, 57% 65%, 0 65%);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.method-core::before { right: calc(100% + 8px); }
+.method-core::after { left: calc(100% + 8px); }
+
+#main .method-core h4 { font-size: var(--type-chapter); }
+.method-core p { margin-top: 8px; }
+.method-ai { text-align: center; }
+.method-ai .overview-notes { gap: 3px; margin-top: 5px; }
+.method-flow { margin: 18px 0 0; text-align: center; }
+
+@media (max-width: 1120px) {
+  .overview-business { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 760px) {
+  .overview-method { grid-template-columns: 1fr; gap: 20px; }
+  .method-group { gap: 9px; }
+  .method-core { width: min(100%, 180px); }
+  .overview-card h3 + .overview-image,
+  .overview-card h3 + .overview-cover-grid { margin-top: 12px; }
+}
+
+@media (max-width: 540px) {
+  .overview-business { grid-template-columns: 1fr; }
+  .overview-section .source-sectionhead { position: relative; }
+  .overview-section .source-sectionhead > .source-folio {
+    position: absolute;
+    top: 0;
+    right: 0;
+    margin-top: 0;
+  }
+
+  #main .screen-grade-index a {
+    display: grid;
+    align-content: start;
+    gap: 3px;
+  }
+}

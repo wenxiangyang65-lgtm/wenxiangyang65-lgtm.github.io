@@ -34,31 +34,45 @@ button:focus-visible,a:focus-visible{outline:2px solid #a6ff49;outline-offset:3p
 .motion-marker:hover{background:#1aaf62}
 .offline-posters{padding:clamp(12px,1.7vw,30px);background:#00a957;scroll-margin-top:66px}
 .offline-inner{padding:clamp(26px,4.5vw,84px);border-radius:22px;background:#020503}
-.offline-heading{margin-bottom:34px}
-.offline-heading h2{margin:22px 0 10px;font-size:clamp(30px,3.7vw,58px);line-height:1.1;font-weight:750;letter-spacing:-.04em}
-.offline-heading p{margin:0;color:#aab8ad;font-size:clamp(14px,1.2vw,18px);line-height:1.6}
+/* Match the compact type hierarchy of the venue annotations on the original page. */
+:is(.offline-posters, .mini-program) {
+  --note-section: 20px;
+  --note-card: 15px;
+  --note-description: 13px;
+  --note-caption: 12px;
+  --note-label: 11px;
+}
+.offline-heading,.mini-heading{margin-bottom:24px}
+.offline-heading h2,.mini-heading h2,.mini-subheading h3 {
+  margin:10px 0 4px;
+  font-size:var(--note-section);
+  line-height:1.3;
+  font-weight:500;
+  color:#edf3ee;
+}
+.offline-heading p,.mini-heading p,.mini-subheading p {
+  margin:0;
+  color:#b2bdb5;
+  font-size:var(--note-description);
+  line-height:1.55;
+}
 .offline-cards{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.5fr);gap:clamp(12px,1.6vw,26px)}
 .offline-card{display:flex;flex-direction:column;min-width:0;padding:clamp(15px,2vw,28px);border:1px solid #354139;border-radius:20px;background:#222624}
 .offline-card.is-portrait{grid-row:span 2}
-.offline-card .mini-card-heading{min-height:78px}
+
 .offline-video-frame{position:relative;display:grid;place-items:center;width:100%;margin:0 auto;border:1px solid #68786d;border-radius:16px;background:#0a0f0b;overflow:hidden;box-shadow:0 18px 38px #0009;aspect-ratio:16/9}
 .offline-card.is-portrait .offline-video-frame{width:min(100%,430px);margin:auto;aspect-ratio:9/16}
 .offline-video-frame video{display:block;width:100%;height:100%;object-fit:contain}
 .mini-program{padding:clamp(12px,1.7vw,30px);background:#00a957;scroll-margin-top:66px}
 .mini-program-inner{padding:clamp(26px,4.5vw,84px);border-radius:22px;background:#020503}
-.mini-heading{margin-bottom:34px}
-.mini-eyebrow{display:inline-flex;align-items:center;min-height:28px;padding:5px 14px;border-radius:99px;background:#0f3c25;color:#b8f7d0;font-size:12px;font-weight:700;letter-spacing:.05em}
-.mini-heading h2{margin:22px 0 10px;font-size:clamp(30px,3.7vw,58px);line-height:1.1;font-weight:750;letter-spacing:-.04em}
-.mini-heading p{margin:0;color:#aab8ad;font-size:clamp(14px,1.2vw,18px);line-height:1.6}
+.mini-eyebrow{display:inline-flex;align-items:center;padding:4px 10px;border-radius:99px;background:#0f3c25;color:#a8d6b9;font-size:var(--note-label);font-weight:500;line-height:1.4}
 .mini-subheading{margin:clamp(42px,6vw,96px) 0 30px;padding-top:clamp(32px,4vw,60px);border-top:1px solid #2d6040}
-.mini-subheading h3{margin:20px 0 9px;font-size:clamp(26px,3vw,46px);line-height:1.15}
-.mini-subheading p{margin:0;color:#aab8ad;font-size:clamp(14px,1.2vw,18px);line-height:1.6}
 .mini-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.6vw,26px)}
 .mini-card{min-width:0;padding:clamp(15px,2vw,28px);border:1px solid #354139;border-radius:20px;background:#222624}
-.mini-card-heading{min-height:105px}
-.mini-card-heading small{color:#71e796;font-size:12px;font-weight:750;letter-spacing:.04em}
-.mini-card-heading h3{margin:9px 0 5px;font-size:clamp(20px,1.8vw,28px);line-height:1.2}
-.mini-card-heading p{margin:0;color:#aebbb2;font-size:13px;line-height:1.45}
+.mini-card-heading{min-height:64px;margin-bottom:8px}
+.mini-card-heading small{display:block;color:#84c49b;font-size:var(--note-label);font-weight:500;line-height:1.4}
+.mini-card-heading h3{margin:3px 0;font-size:var(--note-card);font-weight:550;line-height:1.35;color:#e0e9e2}
+.mini-card-heading p{margin:0;color:#abb9ae;font-size:var(--note-caption);line-height:1.5}
 .mini-video-frame{position:relative;width:min(100%,320px);aspect-ratio:1124/2436;margin:8px auto 0;border:1px solid #68786d;border-radius:18px;background:#0a0f0b;overflow:hidden;box-shadow:0 18px 38px #0009}
 .mini-video-frame video{display:block;width:100%;height:100%;object-fit:fill}
 .mini-expand{position:absolute;right:9px;bottom:9px;padding:8px 11px;border:1px solid #adf3c1a0;border-radius:6px;background:#0d2d1ee8;color:#fff;font-size:12px;font-weight:700}
@@ -86,7 +100,7 @@ dialog::backdrop{background:#000b}
 @media(max-width:1100px){.mini-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:900px){.mini-program,.offline-posters{scroll-margin-top:104px}.offline-cards{grid-template-columns:1fr 1fr}.offline-card.is-portrait{grid-row:auto}.offline-card:nth-child(2){grid-column:span 2;grid-row:1}.offline-card:nth-child(2) .offline-video-frame{max-width:740px}}
 @media(max-width:700px){.motion-marker{width:28px;height:28px;border-width:1px;font-size:12px;box-shadow:0 0 0 3px #133a2890,0 5px 12px #0009}.expand-video{right:2px;bottom:2px;min-width:22px;min-height:22px;padding:2px 4px;font-size:11px}.motion-region.is-small .expand-video{display:none}.clip-index{grid-template-columns:1fr}.index-dialog{padding:15px}.dialog-top h2{font-size:18px}.footer{flex-direction:column}.toolbar-title{font-size:13px}.toolbar-title span{display:none}}
-@media(max-width:700px){.offline-inner,.mini-program-inner{padding:26px 15px}.offline-heading,.mini-heading{margin-bottom:20px}.offline-cards,.mini-cards{grid-template-columns:1fr}.offline-card:nth-child(2){grid-column:auto;grid-row:auto}.offline-card .mini-card-heading,.mini-card-heading{min-height:0;margin-bottom:16px}.offline-card.is-portrait .offline-video-frame{width:min(100%,350px)}.mini-video-frame{width:min(100%,360px)}.year-links{width:100%;justify-content:space-between}.year-links a{flex:1;text-align:center;padding:7px 4px}}
+@media(max-width:700px){:is(.offline-posters,.mini-program){--note-section:18px;--note-card:14px}.offline-inner,.mini-program-inner{padding:26px 15px}.offline-heading,.mini-heading{margin-bottom:20px}.offline-cards,.mini-cards{grid-template-columns:1fr}.offline-card:nth-child(2){grid-column:auto;grid-row:auto}.mini-card-heading{min-height:0;margin-bottom:10px}.offline-card.is-portrait .offline-video-frame{width:min(100%,350px)}.mini-video-frame{width:min(100%,360px)}.year-links{width:100%;justify-content:space-between}.year-links a{flex:1;text-align:center;padding:7px 4px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.motion-region video{transition:none}}
 
 /* User-supplied replacements show their own still frame before playback. */

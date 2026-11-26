@@ -9,39 +9,7 @@
 /* Each spread is a single 16:9 artboard; every measure follows its width. */
 .landscape-stage{container-type:inline-size;width:calc(100% - 8vw);max-width:1580px;margin:44px auto 0}
 .narrative-stage{margin-top:6cqw;margin-bottom:6cqw}
-.memoir-layout #dossier,.memoir-layout #narrative-thread{width:100%;max-width:none;height:56.25cqw;min-height:0;margin:0;box-sizing:border-box}
-#dossier{display:grid;grid-template-rows:3.8cqw minmax(0,1fr)}
-#dossier::before{inset:4.7cqw -.4cqw -.4cqw .5cqw;transform:rotate(.35deg)}
-#dossier .dossier-tab{width:31cqw;height:100%;min-height:0;padding:0 2.5cqw;border-radius:.6cqw .6cqw 0 0;gap:2cqw;font-size:1.05cqw}
-#dossier .dossier-tab span{font-size:.9cqw}
-#dossier .dossier-page{display:grid;grid-template-rows:6.2cqw minmax(0,1fr) 4.1cqw;gap:1.5cqw;min-height:0;padding:2.1cqw 2.6cqw 1.6cqw}
-#dossier .dossier-heading{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto;gap:.2cqw 3cqw;align-content:start;align-items:end;padding:0 0 1.1cqw}
-#dossier .dossier-heading>.eyebrow{grid-column:1;grid-row:1;font-size:.98cqw;line-height:1.6;letter-spacing:.06em}
-#dossier .dossier-heading h2{grid-column:1;grid-row:2;font-size:2.35cqw;line-height:1.4;margin:.35cqw 0 0}
-#dossier .dossier-heading>p:last-child{grid-column:2;grid-row:1/3;max-width:27cqw;justify-self:end;font-size:1.02cqw;line-height:1.75;margin:0}
-#dossier .foreword-spread{display:grid;grid-template-columns:minmax(0,1.16fr) minmax(0,1fr);gap:2.6cqw;min-height:0;align-items:stretch;margin:0}
-#dossier .foreword-images{position:relative;min-width:0;min-height:0;margin:0;padding:0}
-#dossier .foreword-photo{position:absolute;min-height:0;margin:0;padding:.65cqw .65cqw .7cqw;border-width:.07cqw;box-shadow:0 .8cqw 1.5cqw #4b3a262b,0 .15cqw .3cqw #4b3a2626}
-#dossier .foreword-mother{top:.7cqw;left:.2cqw;width:76%;z-index:1;transform:rotate(-1.2deg)}
-#dossier .foreword-work{bottom:.45cqw;right:.1cqw;width:36%;z-index:2;transform:rotate(2deg)}
-#dossier .foreword-photo .frame-button,#dossier .foreword-photo img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain}
-#dossier .foreword-photo figcaption{display:flex;justify-content:space-between;flex-wrap:nowrap;gap:.6cqw;padding:.45cqw .1cqw 0;font-size:.93cqw;line-height:1.6}
-#dossier .foreword-photo time{font-size:.83cqw;line-height:1.6}
-#dossier .foreword-margin{left:1cqw;bottom:1.1cqw;width:43%;font-size:1.65cqw;line-height:1.7;margin:0}
-#dossier .foreword-reading{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.8cqw;align-items:start;min-height:0}
-#dossier .foreword-reading article{min-width:0}
-#dossier .foreword-reading article+article{margin:0;padding:0 0 0 1.7cqw;border-top:0;border-left:1px solid #ad9a7c55}
-#dossier .foreword-label{font-size:.94cqw;line-height:1.6;letter-spacing:.03em;margin:0 0 .95cqw}
-#dossier .foreword-reading h3{font-size:1.55cqw;line-height:1.55;margin:0 0 1.05cqw}
-#dossier .foreword-reading .foreword-person h3{font-size:2.15cqw;margin-bottom:.65cqw}
-#dossier .foreword-reading article>p:not(.foreword-label){font-size:1.065cqw;line-height:1.8;margin:.9cqw 0;color:#5d5345}
-#dossier .foreword-reading article>p.foreword-identity{font-size:.92cqw;line-height:1.75;color:#886b48}
-#dossier .foreword-source{font-size:.82cqw;line-height:1.7;margin-top:.25cqw;padding-bottom:.2cqw}
-#dossier .foreword-position{display:none}
-#dossier .project-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2cqw;min-height:0;margin:0;padding:1cqw 0 0;border-top:1px solid #96876c50}
-#dossier .project-facts dt{font-size:.87cqw;line-height:1.5;margin:0 0 .2cqw}
-.memoir-layout #dossier .project-facts dd{font-size:1.02cqw;line-height:1.6;margin:0}
-
+.memoir-layout #narrative-thread{width:100%;max-width:none;height:56.25cqw;min-height:0;margin:0;box-sizing:border-box}
 /* A quiet rail and two large, uncropped film frames share the second artboard. */
 .memoir-layout #narrative-thread{display:grid;grid-template-columns:minmax(0,17.5fr) minmax(0,80.5fr);grid-template-rows:minmax(0,1fr) 1.8cqw;column-gap:2cqw;row-gap:.8cqw;align-items:stretch;padding:0}
 #narrative-thread .concept-rail{min-width:0;min-height:0;padding-top:1cqw}

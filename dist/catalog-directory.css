@@ -11,6 +11,27 @@
   font-weight: 200;
   font-display: swap;
 }
+@font-face {
+  font-family: 'Catalog Figures';
+  src: url('assets/catalog-reference-figures.woff2') format('woff2');
+  font-weight: 200 300;
+  font-display: swap;
+  unicode-range: U+0030-0039;
+}
+@font-face {
+  font-family: 'Catalog Han';
+  src: url('assets/catalog-reference-han-light.woff2') format('woff2');
+  font-weight: 300;
+  font-display: swap;
+  unicode-range: U+4E00-9FFF;
+}
+@font-face {
+  font-family: 'Catalog Han';
+  src: url('assets/catalog-reference-han-extra-light.woff2') format('woff2');
+  font-weight: 200;
+  font-display: swap;
+  unicode-range: U+4E00-9FFF;
+}
 
 .homepage .catalog-directory {
   position: relative;
@@ -132,13 +153,14 @@
 }
 .catalog-index {
   --directory-unit: clamp(.57px, calc(100vw / 1536), 1px);
+  --catalog-type: 'Catalog MiSans', 'Helvetica Neue', 'PingFang SC', sans-serif;
   display: grid;
   place-items: center;
   min-height: 100svh;
   padding: 32px 14px;
   background: #fff;
   color: #101010;
-  font-family: 'Catalog MiSans', 'Helvetica Neue', 'PingFang SC', sans-serif;
+  font-family: var(--catalog-type);
   font-weight: 300;
 }
 .catalog-typeset {
@@ -151,6 +173,7 @@
     calc(111 * var(--directory-unit)) calc(104 * var(--directory-unit)) calc(44 * var(--directory-unit)) auto;
   align-items: center;
   margin-inline-start: calc(164 * var(--directory-unit));
+  font-family: 'Catalog Figures', var(--catalog-type);
   font-size: calc(51 * var(--directory-unit));
   font-weight: 200;
   line-height: calc(56 * var(--directory-unit));
@@ -159,6 +182,7 @@
 .catalog-trace span:first-child { font-size: .86em; }
 .catalog-typeset h3 {
   margin: 0 0 0 calc(505 * var(--directory-unit));
+  font-family: 'Catalog Han', var(--catalog-type);
   font-size: calc(56 * var(--directory-unit));
   font-weight: 200;
   line-height: calc(56 * var(--directory-unit));
@@ -179,6 +203,7 @@
   justify-items: start;
 }
 .catalog-category {
+  --category-marker: 0;
   position: relative;
   display: grid;
   align-items: center;
@@ -204,48 +229,58 @@
   position: absolute;
   top: 50%;
   right: 100%;
-  padding-right: 4px;
-  opacity: 0;
+  padding-right: calc(6 * var(--directory-unit));
+  font-size: .76em;
+  opacity: var(--category-marker);
   transform: translateY(-50%);
   transition: opacity .2s;
+  pointer-events: none;
 }
-.catalog-category:nth-child(2)::before { right: calc(100% + 78 * var(--directory-unit)); }
-.catalog-category:nth-child(6)::before {
-  right: calc(100% + 70 * var(--directory-unit));
-  opacity: 1;
+.catalog-category:is(:active, .is-touch-pressed, .is-dissolving, [aria-expanded='true']),
+#catalog-folders:not(:has(.catalog-category:is(:active, .is-touch-pressed, .is-dissolving, [aria-expanded='true']))) .catalog-category:focus-visible {
+  --category-marker: 1;
 }
-.catalog-category:hover::before,
-.catalog-category:focus-visible::before { opacity: 1; }
-.catalog-category-label { position: relative; display: block; }
+@media (hover: hover) and (pointer: fine) {
+  #catalog-folders:not([data-marker-input='keyboard']):not(:has(.catalog-category:is(:active, .is-touch-pressed, .is-dissolving, [aria-expanded='true']))) .catalog-category:hover {
+    --category-marker: 1;
+  }
+  #catalog-folders[data-marker-input='pointer']:has(.catalog-category:hover) .catalog-category:focus-visible:not(:hover, :active, .is-touch-pressed, .is-dissolving, [aria-expanded='true']) {
+    --category-marker: 0;
+  }
+}
+.catalog-category-label {
+  position: relative;
+  display: block;
+  font-family: 'Catalog Han', var(--catalog-type);
+}
 .catalog-category-label, .catalog-typeset h3, .catalog-selected-works span {
   opacity: var(--catalog-row-ink, 1);
 }
-.catalog-category:nth-child(2) .catalog-category-label::before,
-.catalog-category:nth-child(6) .catalog-category-label::before {
+.catalog-category-number {
+  position: relative;
+  display: inline-grid;
+  grid-auto-flow: column;
+  place-content: center;
+  width: calc(58 * var(--directory-unit));
+  height: calc(55 * var(--directory-unit));
+  isolation: isolate;
+  color: color-mix(in srgb, #fff calc(var(--category-marker) * 100%), currentColor);
+  font-family: 'Catalog Figures', var(--catalog-type);
+  font-size: calc(1em - .23em * var(--category-marker));
+  vertical-align: middle;
+}
+.catalog-category-number::before {
   content: '';
   position: absolute;
-  top: 50%;
-  box-sizing: border-box;
-  width: calc(42 * var(--directory-unit));
-  aspect-ratio: 1;
-  border: max(1px, calc(2 * var(--directory-unit))) solid currentColor;
-  border-radius: 50%;
-  transform: translateY(-50%);
-  pointer-events: none;
-}
-.catalog-category:nth-child(2) .catalog-category-label::before { left: calc(-76 * var(--directory-unit)); }
-.catalog-category:nth-child(6) .catalog-category-label::before { left: calc(-53 * var(--directory-unit)); }
-.catalog-category:nth-child(4) .catalog-category-number {
-  display: inline-block;
-  width: calc(55 * var(--directory-unit));
-  margin-inline-end: calc(13 * var(--directory-unit));
+  inset: 0 calc(1.5 * var(--directory-unit));
+  z-index: -1;
   border-radius: 50%;
   background: #101010;
-  color: #fff;
-  font-size: .77em;
-  line-height: calc(55 * var(--directory-unit));
-  text-align: center;
-  vertical-align: .08em;
+  opacity: var(--category-marker);
+  pointer-events: none;
+}
+.catalog-category:nth-child(4) .catalog-category-number {
+  margin-inline-end: calc(10 * var(--directory-unit));
 }
 .catalog-category:focus-visible .catalog-category-label { opacity: 1; }
 .catalog-category-letter { position: relative; }
@@ -440,6 +475,10 @@ html.catalog-gallery-open {
   display: block;
   object-fit: cover;
   pointer-events: none;
+}
+/* The Miaosuda cover has a narrow black strip at both horizontal edges. */
+.gallery-disc-art img[src^="assets/disc-06.webp"] {
+  transform: scale(1.03);
 }
 .gallery-disc-art.is-card img {
   inset: -6.7% auto auto -17.52%;

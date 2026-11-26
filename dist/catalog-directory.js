@@ -252,6 +252,25 @@ window.createPortfolioDirectory = function ({projects, filmPreview, reduced, res
   resumeButton.setAttribute('aria-controls', 'resume-dialog');
   directory.append(resumeButton);
 
+  directory.addEventListener('pointermove', event => {
+    if (event.pointerType === 'mouse' && directory.dataset.markerInput !== 'pointer') {
+      directory.dataset.markerInput = 'pointer';
+    }
+  });
+  directory.addEventListener('focusin', event => {
+    if (event.target.matches('.catalog-category:focus-visible')) {
+      directory.dataset.markerInput = 'keyboard';
+    }
+  });
+  function updateTouchMarker(event) {
+    if (event.pointerType !== 'touch' || !event.isPrimary) return;
+    const button = event.target.closest('.catalog-category');
+    button?.classList.toggle('is-touch-pressed', event.type === 'pointerdown');
+  }
+  for (const event of ['pointerdown', 'pointerup', 'pointercancel']) {
+    directory.addEventListener(event, updateTouchMarker);
+  }
+
   document.querySelector('#directory-total').textContent = `${number(groups.length)} DIRECTIONS / ${items.length} WORKS`;
 
   function returnToIndex() {

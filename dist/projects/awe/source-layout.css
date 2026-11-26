@@ -99,8 +99,12 @@ main.awe-page #results figure > div.scanline {height:clamp(700px,78vw,1120px)!im
 main.awe-page #results figure > div.scanline > img {position:static;width:100%;max-width:none!important;height:auto;max-height:none;object-fit:initial;}
 /* Tighter supporting copy never competes with authored artwork. */
 main.awe-page #live-commerce h3 {font-size:14px;}
-/* Opaque authored boards let the original circular glow read against true black. */
-#visual-language {background:#000;}
+/* The native artwork already carries its glow. Let the page show through its sides. */
+#visual-language {background:transparent;}
+#visual-language > .relative.grid > div > button:first-child img {
+ -webkit-mask-image:radial-gradient(ellipse at center,#000 57%,transparent 73%);
+ mask-image:radial-gradient(ellipse at center,#000 57%,transparent 73%);
+}
 #creative > div > .pointer-events-none {opacity:0;}
 #background > div > .thin-grid,
 #background > div > .awe-noise,
@@ -121,16 +125,29 @@ main.awe-page #live-commerce h3 {font-size:14px;}
 #creative > div > div:nth-child(8) > button::after {content:none;display:none;}
 #hero button[aria-label="打开未来家空间主视觉预览"],
 #hero button[aria-label="打开未来家空间主视觉预览"] > div {background:transparent;box-shadow:none;overflow:visible;}
-/* Extend the dark diagram over the style board's upper corners. */
-#creative > div > div:nth-child(7) > button {width:110%;margin-left:-5%;overflow:visible;}
-#creative > div > div:nth-child(7) img {width:100%;max-width:none;}
-/* Feather only the background, leaving artwork and lettering fully opaque. */
+/* Keep the diagram's solid face and feather only its translucent glow. */
+#creative > div > div:nth-child(7) > button {
+ width:110%;margin-left:-5%;overflow:visible;background:transparent;
+}
+#creative > div > div:nth-child(7) img {
+ width:100%;max-width:none;
+ --awe-strategy-edge-x:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);
+ --awe-strategy-edge-y:linear-gradient(180deg,transparent,#000 6%,#000 94%,transparent);
+ -webkit-mask-image:var(--awe-strategy-edge-x),var(--awe-strategy-edge-y);
+ mask-image:var(--awe-strategy-edge-x),var(--awe-strategy-edge-y);
+ -webkit-mask-composite:source-in;
+ mask-composite:intersect;
+}
+/* Start the light wash behind the strategy art and fade its end into the shared page. */
+#creative > div {background:transparent;overflow:visible;}
 #creative > div > div:nth-child(8) {background:transparent;isolation:isolate;}
 #creative > div > div:nth-child(8)::before {
- content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
- background:linear-gradient(180deg,#fff 0%,#f3f3f3 15%,#575757 42%,#020202 68%);
- -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent),linear-gradient(180deg,transparent,#000 7%,#000 94%,transparent);
- mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent),linear-gradient(180deg,transparent,#000 7%,#000 94%,transparent);
- -webkit-mask-composite:source-in;mask-composite:intersect;
+ content:"";position:absolute;inset-block:-8% 0;left:50%;
+ width:100vw;width:100cqw;transform:translateX(-50%);
+ z-index:0;pointer-events:none;
+ background:linear-gradient(180deg,
+  transparent 0%,rgba(34,37,43,.16) 4%,rgba(108,112,120,.47) 8%,
+  rgba(198,201,207,.86) 12%,#f4f5f7 18%,#eeeff2 25%,#b5b7bc 36%,
+  #5a5d63 48%,rgba(19,23,28,.86) 65%,rgba(7,10,13,.32) 80%,transparent 94%);
 }
 #creative > div > div:nth-child(8) > * {position:relative;z-index:1;}

@@ -30,16 +30,13 @@ const projectNotes={
   'p1-12':'以人物面部和大数字分层，读完倒计时仍能看清人物。',
   'p1-17':'红色帘幕形成舞台纵深，金色标题避开脸部。',
   'p1-18':'保留走秀街景和多人造型，以时装刊物式标题呈现发布。',
-  'horse-type':'骏马迎春的白色主题字样，独立输出方便换底与校字。',
-  letters:'「携手辛选」金色题字，笔触保留高光和毛边。',
-  'gold-type':'「all in 一切」落版字样，单独存档供合成与排版调整。',
   'preheat-raw':'保留人物受光和前景虚化，标题加入前先判断脸部安全区。',
   'day-text':'618 收官倒计时 3 天透明字层，可单独改字与位置。',
   'p1-02':'倒计时 3 天合成。大数字放在画面下半部，人物和场景仍可辨认。'
 };
-function art([id,title,note,shape], eager=false) {
+function art([id,title,note,shape,caption=title], eager=false) {
   note = note || projectNotes[id];
-  return '<figure class="shot '+(shape||'')+'"><button type="button" data-image="'+id+'" aria-label="放大查看 '+words(title)+'"><img src="'+src(id)+'" alt="'+words(title)+'" loading="'+(eager?'eager':'lazy')+'" decoding="async"></button><figcaption>'+words(title)+(note?'<small>'+words(note)+'</small>':'')+'</figcaption></figure>';
+  return '<figure class="shot '+(shape||'')+'"><button type="button" data-image="'+id+'" aria-label="放大查看 '+words(title)+'"><img src="'+src(id)+'" alt="'+words(title)+'" loading="'+(eager?'eager':'lazy')+'" decoding="async"></button><figcaption>'+words(caption)+(note?'<small>'+words(note)+'</small>':'')+'</figcaption></figure>';
 }
 const gallery = (items, style = 'gallery') => '<div class="'+style+'">'+items.map(item=>art(item)).join('')+'</div>';
 function tabs(container, labels, onPick, defaultIndex = 0) {
@@ -62,7 +59,7 @@ function tabs(container, labels, onPick, defaultIndex = 0) {
   return select;
 }
 const projectCarouselRefreshers=[];
-function projectCarousel(container,panel,labels,onPick,{kind='案例',delay=10000,autoplay=true,advance=null,visibilityTarget=null}={}){
+function projectCarousel(container,panel,labels,onPick,{kind='案例',delay=10000,autoplay=true,advance=null,visibilityTarget=null,slideFromLeft=false}={}){
   let index=0,enabled=autoplay&&!matchMedia('(prefers-reduced-motion: reduce)').matches,visible=false,hovered=false,timer;
   container.className='project-carousel';
   container.setAttribute('role','group');
@@ -83,15 +80,31 @@ function projectCarousel(container,panel,labels,onPick,{kind='案例',delay=1000
   const select=(next)=>{
     const previous=index;
     index=(next+labels.length)%labels.length;
+    const moving=previous!==index&&!matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const outgoing=moving&&slideFromLeft?panel.cloneNode(true):null;
     onPick(index);
     container.querySelector('.project-carousel-count').textContent=String(index+1).padStart(2,'0')+' / '+String(labels.length).padStart(2,'0');
     container.querySelector('.project-carousel-title').textContent=labels[index];
     panel.setAttribute('role','region');
     panel.setAttribute('aria-label',labels[index]);
     panel.setAttribute('aria-roledescription','轮播内容');
-    if(previous!==index&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    if(moving){
       panel.getAnimations().forEach(animation=>animation.cancel());
-      panel.animate([{opacity:.65,transform:'translateX('+(next>previous?12:-12)+'px)'},{opacity:1,transform:'translateX(0)'}],{duration:280,easing:'ease-out'});
+      if(outgoing){
+        panel.parentElement.querySelector('.workflow-type-outgoing')?.remove();
+        outgoing.removeAttribute('id');
+        outgoing.setAttribute('aria-hidden','true');
+        outgoing.inert=true;
+        outgoing.classList.add('workflow-type-outgoing');
+        panel.before(outgoing);
+        const direction=next>previous?1:-1;
+        const timing={duration:580,easing:'cubic-bezier(.32,.72,.28,1)'};
+        const exit=outgoing.animate([{transform:'translateX(0)'},{transform:'translateX('+direction*100+'%)'}],timing);
+        exit.finished.then(()=>outgoing.remove(),()=>outgoing.remove());
+        panel.animate([{transform:'translateX('+direction*-100+'%)'},{transform:'translateX(0)'}],timing);
+      }else{
+        panel.animate([{opacity:.65,transform:'translateX('+(next>previous?12:-12)+'px)'},{opacity:1,transform:'translateX(0)'}],{duration:280,easing:'ease-out'});
+      }
     }
     refresh();
   };
@@ -125,7 +138,8 @@ function projectCarousel(container,panel,labels,onPick,{kind='案例',delay=1000
     touchStart=null;
     if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.3){
       suppressClickUntil=performance.now()+500;
-      select(index+(dx<0?1:-1));
+      const forward=slideFromLeft?dx>0:dx<0;
+      select(index+(forward?1:-1));
     }else refresh();
   },{passive:true});
   panel.addEventListener('touchcancel',()=>{touchStart=null;refresh()},{passive:true});
@@ -145,39 +159,39 @@ wall('wall-middle',['cover-fashion-show','ready','p1-17','p3-color-styling','p1-
 wall('wall-bottom',['p1-01','cover-spring-runway','p3-10','p1-02','p3-02','p3-12','wish-cover-portrait','p2-06','xujie-cover']);
 
 const films=[
-  {title:'骏马生花',cover:'horse-cover',coverName:'封面题字 · 骏马迎春',video:'horse',credit:'初瑞雪 · 开年人设视频',intro:'以白马陪伴初瑞雪从雪山走到花田与城市，用由冬入春的旅程呈现她的新年亮相。',frames:[
+  {title:'骏马生花',cover:'horse-cover',coverName:'封面题字 · 骏马迎春',video:'horse',projectPath:'../spring-horse/index.html',credit:'初瑞雪 · 开年人设视频',intro:'以白马陪伴初瑞雪从雪山走到花田与城市，用由冬入春的旅程呈现她的新年亮相。',frames:[
     ['horse-0','00:05','雪山开场','冷色远山和人物侧影交代冬季。'],
     ["horse-shot-25", "00:25", "雪林见光", "逆光穿过雪林，让冬景开始转暖。"],
     ["horse-shot-33", "00:33", "花从雪中显现", "用花朵近景铺垫季节转换。"],
     ['horse-2','00:41','花田转场','白马穿过花田，把冬景接到新春。'],
     ['horse-3','01:00','白马奔跑','横向跟拍式构图和虚化拉开速度感。'],
     ["horse-shot-83", "01:23", "城市落点", "人物与白马面对城市，把奇幻旅程带回现实。"]]},
-  {title:'剑成',cover:'sword-cover',video:'sword',portrait:true,credit:'陈先生 · 亮剑回归直播',intro:'《剑成》是陈先生回归直播的预热片。影片以取火、铸剑和持剑亮相，铺垫回归。',frames:[
+  {title:'剑成',cover:'sword-cover',video:'sword',projectPath:'../mr-chen/index.html',portrait:true,credit:'陈先生 · 亮剑回归直播',intro:'《剑成》是陈先生回归直播的预热片。影片以取火、铸剑和持剑亮相，铺垫回归。',frames:[
     ['sword-0','00:05','人物出场','逆光先交代人物轮廓和氛围。'],
     ["sword-shot-12", "00:12", "狮影出现", "冰蓝色远景先建立狮王意象，与后段炉火形成冷暖反差。"],
     ['sword-2','00:29','火中锻造','红热金属与火花集中在锻造动作。'],
     ["sword-shot-46", "00:46", "质字印记", "烧红的字形把锻造过程落到品质主题。"],
     ["sword-shot-53", "00:53", "陈先生持剑", "正面近景将铸剑结果与主播形象关联。"],
     ['sword-4','01:02','剑阵收尾','近剑与远景重复的剑阵把主题收回到「成剑」。']]},
-  {title:'辛巴门徒',cover:'xujie-cover',coverName:'徐杰 · 写实版',video:'xujie',portrait:true,credit:'徐杰 · 拜师礼写实版',intro:'徐杰的角色进入宫殿、会见象征辛巴的狮王，再以权杖交接完成仪式。',frames:[
+  {title:'辛巴门徒',cover:'xujie-cover',coverName:'徐杰 · 写实版',video:'xujie',projectPath:'../xujie/index.html',portrait:true,credit:'徐杰 · 拜师礼写实版',intro:'徐杰的角色进入宫殿、会见象征辛巴的狮王，再以权杖交接完成仪式。',frames:[
     ['xujie-0','00:07','入殿','中轴和两侧狮群交代空间尺度。'],
     ["xujie-shot-13", "00:13", "徐杰角色近景", "用面部与头冠建立人物辨识。"],
     ['xujie-1','00:24','与狮王会面','对位构图交代人物关系。'],
     ["xujie-shot-42", "00:42", "狮王回应", "狮王近景把会面转向交接。"],
     ["xujie-shot-57", "00:57", "权杖与流光", "让光效绕着权杖向上，带入仪式高潮。"],
     ['xujie-2','01:03','殿内仪式','顶光和地面光效把视线收向仪式中心。']]},
-  {title:'逆境中开花',cover:'snow',coverName:'初瑞雪 · 人物传记',video:'snow',credit:'初瑞雪 · 人物传记',intro:'母女关系是主线，从童年与创业讲到舞台时刻，再回到辛选。',frames:[
+  {title:'逆境中开花',cover:'snow',coverName:'初瑞雪 · 人物传记',video:'snow',projectPath:'../churuixue/index.html',credit:'初瑞雪 · 人物传记',intro:'母女关系是主线，从童年与创业讲到舞台时刻，再回到辛选。',frames:[
     ['snow-frame-0','00:03','童年学步','手部的第一人称视角引出母女关系。'],
     ['snow-shot-55','00:55','深夜打包','手部近景和成堆包裹交代创业初期的打包工作。'],
-    ['snow-shot-66','01:06','母女合影','从手机屏幕看到母女合影，接回两人的故事。'],
-    ['snow-shot-120','02:00','创业段落','用散落的纸张和空下来的工位交代创业低谷。'],
+    ['snow-snowy-road','00:36.5','雪夜拦车','用第一人称镜头拍下急诊门外伸手拦车的瞬间，风雪和迎面的车灯加重了紧迫感。'],
+    ['snow-factory-entry','01:56.5','抱箱进入厂房','镜头跟着手里装满样品的纸箱踏入昏暗厂房，散落的纸张和设备交代创业低谷。'],
     ['snow-frame-2','03:11','舞台时刻','沿着舞台中轴切入高光场面。'],
-    ["snow-shot-226", "03:46", "回到辛选", "空镜与台上字样把人物故事接回辛选。"]]},
-  {title:'辛选年货为你而来',cover:'newyear',video:'newyear',portrait:true,credit:'辛选年货节 · 品牌宣传',intro:'由船锚、货车、山区产地和海运串起年货旅程，最后发出活动邀约。',frames:[
-    ['newyear-frame-0','00:03','海下船锚','从水下特写带出货源的第一段行程。'],
-    ['newyear-frame-1','00:09','车队出发','红色货车与封面中的物流主题呼应。'],
+    ['snow-stage-audience','03:54.5','台前与人群','从台上的视角望向挥动辛选红旗的人群，用满场的灯光和红旗收住回归段落。']]},
+  {title:'辛选年货为你而来',cover:'newyear',video:'newyear',projectPath:'../xinxuan-redesign/index.html',portrait:true,credit:'辛选年货节 · 品牌宣传',intro:'由船锚、货车、山区产地和海运串起年货旅程，最后发出活动邀约。',frames:[
+    ['newyear-selected-4','00:04','港口集结','红色集装箱船停靠在港口，码头吊机与船身同框。'],
+    ['newyear-selected-8','00:08','陆路待发','居中的红色货车与列队车辆、发射塔同框，交代运输启动前的阵仗。'],
     ["newyear-shot-18", "00:18", "产区交代", "山地全景配合产区字样，把货源讲具体。"],
-    ['newyear-frame-2','00:26','穿山运输','高位视角让车队与产地环境同框。'],
+    ['newyear-selected-30','00:30','空中吊运','俯拍直升机吊着酒樽飞越森林与瀑布，接出酒水就位的字幕。'],
     ["newyear-shot-36", "00:36", "海上运输", "海面与船只扩展年货集货的空间。"],
     ["newyear-shot-50", "00:50", "集结完毕", "港口全景与落版字样交代到货。"]]},
   {title:'一切就绪',cover:'ready',video:'ready-return-show',credit:'初瑞雪 · 8 月 8 日回归首秀',intro:'从城市与主播亮相切到团队筹备、海陆运输，最后回到首秀舞台。',frames:[
@@ -203,6 +217,10 @@ const films=[
     ["wish-shot-33", "00:33", "人马肖像", "黑色造型与马同框，将出发主题收回人物。"]]}
 ];
 function playButton(project) {
+  if(project.projectPath){
+    return '<a class="film-trigger" href="'+project.projectPath+'" aria-label="前往《'+words(project.title)+'》项目观看影片">'+
+      '<span aria-hidden="true">▶</span><span>前往项目观看</span></a>';
+  }
   return '<button class="film-trigger" type="button" data-video="'+project.video+'" aria-label="播放《'+words(project.title)+'》"><span aria-hidden="true">▶</span><span>播放</span></button>';
 }
 function filmCard(project, index) {
@@ -254,6 +272,16 @@ const pickFilmTab=projectCarousel($('film-tabs'),$('film-layout'),films.map(f=>f
   kind:'部影片',delay:5200,visibilityTarget:$('viewport'),
   advance:(index,select)=>{if(frame<films[film].frames.length-1)showFrame(frame+1);else select(index+1)}
 });
+const filmTabs=$('film-tabs');
+let lastFilmWheel=-Infinity;
+filmTabs.addEventListener('wheel',event=>{
+  if(event.ctrlKey||event.metaKey||!event.deltaY||Math.abs(event.deltaX)>Math.abs(event.deltaY))return;
+  event.preventDefault();
+  const now=performance.now();
+  const newGesture=now-lastFilmWheel>180;
+  lastFilmWheel=now;
+  if(newGesture)pickFilmTab(film+(event.deltaY>0?1:-1));
+},{passive:false});
 $('frame-prev').onclick=()=>{showFrame(frame-1);pickFilmTab.refresh()};
 $('frame-next').onclick=()=>{showFrame(frame+1);pickFilmTab.refresh()};
 $('more-films').innerHTML=films.map(filmCard).join('');
@@ -267,10 +295,10 @@ $('more-films').addEventListener('click',event=>{
 });
 
 const lists=[
-  ['opening','活动首屏','活动口号与开播信息挤在同一画面，视觉重心分散，氛围感不足。','以群像画面烘托活动氛围，活动名称、开播时间收拢在主标区域，主题聚焦、仪式感更强。'],
-  ['welfare','福利补贴','首屏直接跳转爆品清单，福利活动没有独立板块，福利感知弱。','单独搭建福利专区，优先突出活动频次与奖品，再展示商品，福利氛围感更强。'],
-  ['product','爆品 · 天气丹','商品图与卖点信息拥挤在单张卡片，信息堆叠，重点不突出。','重构信息层级，拆分主视觉场景种草图与卖点模块，双卖点卡片独立承载内容，阅读动线更顺畅。'],
-  ['food','食品零食','模块布局较散，标题层级不清晰，商品视觉重点不足。','食品零食专区新版采用三栏卡片布局，统一商品展示规格，强化标题层级与视觉动线，提升页面美观度和浏览效率。'],
+  ['opening','活动首屏','旧版的活动口号和开播信息集中在同一屏。','新版用群像建立活动场面，把活动名和开播时间集中到主标。'],
+  ['welfare','福利补贴','首屏往下直接进入爆品清单。','新版独立设置福利区，先讲频次和奖品，再列出对应商品。'],
+  ['product','爆品 · 天气丹','商品小图和多行卖点挤在同一张通用卡。','新版用品牌与系列、场景图和两张卖点卡分层展示。'],
+  ['food','食品零食','原有三列网格，金边与红色标签重复出现。','新版保留三列，改为浅底商品卡。源图的英文副标题仍沿用美妆个护文案。'],
   ['entry','直播入口','结尾提示到直播间查看商品。','新版补了搜索账号和关注主播两步实机指引。']
 ];
 function listLongView(key,title,note){
@@ -278,18 +306,18 @@ function listLongView(key,title,note){
     '<div class="list-long-window" tabindex="0" role="region" aria-label="'+words(title)+'">'+
     '<img src="'+src(key)+'" alt="'+words(title)+'" loading="lazy" decoding="async"></div></figure>';
 }
-tabs($('list-tabs'),lists.map(item=>item[1]),index=>{
-  const [key,title,oldNote,newNote]=lists[index];
-  $('list-panel').innerHTML='<div class="list-comparison" aria-label="'+words(title)+'修改前后对照">'+
-    '<section class="list-old"><h3>改前 · '+words(title)+'</h3>'+art([key+'-old',title+' · 改前',oldNote])+'</section>'+
-    '<section class="list-new"><h3>改后 · '+words(title)+'</h3>'+art([key+'-new',title+' · 改后',newNote])+'</section>'+
-    '</div>';
-});
+$('list-panel').innerHTML='<div class="list-comparison" aria-label="商品清单修改前后对照">'+
+  lists.map(([key,title,oldNote,newNote])=>
+    '<section class="list-pair"><h3>'+words(title)+'</h3>'+
+    art([key+'-old',title+' · 改前','','','改前'])+
+    art([key+'-new',title+' · 改后','','','改后'])+
+    '<dl class="list-pair-notes"><div><dt>问题</dt><dd>'+words(oldNote)+'</dd></div>'+
+    '<div><dt>改法</dt><dd>'+words(newNote)+'</dd></div></dl></section>').join('')+'</div>';
 $('list-full').innerHTML=listLongView('campaign-list-original','改前完整原图','活动首屏到直播入口')+
   listLongView('campaign-list-revised','改后完整长图','五个存档模块按页面顺序汇总');
 const screenGroups=[
   {key:'special',title:'主题专场',picks:['screen-clothing-event','screen-themed-moon','screen-themed-supermarket','screen-themed-store']},
-  {key:'daily',title:'日播情景',picks:['daily-0867','daily-0881','daily-0871','live-0885','daily-0865','daily-0876']}
+  {key:'storefronts',title:'品牌场景店铺',scrollable:true}
 ];
 const screenObserver=new IntersectionObserver(entries=>{
   for(const entry of entries){
@@ -302,7 +330,7 @@ const screenObserver=new IntersectionObserver(entries=>{
   }
 },{threshold:.2});
 function screenThumb(item){
-  return '<img src="'+src(item.key)+'" alt="" loading="lazy" decoding="async">'+
+  return '<img src="'+src(item.thumb||item.key)+'" alt="" loading="lazy" decoding="async">'+
     '<span>'+words(item.title)+'</span>'+(item.video?'<i aria-hidden="true">▶</i>':'');
 }
 function screenGallery(items){
@@ -356,25 +384,26 @@ const stageContributions={
   'campaign-cards':['三联屏视觉、动态合成与卡牌物料设计','开场 / 持续动效 · 品牌卡牌 · 拍摄物料'],
   'campaign-chess':['金狮棋盘场景与三联屏动态设计','三联屏动效 · 现场效果对照'],
   'campaign-xujie-crown':['皇冠场景设计与裸眼屏体适配','皇冠三联动效 · 静态效果稿'],
-  'campaign-d11':['狮王主视觉与火焰场景延展','三联屏动效 · 同场进场视频'],
-  'campaign-618':['皇冠主屏视觉与动态合成','主屏动效 · 现场效果对照']
+  'campaign-d11':['狮王主视觉与火焰场景延展','三联屏动效 · 同场进场视频']
 };
 function screenContribution(item){
-  const [work,delivery]=stageContributions[item.id]||['商品屏视觉与拍摄背景设计',
-    item.design.video?'商品动态背景':/triple|gapped/.test(item.design.key)?'三联屏效果稿':'商品屏效果稿'];
+  const [work,delivery]=stageContributions[item.id];
   return '<dl class="case-contribution"><div><dt>我的工作</dt><dd>'+words(work)+'</dd></div><div><dt>交付</dt><dd>'+words(delivery)+'</dd></div></dl>';
 }
-function mountScreenCases(tabId,panelId,items){
-  const panel=$(panelId),isStage=tabId==='screen-on-site-tabs';
+function mountStageCases(items){
+  const panel=$('screen-on-site-panel');
   const render=index=>{
-    panel.querySelectorAll('video').forEach(video=>video.pause());
+    panel.querySelectorAll('video').forEach(video=>{
+      screenObserver.unobserve(video);
+      video.pause();
+    });
     const item=items[index];
     panel.innerHTML='<article class="screen-case"'+(item.id?' id="'+item.id+'"':'')+'>'+
       '<header class="screen-comparison-heading"><div><h4 class="source-sr-only">'+words(item.title)+'</h4><p>'+words(item.note)+'</p></div>'+
       (item.cover?'<a class="case-link" href="#'+item.cover+'">看同场封面 ↗</a>':'')+'</header>'+screenContribution(item)+
-      '<div class="screen-comparison-grid">'+screenComparison(item.design,'屏幕设计',true)+
-      (!isStage&&item.live?screenComparison(item.live,item.liveLabel||'现场实拍',true):'')+'</div>'+
-      (isStage?stageSupportingViews(item):(item.materials?screenMaterials(item):''))+'</article>';
+      '<div class="screen-comparison-grid">'+screenComparison(item.design,'屏幕设计',true)+'</div>'+
+      stageSupportingViews(item)+'</article>';
+    panel.querySelectorAll('video').forEach(video=>screenObserver.observe(video));
     panel.querySelectorAll('[data-stage-view]').forEach(button=>button.onclick=()=>{
       const view=button.dataset.stageView;
       panel.querySelectorAll('[data-stage-view]').forEach(tab=>tab.setAttribute('aria-pressed',String(tab===button)));
@@ -384,8 +413,8 @@ function mountScreenCases(tabId,panelId,items){
       });
     });
   };
-  return projectCarousel($(tabId),panel,items.map(item=>item.title),render,
-    isStage?{kind:'个大型活动',delay:10000}:{kind:'个商品屏',autoplay:false});
+  return projectCarousel($('screen-on-site-tabs'),panel,items.map(item=>item.title),render,
+    {kind:'个大型活动',delay:10000});
 }
 const stageCases=screenWork.onSite.filter(item=>item.id);
 const pairedProductCases=screenWork.onSite.filter(item=>item.design.key.startsWith('d11-'));
@@ -396,23 +425,50 @@ const productCases=[
     title:item.title,
     note:item.note,
     design:{key:item.key,title:item.kind,video:item.video},
-    materials:item.materials,
-    materialsTitle:'静态效果稿'
+    materials:item.materials
   }))
 ];
-const selectStage=mountScreenCases('screen-on-site-tabs','screen-on-site-panel',stageCases);
-mountScreenCases('screen-product-tabs','screen-product-panel',productCases);
+const selectStage=mountStageCases(stageCases);
+const productPages=[];
+for(let index=0;index<productCases.length;index+=2){
+  productPages.push(productCases.slice(Math.min(index,Math.max(0,productCases.length-2)),index+2));
+}
+const productPanel=$('screen-product-panel');
+const productTabs=$('screen-product-tabs');
+function productScreen(item){
+  const images=[
+    ...(item.live?[[item.live,'现场实拍']]:[]),
+    ...(item.materials||[]).map(asset=>[asset,'静态稿'])
+  ];
+  const links=images.map(([asset,label])=>{
+    const title=words(item.title+' · '+asset.title);
+    return '<button type="button" class="case-link" data-image="'+asset.key+
+      '" data-image-title="'+title+'" aria-label="放大查看 '+title+'">'+label+' ↗</button>';
+  }).join('');
+  return '<article class="screen-case product-screen">'+
+    '<div class="product-screen-art">'+screenAsset({...item.design,title:item.title+' · '+item.design.title},true)+'</div>'+
+    '<footer class="product-screen-caption"><div><h4>'+words(item.title)+'</h4>'+
+    '<p>'+words(item.note)+'</p></div>'+links+'</footer></article>';
+}
+projectCarousel(productTabs,productPanel,productPages.map(page=>page.map(item=>item.title).join(' / ')),index=>{
+  productPanel.querySelectorAll('video').forEach(video=>video.pause());
+  productPanel.innerHTML=productPages[index].map(productScreen).join('');
+},{kind:'组商品屏',autoplay:false});
+productTabs.querySelector('.project-carousel-title').classList.add('source-sr-only');
 function mountScreen(group){
-  const items=group.picks.map(key=>screenWork[group.key].find(item=>item.key===key));
+  const collection=screenWork[group.key];
+  const items=group.picks?group.picks.map(key=>collection.find(item=>item.key===key)):collection;
   const section=document.createElement('section');
   const heading='screens-'+group.key;
   section.className='screen-grade';
+  section.classList.toggle('screen-grade-scrollable',!!group.scrollable);
   section.setAttribute('aria-labelledby',heading);
   section.innerHTML='<header class="screen-grade-head"><h4 id="'+heading+'">'+words(group.title)+'</h4></header>'+
     '<div class="screen-feature"></div><div class="screen-picks" role="group" aria-label="'+words(group.title)+'素材"></div>';
   $('screen-showcase').append(section);
   const player=section.querySelector('.screen-feature');
   const picks=section.querySelector('.screen-picks');
+  if(group.scrollable)picks.tabIndex=0;
   picks.innerHTML=items.map(item=>'<button type="button" aria-pressed="false">'+screenThumb(item)+'</button>').join('');
   const buttons=[...picks.children];
   function select(index){
@@ -437,7 +493,7 @@ function mountScreen(group){
 }
 screenGroups.forEach(mountScreen);
 const extras=screenWork.s.filter(item=>item.key==='motion-beacon');
-$('screen-structure').innerHTML=art(['structure','屏体编号','点击放大查看屏体位置','native'],true);
+$('screen-structure').innerHTML=art(['structure','双十一舞台屏位图','','native'],true);
 const mockup=screenWork.proof.find(item=>item.key==='mockup');
 $('screen-proof').innerHTML='<div class="screen-proof-grid">'+extras.map(item=>
   '<figure>'+screenAsset(item)+'<figcaption>'+words(item.title)+'</figcaption></figure>'
@@ -460,7 +516,8 @@ const grades=[
       ['cover-fashion-sail','《启航 · 赴大秀之约》','秋冬时装秀'],
       ['cover-sn-lab','SN_LAB · 自然规律','发布会预告'],
       ['cover-chen-stage','《辛陈所向》','陈先生'],
-      ['cover-preparations','《筹备全记录》','发布会幕后']
+      ['cover-preparations','《筹备全记录》','发布会幕后'],
+      ['cover-greater-bay','广货出海 · 共赴大湾区直播盛会','初瑞雪 · 活动预热']
     ],series:{title:'618 收官倒计时',layout:'countdown-gallery',id:'cover-618',items:[
       ['p1-02','倒计时 3 天','暖色逆光'],
       ['p1-12','倒计时 2 天','白西装近景'],
@@ -494,7 +551,7 @@ const grades=[
       ['cover-phone','免费送手机','赠品'],
       ['p2-04','1 块钱 · 层层豪礼','参与门槛'],
       ['p2-02','品牌送礼啦','品牌礼品'],
-      ['cover-gift-fifty','五千万元礼物','群像福利'],
+      ['cover-free-order','人手一单免费送','618 品牌盛典'],
       ['cover-ruby','I DO · 顶级彩宝','珠宝福利']
     ]}
   ]},
@@ -503,15 +560,14 @@ const grades=[
       ['p3-color-styling','高级感色彩穿搭','配色搭配'],
       ['p3-01','安热沙小金瓶','防晒'],
       ['p1-15','超前剧透 · 秀场 Look','上身搭配'],
-      ['p3-10','老钱衬衫','衬衫上身'],
+      ['cover-fashion-character-139','《见衣识人》','时装大片'],
       ['p3-sea-cucumber','这一口海参，要过几关？','海参溯源'],
       ['p3-xiaodu-course','小度 · 顶级高思课','学习设备'],
-      ['p3-night-skincare','晚间护肤','使用场景'],
+      ['cover-derucci-quality','辛选品控 · 慕思好床垫','床垫实测'],
       ['p3-freeze-dried','快手冻干女王','冻干护肤'],
-      ['p3-calcium-iron-zinc','补前先认钙铁锌','营养饮品'],
+      ['cover-midautumn-daoxiangcun','中秋排面 · 稻香村月饼','中秋礼盒'],
       ['p3-02','出行霸主 · 大容量箱王','容量'],
-      ['p2-06','他的大米，补贴 50 万斤','大米种草'],
-      ['p3-03','一条牛仔裤的十种搭配','同款多搭']
+      ['p2-06','他的大米，补贴 50 万斤','大米种草']
     ]}
   ]},
   {tab:'P4 · 直播切片',groups:[
@@ -582,7 +638,24 @@ $('cover-panel').addEventListener('keydown',event=>{
   }
 });
 new ResizeObserver(updateCoverRails).observe($('cover-panel'));
+let lastCoverWheel=-Infinity;
+$('cover-panel').addEventListener('wheel',event=>{
+  const rail=event.target.closest('.cover-wheel .cover-carousel');
+  if(!rail||event.ctrlKey||event.metaKey||Math.abs(event.deltaY)<=Math.abs(event.deltaX))return;
+  const direction=Math.sign(event.deltaY);
+  const edge=rail.scrollWidth-rail.clientWidth;
+  if(direction>0?rail.scrollLeft>=edge-2:rail.scrollLeft<=2)return;
+  event.preventDefault();
+  const now=performance.now();
+  const newGesture=now-lastCoverWheel>140;
+  lastCoverWheel=now;
+  if(!newGesture)return;
+  const step=rail.children[1].offsetLeft-rail.children[0].offsetLeft;
+  rail.scrollBy({left:direction*step,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+},{passive:false});
 const selectCover=tabs($('cover-tabs'),grades.map(grade=>grade.tab),index=>{
+  $('cover-panel').classList.toggle('cover-wheel',index===0);
+  lastCoverWheel=-Infinity;
   const grade=grades[index];
   if(index===3){
     $('cover-panel').innerHTML='<section class="clip-comparison" id="clip-revisions" aria-label="之前与现在的直播切片封面对照">'+
@@ -634,15 +707,36 @@ const coverRevisions=[
     ['cover-xujie','《上场》','用近景突出主角，标题避开面部。'],
     ['p1-03','《618 品牌集结号》','标题放在上方，给主角和分层站位的品牌阵容留出空间。'],
     ['p1-04','《我们的 9 年》','用上下两段场景讲清人物的今昔关系。'],
-    ['cover-clothing-character','《见衣识人》','主角清晰，后排用动态虚化保留走秀氛围。'],
+    ['cover-fashion-character-139','《见衣识人》','主角清晰，后排用动态虚化保留走秀氛围。'],
     ['cover-che-love','《澈爱》','收暗背景，聚光留给人像和片名。']
   ]]
 ];
 $('cover-revision-groups').innerHTML=coverRevisions.map(([title,style,items])=>
   '<section class="cover-revision '+style+'"><h3>'+words(title)+'</h3>'+
   gallery(items,'gallery cover-revision-grid')+'</section>').join('');
+const typographyCategories=['毛笔书法','情绪手写','时尚细体','金属立体','促销图形','现代组合排版'];
+const typographyNumber=index=>String(index+1).padStart(2,'0');
+const typographyBoards=[
+  ...typographyCategories.map((title,index)=>({
+    title,path:'six-title-crops/board-'+typographyNumber(index)
+  })),
+  ...typographyCategories.map((title,index)=>({
+    title:title+' · 一级封面补充',path:'p1-title-crops/board-'+typographyNumber(index)
+  }))
+];
+const typographySlide=$('work-type-slide');
+const typographyPath=index=>src('typography/'+typographyBoards[index].path);
+projectCarousel($('work-type-controls'),typographySlide,typographyBoards.map(board=>board.title),i=>{
+  const label=typographyNumber(i)+' · '+typographyBoards[i].title;
+  typographySlide.innerHTML='<button class="source-board" type="button" data-source-board aria-label="放大查看 '+words(label)+'">'+
+    '<img src="'+typographyPath(i)+'" alt="'+words(label)+'" width="3840" height="2160" loading="lazy" decoding="async"></button>';
+  const image=typographySlide.querySelector('img');
+  image.addEventListener('load',()=>{
+    if(image.isConnected) new Image().src=typographyPath((i+1)%typographyBoards.length);
+  },{once:true});
+},{kind:'张字样图',delay:5600,slideFromLeft:true,visibilityTarget:typographySlide.parentElement});
+
 const workflows=[
- ['字样设计','三种路径：文生字、带参考生成、字形结构参考。生成后在 PS 修整字形与边缘。',[['horse-type','主题字样'],['letters','活动金色字样','','wide'],['gold-type','活动落版字样','','wide']]],
  ['人物光影','618 收官预热',[
    ['workflow-portrait-source','01 人物素材','保留主角的白西装'],
    ['workflow-portrait-reference','02 俯拍参考','用人流虚化突出主角'],
@@ -654,15 +748,18 @@ const workflows=[
  }],
  ['分层交付','屏幕先对齐屏体与动态背景，封面另存可替换的标题图层。',[['day-text','倒计时透明字层'],['p1-02','合成封面'],['chess','活动屏幕设计稿','','wide']]]
 ];
-tabs($('work-tabs'),workflows.map(w=>w[0]),i=>{
-  const [title,note,items,portrait]=workflows[i];
+tabs($('work-tabs'),['字样设计',...workflows.map(w=>w[0])],i=>{
+  $('work-typography').hidden=i!==0;
+  $('work-other').hidden=i===0;
+  if(i===0)return;
+  const [title,note,items,portrait]=workflows[i-1];
   const content=portrait
     ?'<div class="portrait-process"><div class="portrait-sequence">'+gallery(items,'gallery portrait-steps')+
       '<section class="portrait-wardrobe"><h4>04 局部换衣</h4><div class="portrait-wardrobe-pair">'+
       art(portrait.shirt)+'<span class="portrait-arrow" aria-hidden="true">→</span>'+art(portrait.revised)+
       '</div></section></div>'+art(portrait.result)+'</div>'
     :gallery(items,'work-row');
-  $('work-panel').innerHTML='<div class="panel"><h3>'+words(title)+'</h3><p>'+words(note)+'</p>'+content+'</div>';
+  $('work-other').innerHTML='<div class="panel"><h3>'+words(title)+'</h3><p>'+words(note)+'</p>'+content+'</div>';
 });
 
 const viewer=$('viewer');
@@ -692,13 +789,13 @@ document.addEventListener('click',event=>{
   if(sourceScale){const stage=viewer.querySelector('.source-board-stage');const enlarged=stage.classList.toggle('is-enlarged');sourceScale.setAttribute('aria-pressed',String(enlarged));sourceScale.textContent=enlarged?'适合屏幕':'放大细节';return;}
   const board=event.target.closest('[data-source-board]');
   if(board){
-    const background=board.querySelector('.overview-background');
     const image=board.querySelector('img');
-    const artwork=background
-      ?background.outerHTML.replace(' id="overview-background-copy"','')
+    const artwork=board.dataset.artwork
+      ?'<img src="'+src(board.dataset.artwork)+'" alt="'+words(board.dataset.artworkLabel)+'">'
       :'<img src="'+image.getAttribute('src')+'" alt="'+words(image.alt)+'">';
+    const stageClass=board.closest('.workflow-type-slide')?'source-board-stage workflow-type-viewer':'source-board-stage';
     openViewer('<div class="source-board-tools"><button type="button" data-source-scale aria-pressed="false">放大细节</button></div>'+
-      '<div class="source-board-stage" tabindex="0">'+artwork+'</div>');
+      '<div class="'+stageClass+'" tabindex="0">'+artwork+'</div>');
     return;
   }
   const video=event.target.closest('[data-video]');
@@ -706,7 +803,9 @@ document.addEventListener('click',event=>{
   const trigger=event.target.closest('[data-image]');
   if(!trigger)return;
   const image=trigger.querySelector('img');
-  openViewer('<img src="'+image.getAttribute('src')+'" alt="'+words(image.alt)+'"><p>'+words(image.alt)+'</p>');
+  const title=words(image?.alt||trigger.dataset.imageTitle);
+  const source=image?.getAttribute('src')||src(trigger.dataset.image);
+  openViewer('<img src="'+source+'" alt="'+title+'"><p>'+title+'</p>');
 });
 viewer.querySelector('.close').onclick=()=>viewer.close();
 viewer.addEventListener('click',event=>{if(event.target===viewer)viewer.close()});

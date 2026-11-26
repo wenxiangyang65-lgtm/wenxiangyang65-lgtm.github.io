@@ -280,6 +280,9 @@ window.initializeCatalogGlyphs = function (reduced) {
       // Measure each DOM letter so the small glyphs settle into the same positions as the live labels.
       const style = getComputedStyle(row);
       const font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
+      const number = row.querySelector('.catalog-category-number');
+      const numberStyle = number && getComputedStyle(number);
+      const numberFont = numberStyle && `${numberStyle.fontWeight} ${numberStyle.fontSize} ${numberStyle.fontFamily}`;
       mask.width = Math.ceil(bounds.width) + 4;
       mask.height = Math.ceil(bounds.height) + 4;
       ink.font = font;
@@ -290,6 +293,7 @@ window.initializeCatalogGlyphs = function (reduced) {
       if (letters.length) {
         for (const letter of letters) {
           const position = letter.getBoundingClientRect();
+          ink.font = letter.parentElement === number ? numberFont : font;
           ink.fillText(letter.firstChild.data, position.left - bounds.left + 2, mid);
         }
       } else {
