@@ -240,6 +240,7 @@ const storyPreview=$('story-preview-video');
 const storyMotionToggle=$('story-motion-toggle');
 const storyMotionPreference=matchMedia('(prefers-reduced-motion: reduce)');
 let storyMotion=!storyMotionPreference.matches, storyVisible=false;
+let storyFrameRequestedAt=0;
 const shotNumber=index=>String(index+1).padStart(2,'0');
 const storyClip=(key,thumbnail=false)=>'./media/story-clips/'+(thumbnail?'thumbnails/':'')+key+'.mp4?v=20261202-hd';
 function syncStoryMotion(){
@@ -248,10 +249,16 @@ function syncStoryMotion(){
   storyMotionToggle.setAttribute('aria-pressed',String(storyMotion));
   storyBody.querySelectorAll('video[data-story-preview]').forEach(video=>{
     if(!play){video.pause();return}
-    if(!video.hasAttribute('src'))video.src=video.dataset.storyPreview;
+    if(!video.hasAttribute('src')){
+      if(video!==storyPreview&&storyPreview.readyState<2&&!storyPreview.error)return;
+      if(video===storyPreview)storyFrameRequestedAt=performance.now();
+      video.src=video.dataset.storyPreview;
+    }
     if(video.paused)video.play().catch(()=>{});
   });
 }
+storyPreview.addEventListener('loadeddata',syncStoryMotion);
+storyPreview.addEventListener('error',syncStoryMotion);
 new IntersectionObserver(([entry])=>{
   storyVisible=entry.isIntersecting;
   syncStoryMotion();
@@ -312,7 +319,12 @@ function pickFilm(i) {
 }
 const pickFilmTab=projectCarousel($('film-tabs'),$('film-layout'),films.map(f=>f.title),pickFilm,{
   kind:'部影片',delay:5200,visibilityTarget:$('viewport'),
-  advance:(index,select)=>{if(frame<films[film].frames.length-1)showFrame(frame+1);else select(index+1)}
+  advance:(index,select)=>{
+    // Give a slow connection time to show the shot before advancing.
+    if(storyMotion&&!storyPreview.error&&storyPreview.currentTime<1&&performance.now()-storyFrameRequestedAt<20000)return;
+    if(frame<films[film].frames.length-1)showFrame(frame+1);
+    else select(index+1);
+  }
 });
 const filmTabs=$('film-tabs');
 let lastFilmWheel=-Infinity;
