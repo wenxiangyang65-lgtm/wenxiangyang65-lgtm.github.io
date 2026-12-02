@@ -13,6 +13,7 @@ button { font: inherit; cursor: pointer; }
 button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 
 .case-page { width: min(100%, 1480px); margin-inline: auto; padding: 0 clamp(16px, 4vw, 64px) 56px; }
+.case-page.compact-notes { --case-note-scale: .5; }
 .case-header {
   display: flex;
   align-items: baseline;
@@ -21,13 +22,14 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outlin
   gap: 4px 24px;
   padding: clamp(20px, 4vw, 52px) 0 clamp(16px, 2vw, 28px);
 }
-.case-header h1 { font-size: clamp(23px, 3vw, 44px); line-height: 1.22; font-weight: 550; }
-.case-header p, figcaption { color: var(--muted); font-size: clamp(11px, 1vw, 13px); }
+.case-header h1 { font-size: calc(clamp(23px, 3vw, 44px) * var(--case-heading-scale, 1)); line-height: 1.22; font-weight: 550; }
+.case-header p, figcaption { color: var(--muted); font-size: calc(clamp(11px, 1vw, 13px) * var(--case-note-scale, 1)); }
 
 .case-media { margin: 0 auto; }
 .case-cover .artwork { max-width: 100%; margin-inline: auto; }
 .case-cover .portrait { max-width: min(100%, 780px); }
 .single-caption, .case-cover figcaption { text-align: center; }
+.single-caption { font-size: calc(1em * var(--case-note-scale, 1)); }
 
 .motion-frame { max-width: min(100%, calc(79vh * var(--aspect))); margin-inline: auto; }
 @supports (height: 1svh) {
@@ -69,11 +71,11 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outlin
   border-block-start: 1px solid color-mix(in srgb, var(--fg) 23%, transparent);
   padding-top: 14px;
 }
-.case-brief dt { color: var(--muted); font-size: 12px; margin-bottom: 2px; }
-.case-brief dd { font-size: clamp(14px, 1.25vw, 16px); line-height: 1.65; }
+.case-brief dt { color: var(--muted); font-size: calc(12px * var(--case-note-scale, 1)); margin-bottom: 2px; }
+.case-brief dd { font-size: calc(clamp(14px, 1.25vw, 16px) * var(--case-note-scale, 1)); line-height: 1.65; }
 
 .case-section + .case-section { margin-top: clamp(32px, 6vw, 80px); }
-.case-section h2 { font-size: 14px; font-weight: 550; margin-bottom: 12px; }
+.case-section h2 { font-size: calc(14px * var(--case-heading-scale, 1)); font-weight: 550; margin-bottom: 12px; }
 .case-grid { display: grid; grid-template-columns: repeat(var(--columns), minmax(0, 1fr)); gap: clamp(16px, 2vw, 28px); }
 .case-grid-single .portrait { width: min(100%, 540px); margin-inline: auto; }
 .artwork { display: block; width: 100%; padding: 0; border: 0; background: transparent; cursor: zoom-in; }

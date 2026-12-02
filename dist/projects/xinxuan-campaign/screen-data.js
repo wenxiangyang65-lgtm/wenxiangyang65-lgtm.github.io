@@ -4,14 +4,15 @@ const screenWork = {
       id: 'campaign-cards',
       cover: 'cover-d11',
       title: '双十一 · 陈先生金色卡牌',
+      triptych: true,
+      shortTitle: '金色卡牌',
       note: '中屏突出陈先生与王牌，两翼依次展开品牌卡牌。拍摄道具沿用同一套卡面。',
       design: {key:'card-stage-opening', title:'裸眼三联 · 开场动效', video:true},
       live: {key:'card-venue-motion', title:'现场画面 · AI 动态处理', video:true},
-      liveLabel: '现场与 AI 动态',
+      stageReference: {key:'card-venue-reference', title:'现场屏显效果参考'},
       reels: [
         {key:'card-stage-hold', title:'裸眼三联 · 持续动效', video:true},
-        {key:'card-ai-scene', title:'陈先生出镜 · 卡牌 AI 镜头', video:true},
-        {key:'card-venue-reference', title:'现场屏显效果参考'}
+        {key:'card-ai-scene', title:'陈先生出镜 · 卡牌 AI 镜头', video:true}
       ],
       materials: [
         {key:'card-prop-ace', title:'王牌主视觉'},
@@ -44,6 +45,8 @@ const screenWork = {
       id: 'campaign-chess',
       cover: 'cover-d11',
       title: '双十一 · 金狮与象棋',
+      triptych: true,
+      shortTitle: '金狮象棋',
       note: '金狮与王棋落在中屏，棋子沿两翼展开。',
       design: {key:'motion-chess', title:'三联动效', video:true},
       live: {key:'onsite-d11-chess', title:'现场照片 · 顶屏与队列正面'}
@@ -52,6 +55,8 @@ const screenWork = {
       id: 'campaign-xujie-crown',
       cover: 'cover-d11',
       title: '双十一 · 徐杰皇冠裸眼',
+      triptych: true,
+      shortTitle: '徐杰皇冠',
       note: '红宝石皇冠居中，左右异形屏延续晶体边框。',
       design: {key:'xujie-crown-stage', title:'红宝石皇冠 · 裸眼动效', video:true},
       live: {key:'xujie-crown-venue', title:'皇冠屏 · 现场效果片', video:true},
@@ -63,6 +68,7 @@ const screenWork = {
       id: 'campaign-d11',
       cover: 'cover-d11',
       title: '双十一 · 红色狮王',
+      shortTitle: '红色狮王',
       note: '火焰狮王落在中屏，红光延伸到两翼，入场队列沿中轴经过。',
       design: {key:'motion-lion', title:'三联动效', video:true},
       live: {key:'onsite-d11-lion-photo', title:'现场照片 · 狮王顶屏与进场队列'},

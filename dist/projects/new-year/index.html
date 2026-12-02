@@ -29,6 +29,9 @@
     /* Motion wrappers must retain the poster's artboard coordinates. */
     .piece.scroll-motion { position: absolute; }
     .piece img { display: block; width: 100%; height: 100%; object-fit: fill; }
+    .scroll-motion.phone-motion { position: absolute; left: 1.07143%; top: 23.78498%; width: 29.35714%; height: 62.66569%; }
+    .scroll-motion.phone-motion > video[data-motion-src] { object-fit: fill; border-radius: 17% / 8%; }
+    .scroll-motion.door-motion > video[data-motion-src] { object-fit: fill; border-radius: 4.8% / 5.72%; }
     .piece:focus-visible { z-index: 5; outline: 3px solid #f2cb81; outline-offset: 3px; }
     .piece-hint { position: absolute; right: 12px; bottom: 12px; padding: 8px 12px; border: 1px solid #f0c69099; border-radius: 999px; background: rgba(20,12,8,.84); color: #fff3df; font-size: clamp(9px,.85vw,14px); line-height: 1; letter-spacing: .05em; opacity: 0; transform: translateY(5px); pointer-events: none; }
     @media (hover: hover) and (pointer: fine) {
@@ -61,7 +64,9 @@
     .viewer-zoom { min-width: 42px; text-align: center; font-variant-numeric: tabular-nums; }
     .viewer-stage { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; }
     .viewer-canvas { display: flex; align-items: center; justify-content: center; min-width: 100%; min-height: 100%; }
-    .viewer-image { display: block; max-width: none; height: auto; flex: none; user-select: none; -webkit-user-drag: none; }
+    .viewer-figure { position: relative; flex: none; }
+    .viewer-figure > .door-motion { position: absolute; inset: 0; }
+    .viewer-image { display: block; max-width: none; height: auto; user-select: none; -webkit-user-drag: none; }
     @media (max-width: 600px) { dialog { width: 100vw; height: 100dvh; border: 0; border-radius: 0; } .viewer-bar { gap: 3px; padding: 5px; font-size: 11px; } .viewer-bar button { min-width: 29px; padding: 0 5px; } .viewer-title { max-width: 27vw; } }
   .base-hd{position:absolute;left:0;z-index:0;display:block;width:100%;height:auto;pointer-events:none}
 </style>
@@ -116,10 +121,20 @@
     <button id="motion-poster-new-years-eve" class="piece scroll-motion motion-piece" type="button" style="left:65.98958%;top:14.84986%;width:29.47917%;height:7.91367%" data-detail="assets/poster-new-years-eve.webp?v=20261010-hd" data-label="除夕夜海报" aria-label="放大查看：除夕夜海报"><img src="assets/poster-new-years-eve.webp?v=20261010-hd" width="566" height="1012" alt="除夕夜海报" loading="lazy" decoding="async"><video data-motion-src="assets/motion/poster-new-years-eve.mp4?v=20261023" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video><span class="piece-hint" aria-hidden="true">查看细节 ↗</span></button>
     <button id="motion-poster-day1" class="piece scroll-motion motion-piece" type="button" style="left:4.89583%;top:22.93556%;width:29.42708%;height:7.90585%" data-detail="assets/poster-day1.webp?v=20261010-hd" data-label="大年初一海报" aria-label="放大查看：大年初一海报"><img src="assets/poster-day1.webp?v=20261010-hd" width="565" height="1011" alt="大年初一海报" loading="lazy" decoding="async"><video data-motion-src="assets/motion/poster-day1.mp4?v=20261023" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video><span class="piece-hint" aria-hidden="true">查看细节 ↗</span></button>
     <button id="motion-poster-lantern" class="piece scroll-motion motion-piece" type="button" style="left:35.46875%;top:22.93556%;width:29.47917%;height:7.90585%" data-detail="assets/poster-lantern.webp?v=20261010-hd" data-label="元宵节海报" aria-label="放大查看：元宵节海报"><img src="assets/poster-lantern.webp?v=20261010-hd" width="566" height="1011" alt="元宵节海报" loading="lazy" decoding="async"><video data-motion-src="assets/motion/poster-lantern.mp4?v=20261023" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video><span class="piece-hint" aria-hidden="true">查看细节 ↗</span></button>
-    <button class="piece piece-section" type="button" style="left:4.27083%;top:31.43572%;width:92.34375%;height:13.45011%" data-detail="assets/online-complete.webp?v=20261010-hd" data-label="线上应用完整画面" aria-label="放大查看：线上应用完整画面"><img src="assets/online-complete.webp?v=20261010-hd" width="1773" height="1720" alt="线上应用完整画面" loading="lazy" decoding="async"><span class="piece-hint" aria-hidden="true">查看细节 ↗</span></button>
+    <button id="online-application" class="piece piece-section" type="button" style="left:4.27083%;top:31.43572%;width:92.34375%;height:13.45011%" data-detail="assets/online-complete.webp?v=20261010-hd" data-label="线上应用完整画面" aria-label="放大查看：线上应用完整画面">
+      <img src="assets/online-complete.webp?v=20261010-hd" width="1773" height="1720" alt="线上应用完整画面" loading="lazy" decoding="async">
+      <span class="scroll-motion phone-motion" data-viewer-motion="phone-motion" aria-hidden="true">
+        <video data-motion-src="assets/motion/online-venue.mp4" muted loop playsinline preload="none" tabindex="-1"></video>
+      </span>
+      <span class="piece-hint" aria-hidden="true">查看细节 ↗</span>
+    </button>
     <button class="piece piece-section" type="button" style="left:4.16667%;top:45.35502%;width:92.44792%;height:18.14201%" data-detail="assets/offline-complete.webp?v=20261010-hd" data-label="线下应用完整画面" aria-label="放大查看：线下应用完整画面"><img src="assets/offline-complete.webp?v=20261010-hd" width="1775" height="2320" alt="线下应用完整画面" loading="lazy" decoding="async"><span class="piece-hint" aria-hidden="true">查看细节 ↗</span></button>
     <button class="piece" type="button" style="left:4.42708%;top:68.25149%;width:47.76042%;height:5.64592%" data-detail="assets/outcome-display.webp?v=20261010-hd" data-label="成果展示：现场装置" aria-label="放大查看：成果展示：现场装置"><img src="assets/outcome-display.webp?v=20261010-hd" width="917" height="722" alt="成果展示：现场装置" loading="lazy" decoding="async"><span class="piece-hint" aria-hidden="true">查看细节 ↗</span></button>
-    <button class="piece" type="button" style="left:52.86458%;top:68.25149%;width:42.44792%;height:5.34876%" data-detail="assets/outcome-poster.webp?v=20261010-hd" data-label="成果展示：主题海报" aria-label="放大查看：成果展示：主题海报"><img src="assets/outcome-poster.webp?v=20261010-hd" width="815" height="684" alt="成果展示：主题海报" loading="lazy" decoding="async"><span class="piece-hint" aria-hidden="true">查看细节 ↗</span></button>
+    <button id="outcome-door" class="piece scroll-motion motion-piece door-motion" type="button" style="left:52.86458%;top:68.25149%;width:42.44792%;height:5.34876%" data-detail="assets/outcome-poster.webp?v=20261010-hd" data-label="成果展示：主题海报" data-viewer-motion="door-motion" aria-label="放大查看：成果展示：主题海报">
+      <img src="assets/outcome-poster.webp?v=20261010-hd" width="815" height="684" alt="成果展示：主题海报" loading="lazy" decoding="async">
+      <video data-motion-src="assets/motion/outcome-door.mp4" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
+      <span class="piece-hint" aria-hidden="true">查看细节 ↗</span>
+    </button>
     <button class="piece" type="button" style="left:4.42708%;top:73.89740%;width:47.76042%;height:3.97247%" data-detail="assets/outcome-store.webp?v=20261010-hd" data-label="成果展示：现场陈列" aria-label="放大查看：成果展示：现场陈列"><img src="assets/outcome-store.webp?v=20261010-hd" width="917" height="508" alt="成果展示：现场陈列" loading="lazy" decoding="async"><span class="piece-hint" aria-hidden="true">查看细节 ↗</span></button>
     <button class="piece" type="button" style="left:52.86458%;top:73.69409%;width:42.44792%;height:4.17579%" data-detail="assets/outcome-venue.webp?v=20261010-hd" data-label="成果展示：展览全景" aria-label="放大查看：成果展示：展览全景"><img src="assets/outcome-venue.webp?v=20261010-hd" width="815" height="534" alt="成果展示：展览全景" loading="lazy" decoding="async"><span class="piece-hint" aria-hidden="true">查看细节 ↗</span></button>
     <div class="stat" style="left:5.98958%;top:66.34345%;width:12.50000%;height:0.59431%" data-target="30" aria-label="30万以上"><span class="stat-rolling" aria-hidden="true"><span class="stat-value">0</span><span class="stat-suffix">万+</span></span><img class="stat-final" src="assets/stat-30.webp" alt="" width="240" height="76" aria-hidden="true" loading="lazy" decoding="async"></div>
@@ -138,7 +153,11 @@
         <button type="button" id="zoom-in" aria-label="放大">＋</button>
         <button type="button" id="close-viewer" aria-label="关闭">关闭</button>
       </div>
-      <div class="viewer-stage" id="viewer-stage"><div class="viewer-canvas" id="viewer-canvas"><img class="viewer-image" id="viewer-image" alt=""></div></div>
+      <div class="viewer-stage" id="viewer-stage">
+        <div class="viewer-canvas" id="viewer-canvas">
+          <div class="viewer-figure"><img class="viewer-image" id="viewer-image" alt=""></div>
+        </div>
+      </div>
     </div>
   </dialog>
   <script>
@@ -298,7 +317,26 @@
     const title = document.getElementById('viewer-title');
     const count = document.getElementById('viewer-count');
     const zoomValue = document.getElementById('zoom-value');
+    const viewerMotions = new Map();
+    for (const frame of document.querySelectorAll('[data-viewer-motion]')) {
+      const overlay = document.createElement('span');
+      overlay.className = 'scroll-motion ' + frame.dataset.viewerMotion;
+      overlay.hidden = true;
+      overlay.setAttribute('aria-hidden', 'true');
+      overlay.append(frame.querySelector('video').cloneNode());
+      image.parentElement.append(overlay);
+      viewerMotions.set(frame.closest('.piece'), overlay);
+    }
     let current = 0, zoom = 1, fit = 1, lastFocus = null;
+    let visibleMotion;
+
+    function hideViewerMotion() {
+      if (!visibleMotion) return;
+      visibleMotion.hidden = true;
+      visibleMotion.querySelector('video').pause();
+      visibleMotion.classList.remove('is-playing');
+      visibleMotion = null;
+    }
 
     function sizeImage() {
       if (!image.naturalWidth || !image.naturalHeight) return;
@@ -312,6 +350,7 @@
       stage.scrollTop = Math.max(0, (canvas.clientHeight - stage.clientHeight) / 2);
     }
     function show(index) {
+      hideViewerMotion();
       current = (index + pieces.length) % pieces.length;
       const piece = pieces[current];
       title.textContent = piece.dataset.label;
@@ -321,6 +360,8 @@
         fit = Math.min(stage.clientWidth / image.naturalWidth, stage.clientHeight / image.naturalHeight, 1);
         zoom = 1;
         sizeImage();
+        visibleMotion = viewerMotions.get(piece);
+        if (visibleMotion) visibleMotion.hidden = false;
       };
       image.src = piece.dataset.detail;
     }
@@ -335,7 +376,12 @@
     document.getElementById('zoom-in').addEventListener('click', () => changeZoom(1.5));
     document.getElementById('zoom-out').addEventListener('click', () => changeZoom(1/1.5));
     document.getElementById('close-viewer').addEventListener('click', () => dialog.close());
-    dialog.addEventListener('close', () => { image.removeAttribute('src'); lastFocus?.focus(); });
+    dialog.addEventListener('close', () => {
+      hideViewerMotion();
+      image.onload = null;
+      image.removeAttribute('src');
+      lastFocus?.focus();
+    });
     dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
     dialog.addEventListener('keydown', e => {
       if (e.key === 'ArrowRight') { e.preventDefault(); show(current+1); }

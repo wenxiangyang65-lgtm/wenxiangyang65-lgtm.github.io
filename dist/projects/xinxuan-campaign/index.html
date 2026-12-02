@@ -147,7 +147,7 @@
 <section class="chapter shell" id="film" aria-labelledby="film-heading">
   <header class="sectionhead source-sectionhead"><div><p class="source-kicker"><span class="source-year">2026 <img src="./media/source-header-diamond.webp" alt=""></span><span class="source-english">AI Film</span></p><h2 id="film-heading">AI 影像<img class="source-title-arrow" src="./media/source-header-arrow.webp" alt=""></h2></div><p class="source-folio">#05-3<br>project</p></header>
   <p class="film-brief">独立短片负责脚本与分镜、AI 生成和动态合成；实拍补镜协作负责人物、光向与场景匹配。</p>
-  <p class="film-cycle-note">分镜依次展示，播完后进入下一部影片；可随时暂停或手动选择。</p>
+  <p class="film-cycle-note">分镜静音预览，可随时暂停或手动选择。</p>
   <div class="tabs" id="film-tabs" aria-label="选择影片"></div>
   <div class="film-layout" id="film-layout">
     <aside class="film-info" aria-labelledby="film-poster-heading">
@@ -158,6 +158,7 @@
       <div class="story-toolbar">
         <h3 id="storyboard-heading">精选分镜</h3>
         <div class="story-tools">
+          <button type="button" id="story-motion-toggle" class="chip" aria-pressed="true">暂停动态</button>
           <span class="story-count" id="frame-count"></span>
           <button id="frame-prev" class="story-arrow" type="button" aria-label="上一帧">‹</button>
           <button id="frame-next" class="story-arrow" type="button" aria-label="下一帧">›</button>
@@ -165,7 +166,7 @@
       </div>
       <div class="story-body" id="story-body">
         <div class="story-preview">
-          <div class="viewport" id="viewport"><button class="frame-zoom" type="button" aria-label="放大当前关键帧"><img id="film-frame" alt=""></button></div>
+          <div class="viewport" id="viewport"><button class="frame-zoom" type="button" data-story-open aria-label="放大播放当前分镜"><video id="story-preview-video" muted loop playsinline preload="none" aria-hidden="true"></video></button></div>
           <div class="reel-foot">
             <div><p id="frame-caption"></p><small id="frame-note"></small></div>
             <button id="frame-play" class="film-trigger" type="button"><span aria-hidden="true">▶</span><span>从此处播放</span></button>
@@ -190,20 +191,28 @@
   </nav>
   <section class="screen-on-site" id="screen-l1" aria-labelledby="screen-l1-heading">
     <div class="screen-grade-head"><h3 id="screen-l1-heading"><b>L1</b> 大型活动搭建屏</h3></div>
-    <section class="screen-orientation" aria-labelledby="screen-orientation-heading">
-      <div id="screen-structure"></div>
-      <div class="screen-orientation-copy">
-        <h4 id="screen-orientation-heading">现场屏位与画面分工</h4>
-        <dl>
-          <div><dt>02 · 中屏</dt><dd>人物、活动标题和主画面放在这里。</dd></div>
-          <div><dt>01 / 03 · 侧屏，04–06 · 顶屏</dt><dd>侧屏接中屏的背景，顶屏继续往上铺。</dd></div>
-          <div><dt>07–09 · 下方与两侧屏体</dt><dd>楼梯两侧和侧墙也有屏，人从中间通道进场。</dd></div>
-        </dl>
+    <section id="stage-case-overview" aria-labelledby="stage-case-heading">
+      <div class="stage-overview-heading">
+        <h4 id="stage-case-heading">设计动效与现场效果</h4>
+        <button type="button" class="chip" id="stage-preview-toggle" aria-pressed="true">暂停预览</button>
       </div>
+      <nav class="stage-jumps" id="stage-jumps" aria-label="跳到案例或屏位图"></nav>
+      <div class="stage-triptych-grid" id="stage-triptych-grid"></div>
     </section>
-    <div class="tabs" id="screen-on-site-tabs" role="group" aria-label="选择大型活动"></div>
-    <div id="screen-on-site-panel"></div>
-    <details class="screen-extra"><summary>更多进场方案与卡牌示意</summary><div id="screen-proof"></div></details>
+    <div class="stage-reference-panel">
+      <section class="screen-orientation" id="stage-orientation" aria-labelledby="screen-orientation-heading">
+        <h4 id="screen-orientation-heading">现场屏位与画面分工</h4>
+        <div id="screen-structure"></div>
+        <div class="screen-orientation-copy">
+          <dl>
+            <div><dt>02 · 中屏</dt><dd>人物、活动标题和主画面放在这里。</dd></div>
+            <div><dt>01 / 03 · 侧屏，04–06 · 顶屏</dt><dd>侧屏接中屏的背景，顶屏继续往上铺。</dd></div>
+            <div><dt>07–09 · 下方与两侧屏体</dt><dd>楼梯两侧和侧墙也有屏，人从中间通道进场。</dd></div>
+          </dl>
+        </div>
+      </section>
+      <details class="screen-extra"><summary>更多进场方案与卡牌示意</summary><div id="screen-proof"></div></details>
+    </div>
   </section>
   <section class="screen-fixed" id="screen-l2" aria-labelledby="screen-l2-heading">
     <div class="screen-grade-head"><h3 id="screen-l2-heading"><b>L2</b> 固定直播屏</h3></div>

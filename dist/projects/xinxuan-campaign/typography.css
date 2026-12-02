@@ -81,10 +81,9 @@ body > footer[aria-label="网站备案信息"] {
 
 #main :is(.project-carousel-title, .screen-comparison-heading h4,
           .screen-grade-head h4, .cover-group h4, .screen-materials h5,
-          .card-media-board h5, .screen-orientation-copy h4,
+          .stage-overview-caption h5,
           .portrait-wardrobe h4, .steps strong,
-          .overview-card h4, .method-group h4, .method-nodes dt),
-#main #screen-l1 .screen-orientation-copy h4 {
+          .overview-card h4, .method-group h4, .method-nodes dt) {
   color: var(--type-secondary-color);
   font: 500 var(--type-case)/1.4 var(--type-family);
 }
@@ -93,8 +92,7 @@ body > footer[aria-label="网站备案信息"] {
           .screen-comparison-heading p, .screen-caption p, .clip-summary, .steps span,
           .overview-background-copy, .method-flow, .method-core p),
 #main #film .film-note,
-#main #film .film-note strong,
-#main #screen-on-site-panel .screen-comparison-heading p {
+#main #film .film-note strong {
   font-size: var(--type-body);
   line-height: 1.65;
 }
@@ -107,7 +105,7 @@ body > footer[aria-label="网站备案信息"] {
 }
 
 #main :is(.shot figcaption, .screen-caption h4, .screen-reference h4,
-          .screen-comparison-item h5, .card-media-tile figcaption,
+          .screen-comparison-item h5, .stage-reels figcaption,
           .reel-foot p, .case-contribution dd, .list-long-grid figcaption strong,
           .screen-motion-library figcaption, .screen-proof-grid figcaption, .overview-card figcaption,
           .product-screen-caption h4) {
@@ -158,7 +156,7 @@ body > footer[aria-label="网站备案信息"] {
 }
 
 #main :is(.tabs button, .chip, .cta, .project-carousel-actions .project-carousel-auto,
-          .stage-view-tabs button, .film-trigger, .frame-trigger, .case-link, .screen-extra summary,
+          .stage-support summary, .film-trigger, .frame-trigger, .case-link, .screen-extra summary,
           .screen-footage summary, .archive summary, .list-full-details > summary, .appendix-action,
           .screen-grade-index a),
 #main #film .film-trigger,

@@ -15,6 +15,8 @@ export const sharedMediaPaths=[
   'projects/spring-horse/assets/film-final-1080.mp4',
   'projects/xinxuan-redesign/media/xinxuan-new-year-film.mp4',
   'projects/xinxuan-campaign/media/ready-return-show.mp4',
+  'projects/xinxuan-campaign/media/punch.mp4',
+  'projects/xinxuan-campaign/media/story-clips/',
   'projects/operations-top-talk/assets/main.mp4'
 ];
 

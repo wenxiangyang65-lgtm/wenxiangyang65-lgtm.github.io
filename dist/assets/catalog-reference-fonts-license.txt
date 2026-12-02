@@ -1,4 +1,5 @@
 Catalog Figures - web subset of Montserrat ExtraLight.
+Catalog Geometric - modified web subsets of Montserrat ExtraLight, with adjusted outline proportions and the catalog's original letter spacing.
 Copyright (c) 2011-2016 The Montserrat Project Authors (julieta.ulanovsky@gmail.com).
 
 SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
@@ -88,6 +89,7 @@ FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
 
 Catalog Han - web subsets of Source Han Sans CN Light and ExtraLight.
+Catalog Wide Han - modified versions of those web subsets, with adjusted glyph heights and original horizontal advances.
 Copyright © 2014 Adobe Systems Incorporated. All Rights Reserved.
 
 Apache License

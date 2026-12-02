@@ -1,7 +1,10 @@
 'use strict';
 const $ = (id) => document.getElementById(id);
 const src = (id) => './media/' + id + '.webp';
-const campaignVideoSources = {'ready-return-show':'./media/ready-return-show.mp4'};
+const campaignVideoSources = {
+  'ready-return-show':'./media/ready-return-show.mp4',
+  punch:'./media/punch.mp4?v=20261202-hd'
+};
 const videoSrc = (id) => window.PORTFOLIO_VIDEO_SOURCES?.[id] || campaignVideoSources[id] || './media/'+id+'.mp4';
 const words = (s = '') => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 const projectNotes={
@@ -72,7 +75,7 @@ function projectCarousel(container,panel,labels,onPick,{kind='案例',delay=1000
   const auto=container.querySelector('.project-carousel-auto');
   const refresh=()=>{
     clearTimeout(timer);
-    const playing=[...panel.querySelectorAll('video')].some(video=>!video.paused&&!video.ended);
+    const playing=[...panel.querySelectorAll('video:not([data-story-preview])')].some(video=>!video.paused&&!video.ended);
     if(enabled&&visible&&!document.hidden&&!$('viewer').open&&!hovered&&!playing&&!panel.contains(document.activeElement)){
       timer=setTimeout(()=>{if(advance)advance(index,select);else select(index+1);refresh()},delay);
     }
@@ -232,36 +235,74 @@ function filmCard(project, index) {
     '</div><p class="film-note"><strong>'+words(project.credit)+'</strong>'+words(project.intro)+'</p></article>';
 }
 let film=0, frame=0;
+const storyBody=$('story-body');
+const storyPreview=$('story-preview-video');
+const storyMotionToggle=$('story-motion-toggle');
+const storyMotionPreference=matchMedia('(prefers-reduced-motion: reduce)');
+let storyMotion=!storyMotionPreference.matches, storyVisible=false;
 const shotNumber=index=>String(index+1).padStart(2,'0');
+const storyClip=(key,thumbnail=false)=>'./media/story-clips/'+(thumbnail?'thumbnails/':'')+key+'.mp4?v=20261202-hd';
+function syncStoryMotion(){
+  const play=storyMotion&&storyVisible&&!document.hidden&&!$('viewer').open;
+  storyMotionToggle.textContent=storyMotion?'暂停动态':'播放动态';
+  storyMotionToggle.setAttribute('aria-pressed',String(storyMotion));
+  storyBody.querySelectorAll('video[data-story-preview]').forEach(video=>{
+    if(!play){video.pause();return}
+    if(!video.hasAttribute('src'))video.src=video.dataset.storyPreview;
+    if(video.paused)video.play().catch(()=>{});
+  });
+}
+new IntersectionObserver(([entry])=>{
+  storyVisible=entry.isIntersecting;
+  syncStoryMotion();
+}).observe(storyBody);
+storyMotionToggle.addEventListener('click',()=>{
+  storyMotion=!storyMotion;
+  syncStoryMotion();
+});
+storyMotionPreference.addEventListener('change',()=>{
+  storyMotion=!storyMotionPreference.matches;
+  syncStoryMotion();
+});
+document.addEventListener('visibilitychange',syncStoryMotion);
 function frameSeconds(time){
   const [minutes,seconds]=time.split(':').map(Number);
   return minutes*60+seconds;
 }
 function showFrame(i) {
-  const list=films[film].frames; frame=(i+list.length)%list.length;
-  const [key, time, title, note]=list[frame], image=$('film-frame');
-  image.classList.remove('in');image.src=src(key);image.alt=films[film].title+' · '+title;
-  requestAnimationFrame(()=>image.classList.add('in'));
-  image.closest('button').dataset.image=key;
+  const project=films[film], list=project.frames;
+  frame=(i+list.length)%list.length;
+  const [key,time,title,note]=list[frame];
+  const clip=storyClip(key);
+  if(storyPreview.dataset.storyPreview!==clip){
+    storyPreview.pause();
+    storyPreview.removeAttribute('src');
+    storyPreview.poster=src(key);
+    storyPreview.dataset.storyPreview=clip;
+    storyPreview.load();
+  }
+  storyPreview.closest('button').setAttribute('aria-label','放大播放《'+project.title+'》分镜 · '+title);
   $('frame-count').textContent=shotNumber(frame)+' / '+shotNumber(list.length-1);
   $('frame-caption').textContent=time+' · '+title;
   const play=$('frame-play');
-  play.dataset.video=films[film].video;
+  play.dataset.video=project.video;
   play.dataset.start=frameSeconds(time);
-  play.setAttribute('aria-label','从 '+time+' 播放《'+films[film].title+'》');
+  play.setAttribute('aria-label','从 '+time+' 播放《'+project.title+'》');
   $('frame-note').textContent=note;
   $('film-frames').querySelectorAll('button').forEach((b,n)=>b.setAttribute('aria-pressed',n===frame));
+  syncStoryMotion();
 }
 function pickFilm(i) {
   film=i;
   const project=films[i];
   $('viewport').classList.toggle('is-portrait',!!project.portrait);
-  $('story-body').classList.toggle('is-portrait',!!project.portrait);
+  storyBody.classList.toggle('is-portrait',!!project.portrait);
   $('film-poster').innerHTML=filmCard(project);
   const strip=$('film-frames');
   strip.innerHTML=project.frames.map(([key,time,title],index)=>
     '<li><button type="button" aria-label="分镜 '+shotNumber(index)+'，'+words(time+' '+title)+'">'+
-    '<img src="'+src(key)+'" alt=""><span class="story-frame-text"><span class="story-frame-meta">'+
+    '<video data-story-preview="'+storyClip(key,true)+'" poster="'+src(key)+'" muted loop playsinline preload="none" aria-hidden="true"></video>'+
+    '<span class="story-frame-text"><span class="story-frame-meta">'+
     '<span>'+shotNumber(index)+'</span><span>'+words(time)+'</span></span><span class="story-frame-title">'+words(title)+'</span></span></button></li>'
   ).join('');
   strip.querySelectorAll('button').forEach((button,index)=>{
@@ -358,28 +399,14 @@ function screenMaterials(item){
     '<div class="card-brand-panel"><h6>品牌卡牌</h6><div class="screen-minis card-brands">'+
     screenGallery(item.brandCards)+'</div></div></div></section>';
 }
-function cardMediaBoard(item){
-  const [hold,ai,reference]=item.reels;
-  const videoFigure=(asset,style)=>'<figure class="card-media-tile '+style+'"><div class="card-media-frame">'+
-    screenAsset(asset)+'</div><figcaption>'+words(asset.title)+'</figcaption></figure>';
-  return '<section class="card-media-board" aria-labelledby="card-media-heading">'+
-    '<h5 id="card-media-heading">现场与 AI 动态</h5><div class="card-media-layout">'+
-    videoFigure(hold,'card-media-hold')+videoFigure(item.live,'card-media-live')+
-    videoFigure(ai,'card-media-ai')+
-    '<div class="card-media-tile card-media-reference">'+screenAsset(reference)+'</div>'+
-    '</div></section>';
-}
 function stageSupportingViews(item){
-  const live=item.id==='campaign-cards'?cardMediaBoard(item):
-    '<div class="stage-evidence-grid">'+(item.live?screenComparison(item.live,item.liveLabel||'现场实拍',true):'')+
-    (item.footage?screenComparison(item.footage,'同场进场视频',false):'')+'</div>';
-  const hasMaterials=!!item.materials;
-  return '<section class="stage-support" aria-label="'+words(item.title)+'落地与物料">'+
-    '<div class="stage-view-tabs" role="group" aria-label="查看案例细节">'+
-    '<button type="button" data-stage-view="live" aria-pressed="true">现场与动态</button>'+
-    (hasMaterials?'<button type="button" data-stage-view="materials" aria-pressed="false">配套物料</button>':'')+'</div>'+
-    '<div data-stage-pane="live">'+live+'</div>'+
-    (hasMaterials?'<div data-stage-pane="materials" hidden>'+screenMaterials(item)+'</div>':'')+'</section>';
+  if(!item.materials&&!item.reels)return '';
+  const reels=item.reels
+    ?'<div class="stage-reels">'+[...item.reels,item.live].map(asset=>
+      '<figure>'+screenAsset(asset)+'<figcaption>'+words(asset.title)+'</figcaption></figure>').join('')+'</div>'
+    :'';
+  return '<details class="stage-support"><summary>'+ (item.reels?'补充动效与配套物料':'配套物料') +'</summary>'+
+    reels+(item.materials?screenMaterials(item):'')+'</details>';
 }
 const stageContributions={
   'campaign-cards':['三联屏视觉、动态合成与卡牌物料设计','开场 / 持续动效 · 品牌卡牌 · 拍摄物料'],
@@ -391,31 +418,59 @@ function screenContribution(item){
   const [work,delivery]=stageContributions[item.id];
   return '<dl class="case-contribution"><div><dt>我的工作</dt><dd>'+words(work)+'</dd></div><div><dt>交付</dt><dd>'+words(delivery)+'</dd></div></dl>';
 }
+function stageCaseCard(item){
+  const {key}=item.design;
+  const id='stage-preview-'+item.id;
+  const title=words(item.title);
+  const live=item.stageReference||item.live;
+  return '<article class="stage-overview-card'+(item.triptych?' stage-triptych':' stage-lion')+'" id="'+item.id+'" aria-labelledby="'+id+'-title">'+
+    '<header class="stage-overview-caption" id="'+id+'"><h5 id="'+id+'-title">'+title+'</h5><div class="stage-detail-links">'+
+    '<button type="button" class="case-link" data-stage-video="'+item.id+'" aria-label="放大播放 '+title+'">放大播放 ↗</button>'+
+    (item.cover?'<a class="case-link" href="#'+item.cover+'">看同场封面 ↗</a>':'')+'</div></header>'+
+    '<div class="stage-case-media"><div class="stage-case-design"><h6>设计动效</h6>'+
+    '<div class="stage-overview-art"><video data-stage-preview="'+videoSrc(key)+'" poster="'+src(key)+'" muted loop playsinline preload="none" aria-hidden="true"></video></div>'+
+    (item.triptych?'<div class="stage-screen-labels"><span>左屏</span><span>中屏</span><span>右屏</span></div>':'')+'</div>'+
+    '<div class="stage-case-live">'+screenComparison(live,item.stageReference?'现场屏显参考':item.liveLabel||'现场实拍',false)+
+    (item.footage?screenComparison(item.footage,'现场视频',false):'')+'</div></div>'+
+    '<div class="stage-case-foot"><p>'+words(item.note)+'</p>'+screenContribution(item)+stageSupportingViews(item)+'</div></article>';
+}
 function mountStageCases(items){
-  const panel=$('screen-on-site-panel');
-  const render=index=>{
-    panel.querySelectorAll('video').forEach(video=>{
-      screenObserver.unobserve(video);
-      video.pause();
-    });
-    const item=items[index];
-    panel.innerHTML='<article class="screen-case"'+(item.id?' id="'+item.id+'"':'')+'>'+
-      '<header class="screen-comparison-heading"><div><h4 class="source-sr-only">'+words(item.title)+'</h4><p>'+words(item.note)+'</p></div>'+
-      (item.cover?'<a class="case-link" href="#'+item.cover+'">看同场封面 ↗</a>':'')+'</header>'+screenContribution(item)+
-      '<div class="screen-comparison-grid">'+screenComparison(item.design,'屏幕设计',true)+'</div>'+
-      stageSupportingViews(item)+'</article>';
-    panel.querySelectorAll('video').forEach(video=>screenObserver.observe(video));
-    panel.querySelectorAll('[data-stage-view]').forEach(button=>button.onclick=()=>{
-      const view=button.dataset.stageView;
-      panel.querySelectorAll('[data-stage-view]').forEach(tab=>tab.setAttribute('aria-pressed',String(tab===button)));
-      panel.querySelectorAll('[data-stage-pane]').forEach(pane=>{
-        pane.hidden=pane.dataset.stagePane!==view;
-        if(pane.hidden)pane.querySelectorAll('video').forEach(video=>video.pause());
-      });
+  const grid=$('stage-triptych-grid');
+  grid.innerHTML=items.map(stageCaseCard).join('');
+  $('stage-jumps').innerHTML=items.map(item=>'<a href="#'+item.id+'">'+words(item.shortTitle)+'</a>').join('')+
+    '<a href="#stage-orientation">屏位图</a>';
+  const toggle=$('stage-preview-toggle');
+  const previews=[...grid.querySelectorAll('video[data-stage-preview]')];
+  const visible=new Set();
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  let autoplay=!reduced.matches;
+  const syncPreviews=()=>{
+    toggle.textContent=autoplay?'暂停预览':'播放预览';
+    toggle.setAttribute('aria-pressed',String(autoplay));
+    previews.forEach(video=>{
+      if(!autoplay||!visible.has(video)||document.hidden||$('viewer').open){
+        video.pause();
+        return;
+      }
+      if(!video.hasAttribute('src'))video.src=video.dataset.stagePreview;
+      if(video.paused)video.play().catch(()=>{});
     });
   };
-  return projectCarousel($('screen-on-site-tabs'),panel,items.map(item=>item.title),render,
-    {kind:'个大型活动',delay:10000});
+  const previewObserver=new IntersectionObserver(entries=>{
+    for(const {target,intersectionRatio} of entries){
+      if(intersectionRatio>=.25)visible.add(target);
+      else visible.delete(target);
+    }
+    syncPreviews();
+  },{threshold:.25});
+  previews.forEach(video=>previewObserver.observe(video));
+  toggle.onclick=()=>{autoplay=!autoplay;syncPreviews()};
+  reduced.addEventListener('change',()=>{autoplay=!reduced.matches;syncPreviews()});
+  document.addEventListener('visibilitychange',syncPreviews);
+  grid.querySelectorAll('details.stage-support').forEach(details=>details.addEventListener('toggle',()=>{
+    if(!details.open)details.querySelectorAll('video').forEach(video=>video.pause());
+  }));
+  syncPreviews();
 }
 const stageCases=screenWork.onSite.filter(item=>item.id);
 const pairedProductCases=screenWork.onSite.filter(item=>item.design.key.startsWith('d11-'));
@@ -429,7 +484,7 @@ const productCases=[
     materials:item.materials
   }))
 ];
-const selectStage=mountStageCases(stageCases);
+mountStageCases(stageCases);
 const productPages=[];
 for(let index=0;index<productCases.length;index+=2){
   productPages.push(productCases.slice(Math.min(index,Math.max(0,productCases.length-2)),index+2));
@@ -680,6 +735,10 @@ const selectCover=tabs($('cover-tabs'),grades.map(grade=>grade.tab),index=>{
 });
 function openLinkedCase(){
   const target=location.hash.slice(1);
+  if(target==='stage-case-overview'||target.startsWith('stage-preview-')||stageCases.some(item=>item.id===target)){
+    requestAnimationFrame(()=>$(target)?.scrollIntoView());
+    return;
+  }
   if(target==='list-upgrade'||target==='cover-revisions'){
     $(target).open=true;
     requestAnimationFrame(()=>$(target).scrollIntoView());
@@ -690,13 +749,9 @@ function openLinkedCase(){
     requestAnimationFrame(()=>$(target).scrollIntoView());
     return;
   }
-  const stageIndex=stageCases.findIndex(item=>item.id===target);
   const isCover=target==='cover-d11'||target==='cover-618';
-  if(stageIndex<0&&!isCover)return;
-  if(!$(target)){
-    if(isCover)selectCover(0);
-    else selectStage(stageIndex);
-  }
+  if(!isCover)return;
+  if(!$(target))selectCover(0);
   requestAnimationFrame(()=>$(target)?.scrollIntoView());
 }
 window.addEventListener('hashchange',openLinkedCase);
@@ -771,9 +826,10 @@ function refreshCycles(){
 }
 function openViewer(content){
   $('viewer-content').innerHTML=content;
-  pausedScreenVideos=[...document.querySelectorAll('.screen-feature video, .screen-case video, .screen-extra video')].filter(video=>!video.paused);
+  pausedScreenVideos=[...document.querySelectorAll('.screen-feature video, .screen-case video, .screen-extra video, .stage-triptych-grid video')].filter(video=>!video.paused);
   pausedScreenVideos.forEach(video=>video.pause());
   viewer.showModal();
+  syncStoryMotion();
   refreshCycles();
 }
 function openVideo(videoId,start){
@@ -801,17 +857,33 @@ document.addEventListener('click',event=>{
   }
   const video=event.target.closest('[data-video]');
   if(video){openVideo(video.dataset.video,Number(video.dataset.start));return}
+  const stageVideo=event.target.closest('[data-stage-video]');
+  if(stageVideo){
+    const item=stageCases.find(item=>item.id===stageVideo.dataset.stageVideo);
+    openViewer('<div class="stage-wide-viewer">'+screenAsset(item.design)+'<p>'+words(item.title)+'</p></div>');
+    viewer.querySelector('video').play().catch(()=>{});
+    return;
+  }
+  if(event.target.closest('[data-story-open]')){
+    const [key,,title]=films[film].frames[frame];
+    openViewer('<video controls playsinline muted loop src="'+storyClip(key)+'" poster="'+src(key)+'"></video>'+
+      '<p>'+words(films[film].title+' · '+title)+'</p>');
+    viewer.querySelector('video').play().catch(()=>{});
+    return;
+  }
   const trigger=event.target.closest('[data-image]');
   if(!trigger)return;
   const image=trigger.querySelector('img');
   const title=words(image?.alt||trigger.dataset.imageTitle);
   const source=image?.getAttribute('src')||src(trigger.dataset.image);
-  openViewer('<img src="'+source+'" alt="'+title+'"><p>'+title+'</p>');
+  const artwork='<img src="'+source+'" alt="'+title+'"><p>'+title+'</p>';
+  openViewer(trigger.closest('#stage-orientation')?'<div class="stage-wide-viewer">'+artwork+'</div>':artwork);
 });
 viewer.querySelector('.close').onclick=()=>viewer.close();
 viewer.addEventListener('click',event=>{if(event.target===viewer)viewer.close()});
 viewer.addEventListener('close',()=>{
   $('viewer-content').replaceChildren();
+  syncStoryMotion();
   refreshCycles();
   pausedScreenVideos.forEach(video=>{
     const bounds=video.getBoundingClientRect();

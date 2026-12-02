@@ -917,7 +917,7 @@
     "description": "收录辛选直播电商的活动视觉、AI 影像、视频包装和设计工作流。",
     "entry": "projects/xinxuan-campaign/index.html",
     "template": "sleeve",
-    "cover": "assets/disc-xinxuan-campaign-hero.webp",
+    "cover": "assets/disc-xinxuan-campaign-poster-wall.webp",
     "category": "整合营销",
     "catalogItems": [
       {
@@ -931,7 +931,7 @@
           "视频包装"
         ],
         "year": "2026",
-        "image": "assets/disc-xinxuan-campaign-hero.webp",
+        "image": "assets/disc-xinxuan-campaign-poster-wall.webp",
         "entry": "projects/xinxuan-campaign/index.html",
         "featured": false
       }
