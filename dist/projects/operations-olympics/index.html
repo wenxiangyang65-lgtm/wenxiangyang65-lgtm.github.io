@@ -1,12 +1,23 @@
 <!doctype html>
-<html lang="zh-CN" style="--bg: #dcebf7; --fg: #253c58; --muted: #435e7b; --accent: #335f96">
+<html lang="zh-CN" style="--bg: #3a3a3a; --fg: #f5f5f5; --muted: #d0d0d0; --accent: #c1b5ff">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#dcebf7">
+  <meta name="theme-color" content="#3a3a3a">
   <meta name="description" content="结合巴黎奥运会，为夏日清凉商品制作系列海报和动效。让雕塑与地标从原有材质变成冰。大卫、卢浮宫等八个画面沿用同一套海报版式。">
   <title>中国凉方 · 运营视觉</title>
   <link rel="stylesheet" href="../../operations-case.css">
+  <style>
+    @media (max-width: 620px) {
+      .case-process .case-grid {
+        grid-template-columns: repeat(4, minmax(145px, 1fr));
+        overflow-x: auto;
+        padding-bottom: 8px;
+        scroll-snap-type: x proximity;
+      }
+      .case-process .case-art { scroll-snap-align: start; }
+    }
+  </style>
   <script src="../../operations-case.js" defer></script>
   <script src="../../project-navigation.js" defer></script>
   <script src="../../desktop-preview.js" defer></script>
@@ -54,24 +65,48 @@
         </figure>
       </div>
     </section>
-    <dl class="case-brief" aria-label="项目简介">
-      <div><dt>项目背景</dt><dd>结合巴黎奥运会，为夏日清凉商品制作系列海报和动效。</dd></div>
-      <div><dt>创意点</dt><dd>让雕塑与地标从原有材质变成冰。大卫、卢浮宫等八个画面沿用同一套海报版式。</dd></div>
+    <dl class="case-brief case-brief-three" aria-label="项目简介">
+      <div><dt>项目背景</dt><dd>2024 年巴黎奥运会期间，天猫家享生活联合多个中国品牌，围绕暑期降温推出「中国凉方」营销活动。</dd></div>
+      <div><dt>需求目标</dt><dd>借奥运期间的关注度为清凉产品增加曝光，并把海报上的场景与对应商品和购买入口连起来。</dd></div>
+      <div><dt>创意策略</dt><dd>从「万物皆可冰淇淋」出发，把巴黎地标和经典雕塑变成半透明、带彩色折射的冰。以大卫为例，降温产品入画时，石材从颈部向下逐步结冰。系列海报沿用蓝天、白色大字和底部商品区，让不同场景一眼可辨。</dd></div>
     </dl>
-    <section class="case-section">
-      <h2>材质对照</h2>
-      <div class="case-grid" style="--columns: 2">
-        <figure class="case-art portrait">
-          <button class="artwork" type="button" data-zoom="assets/images/60282fdcaba3f6.webp" data-label="雕塑造型" aria-label="放大：雕塑造型">
-            <img src="assets/images/60282fdcaba3f6.webp" alt="雕塑造型" width="1126" height="1630" loading="lazy" decoding="async">
+    <section class="case-section" aria-labelledby="strategy-heading">
+      <h2 id="strategy-heading">创意提案</h2>
+      <div class="case-grid" style="--columns: 1">
+        <figure class="case-art">
+          <button class="artwork" type="button" data-zoom="assets/process/strategy.webp" data-label="「万物皆可冰淇淋」创意视觉提案与地标冰棍化参考" aria-label="放大：「万物皆可冰淇淋」创意视觉提案与地标冰棍化参考">
+            <img src="assets/process/strategy.webp" alt="「万物皆可冰淇淋」创意视觉提案与地标冰棍化参考" width="2656" height="749" loading="lazy" decoding="async">
           </button>
-          <figcaption>雕塑造型</figcaption>
+          <figcaption>「万物皆可冰淇淋」创意视觉提案与地标冰棍化参考</figcaption>
         </figure>
-        <figure class="case-art portrait">
-          <button class="artwork" type="button" data-zoom="assets/images/c9deaac1a5293a.webp" data-label="冰感造型" aria-label="放大：冰感造型">
-            <img src="assets/images/c9deaac1a5293a.webp" alt="冰感造型" width="1070" height="1604" loading="lazy" decoding="async">
+      </div>
+    </section>
+    <section class="case-section case-process" aria-labelledby="process-heading">
+      <h2 id="process-heading">动态海报制作教程</h2>
+      <div class="case-grid" style="--columns: 4">
+        <figure class="case-art">
+          <button class="artwork" type="button" data-zoom="assets/process/step-01.webp" data-label="01 · 品牌素材与海报版式" aria-label="放大：01 · 品牌素材与海报版式">
+            <img src="assets/process/step-01.webp" alt="01 · 品牌素材与海报版式" width="807" height="1421" loading="lazy" decoding="async">
           </button>
-          <figcaption>冰感造型</figcaption>
+          <figcaption>01 · 品牌素材与海报版式<p>在 Illustrator 中排好活动标题、品牌素材和商品信息，确认大卫与产品在画面里的位置。</p></figcaption>
+        </figure>
+        <figure class="case-art">
+          <button class="artwork" type="button" data-zoom="assets/process/step-02.webp" data-label="02 · 生成并精修冰感材质" aria-label="放大：02 · 生成并精修冰感材质">
+            <img src="assets/process/step-02.webp" alt="02 · 生成并精修冰感材质" width="800" height="1421" loading="lazy" decoding="async">
+          </button>
+          <figcaption>02 · 生成并精修冰感材质<p>用 Stable Diffusion 的冰淇淋 LoRA 生成冰冻材质。在 Photoshop 中精修轮廓并制作蒙版，保留雕塑原有姿态。</p></figcaption>
+        </figure>
+        <figure class="case-art">
+          <button class="artwork" type="button" data-zoom="assets/process/step-03.webp" data-label="03 · 生成首尾帧动效" aria-label="放大：03 · 生成首尾帧动效">
+            <img src="assets/process/step-03.webp" alt="03 · 生成首尾帧动效" width="807" height="1421" loading="lazy" decoding="async">
+          </button>
+          <figcaption>03 · 生成首尾帧动效<p>准备从原材质到结冰的关键画面，用即梦首尾帧生成过渡，观察蓝冰沿雕塑向下扩散的节奏。</p></figcaption>
+        </figure>
+        <figure class="case-art">
+          <button class="artwork" type="button" data-zoom="assets/process/step-04.webp" data-label="04 · 合成与输出" aria-label="放大：04 · 合成与输出">
+            <img src="assets/process/step-04.webp" alt="04 · 合成与输出" width="807" height="1421" loading="lazy" decoding="async">
+          </button>
+          <figcaption>04 · 合成与输出<p>在 After Effects 中合成降温产品入画、结冰与光线变化，校准动作先后，再用 Media Encoder 导出。</p></figcaption>
         </figure>
       </div>
     </section>

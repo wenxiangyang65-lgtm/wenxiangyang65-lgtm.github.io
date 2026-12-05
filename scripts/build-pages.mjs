@@ -17,6 +17,7 @@ export const sharedMediaPaths=[
   'projects/xinxuan-campaign/media/ready-return-show.mp4',
   'projects/xinxuan-campaign/media/punch.mp4',
   'projects/xinxuan-campaign/media/story-clips/',
+  'projects/operations-lighting/assets/lighting-retro.mp4',
   'projects/operations-top-talk/assets/main.mp4'
 ];
 

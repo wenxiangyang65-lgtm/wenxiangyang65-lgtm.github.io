@@ -286,39 +286,6 @@
     ]
   },
   {
-    "n": 18,
-    "slug": "operations-merchant",
-    "title": "天猫招商 · 网页设计",
-    "label": "天猫招商 · 网页设计",
-    "year": 2025,
-    "description": "将“在天猫开店”转译为可感知的品牌空间，让视觉与信息共同服务入驻沟通。",
-    "entry": "projects/operations-merchant/index.html",
-    "template": "sleeve",
-    "cover": "assets/catalog/operations-covers/03-merchant.webp",
-    "category": "运营视觉",
-    "catalogItems": [
-      {
-        "id": "merchant",
-        "title": "天猫招商 · 网页设计",
-        "group": "operations",
-        "summary": "将“在天猫开店”转译为可感知的品牌空间，让视觉与信息共同服务入驻沟通。",
-        "tags": [
-          "网页设计",
-          "动态流程"
-        ],
-        "year": "2025",
-        "image": "assets/catalog/operations-covers/03-merchant.webp",
-        "entry": "projects/operations-merchant/index.html",
-        "featured": true,
-        "filmFirst": false,
-        "imageFocus": [
-          50,
-          50
-        ]
-      }
-    ]
-  },
-  {
     "n": 19,
     "slug": "operations-olympics",
     "title": "巴黎奥运会 · 中国凉方",
@@ -452,28 +419,29 @@
   },
   {
     "n": 24,
-    "slug": "operations-fuzi",
-    "title": "天猫双 11 · 福仔换肤场景",
-    "label": "天猫双 11 · 福仔换肤场景",
-    "year": 2023,
-    "description": "为福仔建立一个与装扮一致的小世界。",
-    "entry": "projects/operations-fuzi/index.html",
+    "slug": "operations-lighting",
+    "title": "天猫家享生活 · 家装新美学",
+    "label": "天猫家享生活 · 家装新美学",
+    "year": 2024,
+    "description": "用金色光迹串起家居场景，让灯具与插板从风格海报延展到货品清单。",
+    "entry": "projects/operations-lighting/index.html",
     "template": "sleeve",
-    "cover": "assets/catalog/operations-covers/09-fuzi.webp",
+    "cover": "assets/catalog/operations-covers/09-lighting.webp",
     "category": "运营视觉",
     "catalogItems": [
       {
-        "id": "fuzi",
-        "title": "天猫双 11 · 福仔换肤场景",
+        "id": "lighting",
+        "title": "天猫家享生活 · 家装新美学",
         "group": "operations",
-        "summary": "为福仔建立一个与装扮一致的小世界。",
+        "summary": "用金色光迹串起家居场景，让灯具与插板从风格海报延展到货品清单。",
         "tags": [
-          "IP 演绎",
-          "运营场景"
+          "活动主视觉",
+          "系列海报",
+          "货品清单"
         ],
-        "year": "2023",
-        "image": "assets/catalog/operations-covers/09-fuzi.webp",
-        "entry": "projects/operations-fuzi/index.html",
+        "year": "2024",
+        "image": "assets/catalog/operations-covers/09-lighting.webp",
+        "entry": "projects/operations-lighting/index.html",
         "featured": false,
         "filmFirst": false,
         "imageFocus": [

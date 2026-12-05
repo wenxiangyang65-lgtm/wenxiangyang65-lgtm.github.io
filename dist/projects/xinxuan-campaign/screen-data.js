@@ -2,7 +2,6 @@ const screenWork = {
   onSite: [
     {
       id: 'campaign-cards',
-      cover: 'cover-d11',
       title: '双十一 · 陈先生金色卡牌',
       triptych: true,
       shortTitle: '金色卡牌',
@@ -43,17 +42,18 @@ const screenWork = {
     },
     {
       id: 'campaign-chess',
-      cover: 'cover-d11',
       title: '双十一 · 金狮与象棋',
       triptych: true,
       shortTitle: '金狮象棋',
       note: '金狮与王棋落在中屏，棋子沿两翼展开。',
       design: {key:'motion-chess', title:'三联动效', video:true},
-      live: {key:'onsite-d11-chess', title:'现场照片 · 顶屏与队列正面'}
+      live: {
+        key:'onsite-d11-chess', title:'现场照片 · 顶屏与队列正面',
+        clip:{key:'onsite-d11-chess-live', title:'双十一 · 金狮与象棋现场视频'}
+      }
     },
     {
       id: 'campaign-xujie-crown',
-      cover: 'cover-d11',
       title: '双十一 · 徐杰皇冠裸眼',
       triptych: true,
       shortTitle: '徐杰皇冠',
@@ -66,7 +66,6 @@ const screenWork = {
     },
     {
       id: 'campaign-d11',
-      cover: 'cover-d11',
       title: '双十一 · 红色狮王',
       shortTitle: '红色狮王',
       note: '火焰狮王落在中屏，红光延伸到两翼，入场队列沿中轴经过。',
@@ -426,11 +425,6 @@ const screenWork = {
       "key": "structure",
       "title": "屏体编号",
       "note": "对应中屏、侧翼与楼梯。"
-    },
-    {
-      "key": "mockup",
-      "title": "卡牌效果示意",
-      "note": "拍摄道具的牌面与背面。"
     },
     {
       "key": "d11-live-1",

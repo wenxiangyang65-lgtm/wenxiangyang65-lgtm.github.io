@@ -2,7 +2,7 @@
 window.createPortfolioDirectory = function ({projects, filmPreview, reduced, restoreProjectGallery}) {
   const groups = [
     {id: 'integrated', name: '品牌整合与营销设计'},
-    {id: 'film', name: '品牌营销与内容设计'},
+    {id: 'film', name: 'AI 创意影像与人物叙事'},
     {id: 'operations', name: '运营视觉与节点传播'},
     {id: 'ip', name: '品牌 IP 与三维设计'},
     {id: 'explore', name: '个人设计探索'}

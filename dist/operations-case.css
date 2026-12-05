@@ -73,6 +73,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outlin
 }
 .case-brief dt { color: var(--muted); font-size: calc(12px * var(--case-note-scale, 1)); margin-bottom: 2px; }
 .case-brief dd { font-size: calc(clamp(14px, 1.25vw, 16px) * var(--case-note-scale, 1)); line-height: 1.65; }
+.case-brief-three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 
 .case-section + .case-section { margin-top: clamp(32px, 6vw, 80px); }
 .case-section h2 { font-size: calc(14px * var(--case-heading-scale, 1)); font-weight: 550; margin-bottom: 12px; }
@@ -80,6 +81,8 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outlin
 .case-grid-single .portrait { width: min(100%, 540px); margin-inline: auto; }
 .artwork { display: block; width: 100%; padding: 0; border: 0; background: transparent; cursor: zoom-in; }
 figcaption { padding-top: 7px; }
+.case-process figcaption { color: var(--fg); font-size: .75rem; font-weight: 550; }
+.case-process figcaption p { margin-top: 3px; color: var(--muted); font-size: .6875rem; font-weight: 400; }
 
 .art-dialog {
   padding: 0;

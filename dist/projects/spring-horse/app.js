@@ -11,10 +11,10 @@ $$('.voice').forEach(el=>{
   const avatar=document.createElement('img');avatar.src=`assets/animal-${actor}.webp?revision=20261022-animal-match`;avatar.alt=actors[actor];avatar.loading='lazy';avatar.width=70;avatar.height=90;button.append(avatar);
   const copy=document.createElement('div');copy.className='voice-copy';
   const label=document.createElement('div');label.className='voice-label';label.textContent=`${actors[actor]}的旁白`;
-  const hint=document.createElement('em');hint.textContent='点我展开';label.append(hint);copy.append(label,p);
+  const hint=document.createElement('em');hint.textContent='收起解说';hint.hidden=true;label.append(hint);copy.append(label,p);
   const detail=document.createElement('p');detail.className='voice-more';detail.id=`voice-detail-${++voiceId}`;detail.hidden=true;detail.textContent=more;
   button.setAttribute('aria-controls',detail.id);copy.append(detail);el.append(button,copy);
-  button.addEventListener('click',()=>{const open=button.getAttribute('aria-expanded')==='true';button.setAttribute('aria-expanded',String(!open));button.setAttribute('aria-label',`${actors[actor]}的旁白：${open?'展开':'收起'}设计解说`);detail.hidden=open;hint.textContent=open?'点我展开':'收起解说';});
+  button.addEventListener('click',()=>{const open=button.getAttribute('aria-expanded')==='true';button.setAttribute('aria-expanded',String(!open));button.setAttribute('aria-label',`${actors[actor]}的旁白：${open?'展开':'收起'}设计解说`);detail.hidden=open;hint.hidden=open;});
 });
 const progress=$('.reading-progress'),heroImage=$('.hero-scene>img'),navLinks=$$('.site-header nav a');
 let ticking=false;

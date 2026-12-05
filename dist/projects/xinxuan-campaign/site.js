@@ -9,7 +9,6 @@ const videoSrc = (id) => window.PORTFOLIO_VIDEO_SOURCES?.[id] || campaignVideoSo
 const words = (s = '') => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 const projectNotes={
   structure:'场地编号图，用来对照中屏、两翼、楼梯屏与现场位置。',
-  mockup:'把红金会标与品牌卡面做成正背组合，展示镜头中如何露出品牌。',
   supermarket:'用人物居中与上下两组金色大字，让超市活动名先被读到。',
   gala:'收官舞台现场。阶梯中轴与左右屏形成纵深，红色统一各屏画面。',
   carpet:'红毯识别物料。白底压低装饰，保留盛典名称和活动信息。',
@@ -392,11 +391,12 @@ function screenGallery(items){
 }
 function screenAsset(item, eager=false){
   if(!item.video)return art([item.key,item.title,'','native'],eager);
-  return '<video controls muted playsinline preload="none" aria-label="'+words(item.title)+'" poster="'+src(item.key)+'" src="'+videoSrc(item.key)+'"></video>';
+  return '<video controls muted playsinline preload="none" aria-label="'+words(item.title)+'" poster="'+src(item.poster||item.key)+'" src="'+videoSrc(item.key)+'"></video>';
 }
-function screenComparison(item,label,eager){
+function screenComparison(item,label,eager,stageId){
+  const play=item.clip?'<button type="button" class="stage-clip-play" data-stage-clip="'+stageId+'" aria-label="播放：'+words(item.clip.title)+'"><span aria-hidden="true">▶</span></button>':'';
   return '<div class="screen-comparison-item"><h5>'+words(label)+'</h5>'+
-    '<div class="screen-comparison-media">'+screenAsset(item,eager)+'</div>'+
+    '<div class="screen-comparison-media">'+screenAsset(item,eager)+play+'</div>'+
     (item.video?'<p>'+words(item.title)+'</p>':'')+'</div>';
 }
 function screenMaterials(item){
@@ -437,12 +437,11 @@ function stageCaseCard(item){
   const live=item.stageReference||item.live;
   return '<article class="stage-overview-card'+(item.triptych?' stage-triptych':' stage-lion')+'" id="'+item.id+'" aria-labelledby="'+id+'-title">'+
     '<header class="stage-overview-caption" id="'+id+'"><h5 id="'+id+'-title">'+title+'</h5><div class="stage-detail-links">'+
-    '<button type="button" class="case-link" data-stage-video="'+item.id+'" aria-label="放大播放 '+title+'">放大播放 ↗</button>'+
-    (item.cover?'<a class="case-link" href="#'+item.cover+'">看同场封面 ↗</a>':'')+'</div></header>'+
+    '<button type="button" class="case-link" data-stage-video="'+item.id+'" aria-label="放大播放 '+title+'">放大播放 ↗</button></div></header>'+
     '<div class="stage-case-media"><div class="stage-case-design"><h6>设计动效</h6>'+
     '<div class="stage-overview-art"><video data-stage-preview="'+videoSrc(key)+'" poster="'+src(key)+'" muted loop playsinline preload="none" aria-hidden="true"></video></div>'+
     (item.triptych?'<div class="stage-screen-labels"><span>左屏</span><span>中屏</span><span>右屏</span></div>':'')+'</div>'+
-    '<div class="stage-case-live">'+screenComparison(live,item.stageReference?'现场屏显参考':item.liveLabel||'现场实拍',false)+
+    '<div class="stage-case-live">'+screenComparison(live,item.stageReference?'现场屏显参考':item.liveLabel||'现场实拍',false,item.id)+
     (item.footage?screenComparison(item.footage,'现场视频',false):'')+'</div></div>'+
     '<div class="stage-case-foot"><p>'+words(item.note)+'</p>'+screenContribution(item)+stageSupportingViews(item)+'</div></article>';
 }
@@ -562,10 +561,9 @@ function mountScreen(group){
 screenGroups.forEach(mountScreen);
 const extras=screenWork.s.filter(item=>item.key==='motion-beacon');
 $('screen-structure').innerHTML=art(['structure','双十一舞台屏位图','','native'],true);
-const mockup=screenWork.proof.find(item=>item.key==='mockup');
 $('screen-proof').innerHTML='<div class="screen-proof-grid">'+extras.map(item=>
   '<figure>'+screenAsset(item)+'<figcaption>'+words(item.title)+'</figcaption></figure>'
-).join('')+screenGallery([mockup])+'</div>';
+).join('')+'</div>';
 const floorScreenTitles=[
   '雪花秀 · 韩妆之巅','中秋礼蟹','光影草地研究人员','启高钙','寿仙谷','庭院','慕思',
   '正山堂','汤臣倍健','生命壹号','米其林餐厅','船','夜晚城市','家居','牛奶',
@@ -874,6 +872,16 @@ document.addEventListener('click',event=>{
     const item=stageCases.find(item=>item.id===stageVideo.dataset.stageVideo);
     openViewer('<div class="stage-wide-viewer">'+screenAsset(item.design)+'<p>'+words(item.title)+'</p></div>');
     viewer.querySelector('video').play().catch(()=>{});
+    return;
+  }
+  const stageClip=event.target.closest('[data-stage-clip]');
+  if(stageClip){
+    const {live}=stageCases.find(item=>item.id===stageClip.dataset.stageClip);
+    const asset={...live.clip,poster:live.key,video:true};
+    openViewer(screenAsset(asset)+'<p>'+words(asset.title)+'</p>');
+    const player=viewer.querySelector('video');
+    player.muted=false;
+    player.play().catch(()=>{});
     return;
   }
   if(event.target.closest('[data-story-open]')){

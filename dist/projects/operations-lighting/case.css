@@ -1,0 +1,157 @@
+.lighting-case {
+  --section-space: clamp(44px, 6vw, 88px);
+  --note-size: .4125rem;
+  padding-top: clamp(16px, 2.5vw, 32px);
+  text-align: center;
+}
+
+.lighting-intro {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 14px;
+  margin-bottom: 14px;
+  color: var(--muted);
+  font-size: var(--note-size);
+}
+
+.lighting-intro h1 {
+  color: var(--fg);
+  font-size: .75rem;
+  font-weight: 600;
+}
+
+.lighting-intro span {
+  padding-inline-start: .45em;
+  font-variant-numeric: tabular-nums;
+}
+
+.lighting-motion .motion-frame {
+  width: min(100%, 480px);
+  max-width: calc(91vh * var(--aspect));
+  max-width: calc(91svh * var(--aspect));
+}
+
+.lighting-motion video {
+  background: var(--bg);
+}
+
+.lighting-motion .motion-controls {
+  min-height: 44px;
+  gap: 0 12px;
+}
+
+.lighting-motion .single-caption,
+.lighting-motion .motion-toggle {
+  color: var(--muted);
+}
+
+.lighting-motion .single-caption {
+  font-size: var(--note-size);
+}
+
+.lighting-motion .motion-toggle {
+  font-size: .6875rem;
+}
+
+.lighting-brief {
+  display: grid;
+  gap: 10px;
+  max-width: 34rem;
+  margin: 6px auto 0;
+  color: var(--muted);
+  font-size: var(--note-size);
+  line-height: 1.65;
+}
+
+.lighting-brief dt {
+  margin-bottom: 2px;
+  color: var(--fg);
+  font-weight: 550;
+}
+
+.lighting-section,
+.lighting-section + .lighting-section {
+  margin-top: var(--section-space);
+}
+
+.lighting-section-header {
+  margin-bottom: 12px;
+}
+
+.lighting-section-header h2 {
+  margin: 0;
+  font-size: .75rem;
+  font-weight: 550;
+}
+
+.lighting-section-header p {
+  color: var(--muted);
+  font-size: var(--note-size);
+}
+
+.lighting-posters,
+.lighting-lists {
+  display: grid;
+  gap: clamp(10px, 1.5vw, 22px);
+}
+
+.lighting-posters { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.lighting-posters figure { grid-column: span 2; }
+.lighting-posters figure:nth-child(4) { grid-column: 2 / span 2; }
+
+.lighting-lists { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+.lighting-lists .artwork {
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+}
+
+.lighting-lists .artwork img {
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.lighting-section figcaption {
+  color: var(--fg);
+  font-size: var(--note-size);
+}
+
+.lighting-section figcaption span {
+  color: var(--muted);
+  padding-inline-start: .5em;
+}
+
+.lighting-posters figcaption p {
+  max-width: 26em;
+  margin: 4px auto 0;
+  color: var(--muted);
+}
+
+.lighting-dialog {
+  background: var(--bg);
+}
+
+.lighting-dialog .dialog-toolbar,
+body > footer {
+  font-size: .6875rem !important;
+}
+
+.lighting-dialog .dialog-stage:has(img[src*="/list-"]):not(.zoomed) {
+  align-items: start;
+}
+
+.lighting-dialog .dialog-stage:not(.zoomed) img[src*="/list-"] {
+  width: min(100%, 850px);
+  max-height: none;
+}
+
+@media (max-width: 650px) {
+  .lighting-intro h1 { flex-basis: 100%; }
+  .lighting-posters { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .lighting-posters figure:nth-child(4) { grid-column: span 2; }
+  .lighting-posters figure:last-child { grid-column: 2 / span 2; }
+  .lighting-lists { grid-template-columns: minmax(0, 1fr); }
+}

@@ -34,7 +34,7 @@
 }
 @font-face {
   font-family: 'Catalog Wide Han';
-  src: url('assets/catalog-wide-han-light.woff2') format('woff2');
+  src: url('assets/catalog-wide-han-light.woff2?v=e35ca56d69bb') format('woff2');
   font-weight: 300;
   font-display: swap;
   unicode-range: U+4E00-9FFF;
@@ -629,6 +629,7 @@ html.catalog-gallery-open {
   .catalog-category { min-height: 44px; }
 }
 @media (max-width: 520px) {
+  .catalog-category:nth-child(2) { margin-inline-start: calc(145 * var(--directory-unit)); }
   .catalog-gallery::before {
     --focus-falloff: radial-gradient(ellipse 77% 57% at 50% 60%,
       transparent 0 40%, #0003 59%, #0009 82%, #000 100%);
