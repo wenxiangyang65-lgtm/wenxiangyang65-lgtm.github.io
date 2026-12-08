@@ -5,28 +5,70 @@ import vm from 'node:vm';
 
 const source=await readFile(new URL('../dist/catalog-disc-flight.js',import.meta.url),'utf8');
 const projects=JSON.parse(await readFile(new URL('../content/projects.json',import.meta.url),'utf8'));
-function scene({reduced=false,width=1440,offscreen=false}={}) {
- const callbacks=new Map(),documentEvents=new Map();let now=0,nextFrame=0,finished=0;
+function scene({reduced=false,width=1440,offscreen=false,decode=()=>Promise.resolve()}={}) {
+ const callbacks=new Map(),documentEvents=new Map();let now=0,nextFrame=0,finished=0,intersection;
  class Element {
-  children=[];dataset={};hidden=false;attributes={};
+  children=[];dataset={};hidden=false;attributes={};naturalWidth=300;
   style={values:new Map(),setProperty(k,v){this.values.set(k,v);},removeProperty(k){this.values.delete(k);}};
   classList={add(){},remove(){}};
   append(...nodes){this.children.push(...nodes);}
   replaceChildren(...nodes){this.children=nodes;}
   setAttribute(k,v){this.attributes[k]=v;}
   getBoundingClientRect(){return {width,height:width*.54,top:offscreen?-2000:100,bottom:offscreen?-1000:100+width*.54};}
-  decode(){return Promise.resolve();}
+  decode(){return decode(this);}
  }
  const art=new Element(),compose=new Element(),preference={matches:reduced,addEventListener(){}};
  const document={hidden:false,createElement(){return new Element();},addEventListener(k,fn){documentEvents.set(k,fn);}};
  const context={window:{PORTFOLIO_PROJECTS:projects,addEventListener(){}},document,innerHeight:900,
   performance:{now:()=>now},setTimeout,clearTimeout,
   requestAnimationFrame(fn){const id=++nextFrame;callbacks.set(id,fn);return id;},cancelAnimationFrame(id){callbacks.delete(id);},
-  IntersectionObserver:class{observe(){}},ResizeObserver:class{observe(){}}};
+  IntersectionObserver:class{constructor(fn){intersection=fn;}observe(){}},ResizeObserver:class{observe(){}}};
  vm.runInNewContext(source,context);
  const flight=context.window.initializeCatalogDiscFlight({art,compose,reduced:preference,onFinish(){finished++;}});
- return {art,compose,document,flight,layer:art.children[0],motion:context.window.CatalogDiscMotion,get finished(){return finished;},step(t){now=t;const pending=[...callbacks.values()];callbacks.clear();pending.forEach(fn=>fn(now));},hide(){document.hidden=true;documentEvents.get('visibilitychange')();}};
+ return {art,compose,document,flight,layer:art.children[0],motion:context.window.CatalogDiscMotion,get finished(){return finished;},step(t){now=t;const pending=[...callbacks.values()];callbacks.clear();pending.forEach(fn=>fn(now));},hide(){document.hidden=true;documentEvents.get('visibilitychange')();},intersect(isIntersecting){intersection([{isIntersecting}]);}};
 }
+
+test('entering the cover preloads all ten images and the first flight waits for the slowest decode',async()=>{
+ let requested=0,finishDecode;
+ const slowCover=new Promise(resolve=>{finishDecode=resolve;});
+ const s=scene({decode:()=>++requested===4?slowCover:Promise.resolve()});
+ s.intersect(true);
+ assert.equal(requested,10);
+ const start=s.flight.start();
+ s.step(3000);
+ assert.equal(requested,10,'playback should reuse the preloaded images');
+ assert.equal(s.layer.hidden,true);
+ assert.equal(s.flight.active,false);
+ assert.equal(s.art.style.values.has('--catalog-glyph-opacity'),false);
+ finishDecode();
+ assert.equal(await start,true);
+ assert.equal(s.layer.hidden,false);
+ assert.equal(s.layer.dataset.phase,'emerging');
+});
+
+test('a failed cover keeps the lettering visible and replay retries the same covers',async()=>{
+ let requested=0;
+ const s=scene({decode:()=>++requested===4?Promise.reject(new Error('cover unavailable')):Promise.resolve()});
+ s.intersect(true);
+ const firstCover=s.layer.children[0].children[0].children[1].children[0].src;
+ assert.equal(await s.flight.start(),false);
+ assert.equal(s.layer.hidden,true);
+ assert.equal(s.finished,0);
+ assert.equal(await s.flight.start(),true);
+ assert.equal(s.layer.children[0].children[0].children[1].children[0].src,firstCover);
+});
+
+test('a late decode cannot reopen the flight after leaving the cover',async()=>{
+ let finishDecode;
+ const slowCover=new Promise(resolve=>{finishDecode=resolve;});
+ const s=scene({decode:()=>slowCover});
+ const start=s.flight.start();
+ s.intersect(false);
+ finishDecode();
+ assert.equal(await start,false);
+ assert.equal(s.layer.hidden,true);
+ assert.equal(s.finished,0);
+});
 
 test('glyph interlude uses only real integrated/AI covers and returns to the original lettering once',async()=>{
  const s=scene();await s.flight.start();

@@ -104,6 +104,7 @@ window.initializeCatalogDiscFlight = function ({art,compose,reduced,onFinish}) {
   const clamp=n=>Math.max(0,Math.min(1,n));
   const ease=n=>n*n*(3-2*n);
   let discs=[],timer=0,frame=0,token=0,round=0,active=false,loading=false,returning=false,began=0;
+  let coversReady;
   let geometry={width:0,height:0,baseSize:0,top:0,bottom:0};
   function label(playing) {compose.setAttribute('aria-label',playing?'跳过唱片动画':'重播代码与唱片封面动画');}
   function measure() {
@@ -115,6 +116,7 @@ window.initializeCatalogDiscFlight = function ({art,compose,reduced,onFinish}) {
   }
   function reset() {
     active=false;loading=false;returning=false;layer.hidden=true;layer.dataset.phase='idle';
+    coversReady=undefined;discs=[];space.replaceChildren();
     art.classList.remove('is-disc-flight');art.style.removeProperty('--catalog-glyph-opacity');label(false);
   }
   function cancel() {token++;clearTimeout(timer);timer=0;cancelAnimationFrame(frame);frame=0;reset();}
@@ -142,8 +144,17 @@ window.initializeCatalogDiscFlight = function ({art,compose,reduced,onFinish}) {
     paint(t);
     if(t<1) frame=requestAnimationFrame(tick);else complete();
   }
+  function waitForCover(img) {
+    if (img.decode) return img.decode();
+    if (img.complete) return Promise.resolve();
+    return new Promise((resolve,reject)=>{
+      img.addEventListener('load',resolve,{once:true});
+      img.addEventListener('error',reject,{once:true});
+    });
+  }
   function prepare() {
-    space.replaceChildren();const images=[];
+    if (coversReady) return coversReady;
+    const images=[];
     discs=Array.from({length:Math.min(motion.count,pool.length)},(_,i)=>{
       const item=pool[(i+round*3)%pool.length],disc=document.createElement('span');
       disc.className='catalog-flight-disc';disc.dataset.project=item.id;
@@ -155,16 +166,20 @@ window.initializeCatalogDiscFlight = function ({art,compose,reduced,onFinish}) {
       const img=document.createElement('img');img.alt='';img.decoding='async';img.src=item.image;
       face.append(img);disc.append(rim,face);space.append(disc);images.push(img);return disc;
     });
-    round++;return images;
+    coversReady=Promise.all(images.map(waitForCover)).then(
+      ()=>images.every(img=>img.naturalWidth>0),
+      ()=>false
+    );
+    return coversReady;
   }
   async function start() {
     if(active||loading||reduced.matches||document.hidden||!measure()) return false;
     clearTimeout(timer);timer=0;loading=true;
-    const current=++token,images=prepare();let decodeTimer;
-    await Promise.race([Promise.allSettled(images.map(img=>img.decode?.())),new Promise(resolve=>{decodeTimer=setTimeout(resolve,1400);})]);
-    clearTimeout(decodeTimer);
+    const current=++token;
+    const ready=await prepare();
     if(current!==token) return false;
-    if(reduced.matches||document.hidden||!measure()) {reset();return false;}
+    if(!ready||reduced.matches||document.hidden||!measure()) {reset();return false;}
+    round++;
     loading=false;active=true;began=performance.now();layer.hidden=false;art.classList.add('is-disc-flight');label(true);
     paint(0);frame=requestAnimationFrame(tick);return true;
   }
@@ -172,7 +187,10 @@ window.initializeCatalogDiscFlight = function ({art,compose,reduced,onFinish}) {
     clearTimeout(timer);
     if(!reduced.matches&&!active&&!loading) timer=setTimeout(start,delay);
   }
-  if(typeof IntersectionObserver==='function') new IntersectionObserver(([entry])=>{if(!entry.isIntersecting) cancel();},{threshold:.12}).observe(art);
+  if(typeof IntersectionObserver==='function') new IntersectionObserver(([entry])=>{
+    if(!entry.isIntersecting) cancel();
+    else if(!reduced.matches&&!document.hidden&&!active) prepare();
+  },{threshold:.12}).observe(art);
   new ResizeObserver(()=>{if(active&&!measure()) cancel();}).observe(art);
   window.addEventListener('scroll',()=>{if(active&&!measure()) cancel();},{passive:true});
   document.addEventListener('visibilitychange',()=>{if(document.hidden) cancel();});
