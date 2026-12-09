@@ -61,6 +61,10 @@ export async function check() {
       if(item.entry.split('#')[0]!==p.entry)errors.push(`分类作品入口不属于原项目: ${item.id}`);
       for(const value of [item.title,item.summary,...item.tags])if(/[<>]/.test(value))errors.push(`分类文字不能包含 HTML: ${item.id}`);
       await localReference(item.image,resolve(root,'index.html'));
+      if(item.coverVideo!==undefined) {
+        if(typeof item.coverVideo!=='string'||!/^assets\/catalog\/disc-motion\/[a-z0-9-]+\.mp4$/.test(item.coverVideo))errors.push(`唱片视频路径无效: ${item.id}`);
+        else await localReference(item.coverVideo,resolve(root,'index.html'));
+      }
       if(item.entry.includes('#')) {
         const html=await readFile(resolve(root,p.entry),'utf8');
         if(!html.includes(`id="${item.entry.split('#')[1]}"`))errors.push(`分类章节不存在: ${item.id}`);

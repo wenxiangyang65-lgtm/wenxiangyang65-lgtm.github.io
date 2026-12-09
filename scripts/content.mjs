@@ -1,10 +1,30 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
-import { resolve } from 'node:path';
+import { posix, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+
+async function exploreArtwork(entry, pages) {
+  const [page, anchor] = entry.split('#');
+  if (!pages.has(page)) pages.set(page, readFile(resolve('dist', page), 'utf8'));
+  const html = await pages.get(page);
+  const article = [...html.matchAll(/<article\b([^>]*)>([\s\S]*?)<\/article>/gi)]
+    .find(([, attributes]) => attributes.includes(`id="${anchor}"`))?.[2] || '';
+  const collection = article.split(`id="${anchor}--collection"`)[1] || article;
+  const artwork = new Map();
+  for (const [tag] of collection.matchAll(/<img\b[^>]*>/gi)) {
+    const attributes = Object.fromEntries([...tag.matchAll(/\b(src|alt|width|height)="([^"]*)"/g)]
+      .map(([, key, value]) => [key, value]));
+    if (!attributes.src) continue;
+    const src = posix.join(posix.dirname(page), attributes.src);
+    if (!artwork.has(src)) artwork.set(src, {...attributes, src});
+  }
+  if (!artwork.size) throw Error(`个人设计探索缺少作品图片: ${entry}`);
+  return [...artwork.values()];
+}
 
 export async function compileContent(target='dist') {
   const projects=JSON.parse(await readFile('content/projects.json','utf8'));
+  const explorePages = new Map();
   const videoSources=JSON.parse(await readFile('content/video-sources.json','utf8')).aliases;
   await writeFile(resolve(target,'shared-video-sources.js'), '/* Generated from content/video-sources.json. */\nwindow.PORTFOLIO_VIDEO_SOURCES='+JSON.stringify(Object.fromEntries(Object.entries(videoSources).map(([alias,source])=>[alias.split('/').pop().replace(/\.mp4$/,''),'/'+source])))+';\n');
   const result=await Promise.all(projects.map(async project=>{
@@ -22,8 +42,13 @@ export async function compileContent(target='dist') {
       return item;
     }));
     if(p.catalogItems)p.catalogItems=await Promise.all(p.catalogItems.map(async item=>{
-      const digest=createHash('sha256').update(await readFile(resolve('dist',item.image))).digest('hex').slice(0,12);
-      return {...item,image:item.image+`?v=${digest}`};
+      const result={...item};
+      for(const field of ['image','coverVideo']) if(item[field]) {
+        const digest=createHash('sha256').update(await readFile(resolve('dist',item[field]))).digest('hex').slice(0,12);
+        result[field]+=`?v=${digest}`;
+      }
+      if(item.group==='explore') result.artwork=await exploreArtwork(item.entry, explorePages);
+      return result;
     }));
     return p;
   }));

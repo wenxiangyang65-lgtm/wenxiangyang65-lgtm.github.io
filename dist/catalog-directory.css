@@ -483,7 +483,8 @@ html.catalog-gallery-open {
   backface-visibility: hidden;
   mask-image: var(--disc-hole-mask);
 }
-.gallery-disc-art img {
+.gallery-disc-art img,
+.gallery-disc-motion {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -492,6 +493,8 @@ html.catalog-gallery-open {
   object-fit: cover;
   pointer-events: none;
 }
+.gallery-disc-motion { opacity: 0; }
+.gallery-disc-motion.is-playing { opacity: 1; }
 /* The Miaosuda cover has a narrow black strip at both horizontal edges. */
 .gallery-disc-art img[src^="assets/disc-06.webp"] {
   transform: scale(1.03);
@@ -606,6 +609,58 @@ html.catalog-gallery-open {
   width: 44px;
   font-size: 21px;
   border-bottom: 1px solid #aaa;
+}
+.homepage .catalog-gallery.is-image-gallery {
+  --artwork-gutter: clamp(16px, 4vw, 64px);
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.is-image-gallery::before { content: none; }
+.is-image-gallery:focus { outline: none; }
+.is-image-gallery :is(.gallery-stage, .gallery-controls, .gallery-count, .gallery-title, .gallery-open) {
+  display: none;
+}
+.is-image-gallery .gallery-info {
+  position: sticky;
+  inset: 0 auto auto;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  box-sizing: border-box;
+  width: min(100%, 1480px);
+  margin-inline: auto;
+  padding: 10px var(--artwork-gutter);
+}
+.is-image-gallery .gallery-back { flex: none; margin: 0; }
+.is-image-gallery .gallery-info h3 { font-size: 15px; }
+.gallery-artworks {
+  box-sizing: border-box;
+  width: min(100%, 1480px);
+  margin-inline: auto;
+  padding: 18px var(--artwork-gutter) 64px;
+}
+.gallery-artwork-section + .gallery-artwork-section { margin-top: clamp(36px, 6vw, 84px); }
+.gallery-artwork-section h4 { margin: 0 0 12px; font-size: 13px; font-weight: 500; }
+.gallery-artwork-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: start;
+  gap: clamp(8px, 1.4vw, 20px);
+}
+:where(.gallery-artwork-section:nth-child(2)) .gallery-artwork-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.gallery-artwork-grid > img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.gallery-artwork-grid > img:only-child { grid-column: span 2; max-width: 500px; }
+@media (max-width: 620px) {
+  .gallery-artwork-section .gallery-artwork-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 .directory-footer {
   display: flex;

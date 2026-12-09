@@ -16,8 +16,10 @@ window.createPortfolioDirectory = function ({projects, filmPreview, reduced, res
   const index = document.querySelector('#catalog-index');
   const directory = document.querySelector('#catalog-folders');
   const gallery = document.querySelector('#catalog-gallery');
+  const filmDialog = document.querySelector('#catalog-film-dialog');
   const root = document.documentElement;
   const stage = gallery.querySelector('.gallery-stage');
+  const artworks = gallery.querySelector('.gallery-artworks');
   const codeTrail = gallery.querySelector('.gallery-code-trail');
   const indexTrail = document.createElement('div');
   indexTrail.className = 'gallery-code-trail directory-code-trail';
@@ -50,7 +52,7 @@ window.createPortfolioDirectory = function ({projects, filmPreview, reduced, res
   function remember() {
     try {
       if (!group) sessionStorage.removeItem(storageKey);
-      else sessionStorage.setItem(storageKey, JSON.stringify({open: group.id, item: discs[selected].item.id}));
+      else sessionStorage.setItem(storageKey, JSON.stringify({open: group.id, item: discs[selected]?.item.id}));
     } catch {}
   }
 
@@ -59,7 +61,10 @@ window.createPortfolioDirectory = function ({projects, filmPreview, reduced, res
         event.shiftKey || event.altKey) return;
     event.preventDefault();
     remember();
-    if (filmPreview.open(item, trigger)) return;
+    if (filmPreview.open(item, trigger)) {
+      syncDiscMotion();
+      return;
+    }
     if (!reduced.matches) {
       document.querySelector('.transition-curtain img').src = item.cover;
       document.body.classList.add('is-opening');
@@ -84,6 +89,20 @@ window.createPortfolioDirectory = function ({projects, filmPreview, reduced, res
       image.style.objectPosition = item.imageFocus.map(value => Math.max(0, Math.min(100, value)) + '%').join(' ');
     }
     art.append(image);
+    let video;
+    if (item.coverVideo) {
+      video = document.createElement('video');
+      video.className = 'gallery-disc-motion';
+      video.muted = true;
+      video.loop = true;
+      video.playsInline = true;
+      video.preload = 'none';
+      video.setAttribute('aria-hidden', 'true');
+      video.style.objectPosition = image.style.objectPosition;
+      video.addEventListener('playing', () => video.classList.add('is-playing'));
+      video.addEventListener('error', () => video.classList.remove('is-playing'));
+      art.append(video);
+    }
     const rim = document.createElement('span');
     rim.className = 'gallery-disc-rim';
     rim.setAttribute('aria-hidden', 'true');
@@ -102,7 +121,25 @@ window.createPortfolioDirectory = function ({projects, filmPreview, reduced, res
         link.focus({preventScroll: true});
       } else openProject(event, item, link);
     });
-    return {item, link, image};
+    return {item, link, image, video};
+  }
+
+  function syncDiscMotion() {
+    const canPlay = !gallery.hidden && !document.hidden && !reduced.matches && !filmDialog.open;
+    for (const {item, link, video} of discs) {
+      if (!video) continue;
+      if (canPlay && !link.hidden) {
+        if (!video.hasAttribute('src')) video.src = item.coverVideo;
+        if (video.paused) video.play().catch(() => {});
+        continue;
+      }
+      video.pause();
+      video.classList.remove('is-playing');
+      if ((gallery.hidden || link.hidden) && video.hasAttribute('src')) {
+        video.removeAttribute('src');
+        video.load();
+      }
+    }
   }
 
   function select(position, announce = true) {
@@ -122,6 +159,7 @@ window.createPortfolioDirectory = function ({projects, filmPreview, reduced, res
       if (i === selected && item.films?.length) link.setAttribute('aria-haspopup', 'dialog');
       else link.removeAttribute('aria-haspopup');
     });
+    syncDiscMotion();
 
     const {item} = discs[selected];
     count.textContent = `${number(selected + 1)} / ${number(length)}`;
@@ -138,17 +176,50 @@ window.createPortfolioDirectory = function ({projects, filmPreview, reduced, res
 
   const routeFor = entry => '#gallery-' + entry.id;
 
+  function renderArtworkSections(entries) {
+    for (const entry of entries) {
+      const section = document.createElement('section');
+      section.className = 'gallery-artwork-section';
+      const heading = document.createElement('h4');
+      heading.textContent = entry.title;
+      const grid = document.createElement('div');
+      grid.className = 'gallery-artwork-grid';
+      for (const {src, alt, width, height} of entry.artwork) {
+        const image = document.createElement('img');
+        image.alt = alt;
+        image.width = width;
+        image.height = height;
+        image.loading = 'lazy';
+        image.decoding = 'async';
+        image.src = src;
+        grid.append(image);
+      }
+      section.append(heading, grid);
+      artworks.append(section);
+    }
+  }
+
   function showGallery(nextGroup, itemId = null, animate = false) {
     const projectsInGroup = items.filter(item => item.group === nextGroup.id);
     if (!projectsInGroup.length) return;
     group = nextGroup;
-    discs = projectsInGroup.map(createDisc);
-    wheelTime = -Infinity;
+    const imageGallery = group.id === 'explore';
+    gallery.classList.toggle('is-image-gallery', imageGallery);
+    artworks.hidden = !imageGallery;
     gallery.querySelector('#gallery-category').textContent = group.name;
-    stage.replaceChildren(...discs.map(disc => disc.link));
     gallery.hidden = false;
     root.classList.add('catalog-gallery-open');
     buttons.get(group.id).setAttribute('aria-expanded', 'true');
+    if (imageGallery) {
+      renderArtworkSections(projectsInGroup);
+      gallery.scrollTop = 0;
+      remember();
+      gallery.focus({preventScroll: true});
+      return;
+    }
+    discs = projectsInGroup.map(createDisc);
+    wheelTime = -Infinity;
+    stage.replaceChildren(...discs.map(disc => disc.link));
     select(Math.max(0, discs.findIndex(disc => disc.item.id === itemId)));
     gallery.classList.toggle('is-entering', animate && !reduced.matches);
     back.focus({preventScroll: true});
@@ -158,10 +229,12 @@ window.createPortfolioDirectory = function ({projects, filmPreview, reduced, res
     if (!group) return;
     buttons.get(group.id).setAttribute('aria-expanded', 'false');
     group = null;
-    discs = [];
     gallery.hidden = true;
+    syncDiscMotion();
+    discs = [];
     clearDiscTilt();
     gallery.classList.remove('is-entering');
+    artworks.replaceChildren();
     stage.replaceChildren();
     codeTrail.replaceChildren();
     indexTrail.replaceChildren();
@@ -169,8 +242,7 @@ window.createPortfolioDirectory = function ({projects, filmPreview, reduced, res
     stage.classList.remove('is-dragging');
     stage.style.removeProperty('--drag-x');
     root.classList.remove('catalog-gallery-open');
-    const film = document.querySelector('#catalog-film-dialog');
-    if (film.open) film.close();
+    if (filmDialog.open) filmDialog.close();
   }
 
   function openGroup(nextGroup, button) {
@@ -288,7 +360,7 @@ window.createPortfolioDirectory = function ({projects, filmPreview, reduced, res
     if (event.key === 'Escape') returnToIndex();
   });
   gallery.addEventListener('wheel', event => {
-    if (event.ctrlKey) return;
+    if (!discs.length || event.ctrlKey) return;
     const delta = Math.abs(event.deltaY) >= Math.abs(event.deltaX) ? event.deltaY : event.deltaX;
     if (!delta) return;
     event.preventDefault();
@@ -419,6 +491,7 @@ window.createPortfolioDirectory = function ({projects, filmPreview, reduced, res
 
   for (const [surface, track, layer] of [[gallery, galleryTrailPointer, codeTrail], [index, indexTrailPointer, indexTrail]]) {
     surface.addEventListener('pointermove', event => {
+      if (track === galleryTrailPointer && !discs.length) return;
       if (event.pointerType === 'mouse' || event.pointerType === 'pen') drawCodeTrail(event, track, layer);
     }, {passive: true});
     surface.addEventListener('pointerleave', () => { track.trailX = null; });
@@ -511,7 +584,13 @@ window.createPortfolioDirectory = function ({projects, filmPreview, reduced, res
       }
     }
   }
-  window.addEventListener('pageshow', () => restore());
+  document.addEventListener('visibilitychange', syncDiscMotion);
+  reduced.addEventListener('change', syncDiscMotion);
+  filmDialog.addEventListener('close', syncDiscMotion);
+  window.addEventListener('pageshow', () => {
+    restore();
+    syncDiscMotion();
+  });
   window.addEventListener('hashchange', () => restore());
   restore(restoreProjectGallery);
   return {restore};

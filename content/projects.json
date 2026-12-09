@@ -28,6 +28,7 @@
         ],
         "year": "2024—2025",
         "image": "assets/disc-05.webp",
+        "coverVideo": "assets/catalog/disc-motion/trade-in.mp4",
         "entry": "projects/trade-in/index.html",
         "featured": true,
         "filmFirst": false
@@ -63,6 +64,7 @@
         ],
         "year": "2025",
         "image": "assets/disc-01.webp",
+        "coverVideo": "assets/catalog/disc-motion/awe.mp4",
         "entry": "projects/awe/index.html",
         "featured": true,
         "filmFirst": false
@@ -94,6 +96,7 @@
         ],
         "year": "2024",
         "image": "assets/disc-new-world.webp",
+        "coverVideo": "assets/catalog/disc-motion/new-world.mp4",
         "entry": "projects/new-world/index.html",
         "featured": true,
         "filmFirst": false
@@ -129,6 +132,7 @@
         ],
         "year": "2024",
         "image": "assets/disc-02.webp",
+        "coverVideo": "assets/catalog/disc-motion/new-year.mp4",
         "entry": "projects/new-year/index.html",
         "featured": false,
         "filmFirst": false
@@ -160,6 +164,7 @@
         ],
         "year": "2024—2025",
         "image": "assets/disc-dunhuang.webp",
+        "coverVideo": "assets/catalog/disc-motion/dunhuang.mp4",
         "entry": "projects/dunhuang/index.html",
         "featured": true,
         "filmFirst": false
@@ -195,6 +200,7 @@
         ],
         "year": "2024",
         "image": "assets/disc-06.webp",
+        "coverVideo": "assets/catalog/disc-motion/miaosuda.mp4",
         "entry": "projects/miaosuda/index.html",
         "featured": false,
         "filmFirst": false
@@ -870,6 +876,7 @@
         ],
         "year": "2026",
         "image": "assets/disc-xujie.webp",
+        "coverVideo": "assets/catalog/disc-motion/xujie.mp4",
         "entry": "projects/xujie/index.html",
         "featured": true,
         "filmFirst": true

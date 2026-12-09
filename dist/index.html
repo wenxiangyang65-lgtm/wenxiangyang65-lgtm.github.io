@@ -90,7 +90,7 @@
       </div>
     </section>
   </main>
-  <section id="catalog-gallery" class="catalog-gallery" aria-labelledby="gallery-category" hidden>
+  <section id="catalog-gallery" class="catalog-gallery" aria-labelledby="gallery-category" tabindex="-1" hidden>
     <div class="gallery-stage" tabindex="0" aria-label="拖动唱片可旋转，手指横划、鼠标滚动或使用方向键切换唱片"></div>
     <div class="gallery-code-trail" aria-hidden="true"></div>
     <header class="gallery-info">
@@ -100,6 +100,7 @@
       <p class="gallery-title"></p>
       <a class="gallery-open">查看项目 ↗</a>
     </header>
+    <div class="gallery-artworks" hidden></div>
     <div class="gallery-controls" aria-label="切换唱片">
       <button type="button" class="gallery-previous" aria-label="上一张唱片">←</button>
       <button type="button" class="gallery-next" aria-label="下一张唱片">→</button>
