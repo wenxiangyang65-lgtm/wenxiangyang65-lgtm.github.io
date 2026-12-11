@@ -23,7 +23,7 @@
   <script src="catalog-glyphs.js" defer></script>
   <script src="catalog-directory.js" defer></script>
   <script src="app.js?v=20261023-performance" defer></script>
-  <link rel="stylesheet" href="resume.css?v=20261204-archive">
+  <link rel="stylesheet" href="resume.css?v=20261210-character-art">
   <script src="resume.js?v=20261015-f" defer></script>
 <script src="/portfolio-performance.js?v=20261023-1" defer></script></head>
 <body class="homepage">
@@ -44,21 +44,10 @@
   <main>
     <section class="screen resume" id="resume" tabindex="-1" aria-labelledby="resume-heading">
       <div class="resume-preview">
-        <article class="resume-id">
-          <figure class="resume-id-photo">
-            <div class="resume-id-crop"><img src="assets/resume-portrait.webp" alt="杨文祥的肖像" width="387" height="515" loading="lazy" decoding="async"></div>
-            <figcaption>YANG WENXIANG</figcaption>
-          </figure>
-          <div class="resume-id-info">
-            <p class="resume-id-title" aria-hidden="true"><span>VISUAL</span><span>DESIGN</span><span>RÉSUMÉ</span></p>
-            <h2 id="resume-heading">杨文祥</h2>
-            <dl class="resume-id-fields">
-              <div><dt>职位</dt><dd>资深视觉设计师</dd></div>
-              <div><dt>方向</dt><dd>AI 影像 · 品牌视觉 · 三维设计</dd></div>
-              <div><dt>经历</dt><dd>辛选 · 阿里巴巴（外包）</dd></div>
-            </dl>
-          </div>
-        </article>
+        <h2 id="resume-heading" class="sr-only">杨文祥 · 个人简历</h2>
+        <button class="resume-id" type="button" data-resume-open aria-label="阅读杨文祥的完整简历" aria-haspopup="dialog" aria-controls="resume-dialog">
+          <img src="assets/resume-identity-card.webp" alt="杨文祥的原照身份卡，视觉设计师，专注 AI 影像、品牌视觉和三维设计" width="1561" height="1008" decoding="async">
+        </button>
         <nav class="resume-actions" aria-label="简历导航">
           <button class="resume-open" type="button" data-resume-open aria-haspopup="dialog" aria-controls="resume-dialog">阅读完整简历 ↗</button>
           <a href="#catalog">作品目录 ↗</a>
@@ -78,13 +67,13 @@
         </header>
         <section id="catalog-index" class="catalog-index" aria-labelledby="catalog-index-heading">
           <div class="catalog-typeset">
-            <span class="catalog-trace" aria-hidden="true"><span>↘</span><span>01</span><span>010</span><span>101</span><span>/</span><span>06</span></span>
+            <span class="catalog-trace" aria-hidden="true"><span>↘</span><span>01</span><span>010</span><span>101</span><span>/</span><span>05</span></span>
             <h3 id="catalog-index-heading">作品</h3>
             <p class="catalog-selected-works" aria-hidden="true"><span>SELECTED</span><span>WORKS</span></p>
             <div id="catalog-folders" aria-label="作品分类与简历"></div>
           </div>
         </section>
-        <p class="directory-footer"><span>YANG WENXIANG · CREATIVE VISUAL DESIGNER</span><span class="directory-footer-links"><span id="directory-total">05 DIRECTIONS / 32 WORKS</span><a href="#resume">个人简历 ↗</a></span></p>
+        <p class="directory-footer"><span>YANG WENXIANG · CREATIVE VISUAL DESIGNER</span><span class="directory-footer-links"><span id="directory-total">04 DIRECTIONS / 28 WORKS</span><a href="#resume">个人简历 ↗</a></span></p>
         <p style="margin:20px 0 0;text-align:center;font:12px/1.8 sans-serif;color:#587692"><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">鲁ICP备2026063344号-1</a></p>
         <noscript><p>请开启 JavaScript 查看动态分类目录。</p><p><a href="projects/trade-in/index.html">整合营销</a> · <a href="projects/churuixue/index.html">品牌影像</a> · <a href="projects/aigc/index.html">运营视觉</a> · <a href="projects/illustration/index.html">IP、三维与探索</a></p></noscript>
       </div>
@@ -130,246 +119,257 @@
       <div class="resume-dialog-page">
         <article class="resume-sheet" aria-label="完整简历">
           <header class="resume-identity">
-            <div class="resume-masthead">
-              <p>杨文祥<br><span>YANG WENXIANG</span></p>
-              <h2 class="resume-name"><span lang="en">RÉSUMÉ</span><span>个人简历</span></h2>
-              <p>资深视觉设计师<br><span>VISUAL DESIGNER</span></p>
+            <div class="resume-docline">
+              <p><span lang="en">RÉSUMÉ</span> / 个人简历</p>
+              <a class="resume-works-link" href="#catalog" aria-label="返回作品目录"><span lang="en">PORTFOLIO</span> yangwenxiang.com ↗</a>
             </div>
-            <div class="resume-record">
-              <dl class="resume-record-fields">
-                <div><dt>设计方向</dt><dd>AI 影像 · 品牌视觉 · 三维设计</dd></div>
-                <div><dt>联系方式</dt><dd><a href="tel:15725399952">15725399952</a> <a href="mailto:2042311533@qq.com">2042311533@qq.com</a></dd></div>
-              </dl>
-              <a class="resume-works-link" href="#catalog" aria-label="打开作品集">PORTFOLIO <span>作品集 ↗</span></a>
+            <div class="resume-hero">
+              <div class="resume-signature">
+                <p class="resume-display resume-dots" lang="en">YANG<br>WENXIANG</p>
+                <span class="resume-disc-mark" aria-hidden="true"></span>
+                <div class="resume-signature-details">
+                  <div>
+                    <h2 class="resume-name">杨文祥 <span>创意视觉设计师</span></h2>
+                    <p class="resume-role" lang="en">VISUAL DESIGNER</p>
+                  </div>
+                  <div class="resume-character-art" aria-hidden="true">
+                    <pre class="resume-character-profile">
+      .----.
+    .'      \
+   /   .-.   |
+  |   ( o )  '-.
+  |    '-'    _/
+   \      .--'
+    |    /
+    '----'</pre>
+                    <span class="resume-pixel-star"></span>
+                  </div>
+                </div>
+              </div>
+              <div class="resume-card-frame">
+                <img src="assets/resume-identity-card.webp" alt="杨文祥的原照身份卡，视觉设计师，专注 AI 影像、品牌视觉和三维设计" width="1561" height="1008" decoding="async">
+              </div>
             </div>
+            <dl class="resume-facts">
+              <div class="resume-contact"><dt>联系方式</dt><dd><a href="tel:15725399952">15725399952</a><span aria-hidden="true">/</span><a href="mailto:2042311533@qq.com">2042311533@qq.com</a></dd></div>
+              <div><dt>工作经验</dt><dd>4 年</dd></div>
+              <div><dt>期望薪资</dt><dd>18–25K</dd></div>
+            </dl>
           </header>
-          <div class="resume-archive-feature">
-            <div class="resume-contact-print">
-              <img class="resume-portrait" src="assets/resume-portrait.webp" alt="杨文祥的肖像" width="387" height="515" loading="lazy" decoding="async">
-              <img class="resume-project-print" src="projects/xujie/assets/redesign/cover-realistic.webp" alt="《徐杰拜师》写实预告片画面" loading="lazy" decoding="async">
-            </div>
-            <section class="resume-ticket" aria-labelledby="resume-ticket-heading">
-              <header><h3 id="resume-ticket-heading">职业概览</h3><span lang="en">PROFILE</span></header>
-              <p>从创意策略和脚本分镜出发，用 AI 影像、三维和动态设计，把人物故事与品牌创意做成短片、大屏和线下视觉。</p>
+          <div class="resume-summary">
+            <section class="resume-section resume-education">
+              <h3 class="resume-rule"><span class="resume-section-label" data-mark="education">教育经历</span><span lang="en">// EDUCATION</span></h3>
+              <header class="resume-entry-head">
+                <h4>哈尔滨商业大学</h4>
+                <p class="resume-date">2019–2023</p>
+                <p class="resume-entry-role">视觉传达设计 / 本科</p>
+              </header>
+            </section>
+            <section class="resume-section resume-strengths" aria-labelledby="resume-strengths-heading">
+              <h3 id="resume-strengths-heading" class="resume-rule"><span class="resume-section-label" data-mark="profile">个人优势</span><span lang="en">// PROFILE</span></h3>
               <dl>
-                <div><dt>辛选</dt><dd>主播 IP 短片、直播大屏与 AI 制作流程</dd></div>
-                <div><dt>阿里巴巴（外包）</dt><dd>天猫国补动态视觉、AWE 展会与大促设计</dd></div>
+                <div><dt>大型营销视觉与全案设计能力</dt><dd>具备阿里平台级营销、国家补贴专项及两届 AWE 展会设计经验，覆盖品牌创意、主 KV、动态视觉及线上线下场景落地。</dd></div>
+                <div><dt>AI 创意视觉全链路能力</dt><dd>从创意策略、视觉风格和脚本分镜，到 AI 生成与后期精修，独立完成 AI 影像与商业视觉项目。</dd></div>
+                <div><dt>视觉体系建设与团队协作</dt><dd>具备品牌视觉规范、AI 分级生产体系及标准化工作流建设经验，通过沉淀可复用资产和制作方法，提升团队协作与交付效率。</dd></div>
               </dl>
             </section>
           </div>
-          <dl class="resume-profile">
-            <div><dt>工作经验</dt><dd>4 年</dd></div>
-            <div><dt>学历</dt><dd>视觉传达设计 / 本科</dd></div>
-            <div><dt>期望薪资</dt><dd>18–25K</dd></div>
-          </dl>
           <section class="resume-section">
-            <h3 class="resume-rule"><span>代表项目</span></h3>
-            <ul class="resume-highlights">
-              <li><a href="projects/xujie/index.html">徐杰拜师 ↗</a><p>负责两支 AI 影片的创意、分镜与合成，参与人物 IP 视觉及线下仪式设计。</p></li>
-              <li><a href="projects/trade-in/index.html">天猫国家补贴 ↗</a><p>参与专项核心视觉提案，独立负责发布会动态主视觉与现场大屏动效。</p></li>
-              <li><a href="projects/awe/index.html">天猫 AWE「到生活里 AI」↗</a><p>主导展会主视觉及场景延展，独立设计动态邀请函。</p></li>
-            </ul>
-          </section>
-          <section class="resume-section">
-            <h3 class="resume-rule"><span>工作经历</span></h3>
+            <h3 class="resume-rule"><span class="resume-section-label" data-mark="experience">工作经历</span><span lang="en">// EXPERIENCE</span></h3>
             <div class="resume-employment">
             <article class="resume-entry resume-job">
               <header class="resume-entry-head">
-                <h4>广州辛选网络信息科技有限公司<span>（资深视觉设计师）</span></h4>
+                <h4>广州辛选网络信息科技有限公司</h4>
                 <p class="resume-date">2025.11-至今</p>
+                <p class="resume-entry-role">资深视觉设计师</p>
               </header>
-              <p class="resume-entry-summary">负责主播 IP 短片、活动主视觉和直播大屏。搭建 AI 分级工作流，部分视频制作周期从 10 天缩至 3 天。</p>
-              <details class="resume-entry-details">
-                <summary>职责与成果</summary>
-                <div>
-                  <p><strong>【职位简介】</strong>服务头部主播 IP：初瑞雪 · 徐杰 · 陈先生 · 时大漂亮 · 赵梦澈｜负责大促与品牌活动的 AI 短片、人物包装与直播大屏视觉</p>
-                  <p><strong>AI创意影像与营销内容制作：</strong>负责多位主播 IP 与品牌营销短片的创意策划、脚本分镜、AI 生成与后期合成，代表作《辛巴门徒》《师承辛巴》《剑成》《骏马迎春》《逆境中开花》《双十一看辛选》《许我一匹马吧》《女王归来》《辛选超级年货节》。获得上亿的曝光流量</p>
-                  <p><strong>直播营销全链路视觉设计：</strong>覆盖双 11、618、年货节、主播拜师等专场与大型活动，完成主 KV、人物视觉包装、直播 VJ 动态大屏、线下场地视觉及多平台物料；按主播定位与屏体尺寸输出差异化方案。</p>
-                  <p><strong>AI视觉工作流与生产效率优化：</strong>针对直播电商高频、多类型、短周期的设计需求，建立从需求拆解、创意探索、AI生成、视觉精修到多端交付的标准化流程，形成分级制作策略及可复用视觉资产；沉淀通用参数模板并开展AI培训，推动10名设计师掌握AI工具应用，单条视频制作周期由10天缩短至3天，团队整体设计产能提升约45%。</p>
+              <div class="resume-entry-details resume-job-details">
+                <div class="resume-job-group">
+                  <h5 class="resume-job-details-heading">职位简介</h5>
+                  <p>服务头部主播 IP：初瑞雪 · 徐杰 · 陈先生 · 时大漂亮 · 赵梦澈｜负责大促与品牌活动的 AI 短片、人物包装与直播大屏视觉</p>
                 </div>
-              </details>
+                <div class="resume-job-group">
+                  <h5 class="resume-job-details-heading">工作内容</h5>
+                  <ul class="resume-duties">
+                    <li><strong>AI创意影像与营销内容制作：</strong>负责多位主播 IP 与品牌营销短片的创意策划、脚本分镜、AI 生成与后期合成，代表作《辛巴门徒》《师承辛巴》《剑成》《骏马迎春》《逆境中开花》《双十一看辛选》《许我一匹马吧》《女王归来》《辛选超级年货节》。获得上亿的曝光流量</li>
+                    <li><strong>直播营销全链路视觉设计：</strong>覆盖双 11、618、年货节、主播拜师等专场与大型活动，完成主 KV、人物视觉包装、直播 VJ 动态大屏、线下场地视觉及多平台物料；按主播定位与屏体尺寸输出差异化方案。</li>
+                    <li><strong>AI视觉工作流与生产效率优化：</strong>针对直播电商高频、多类型、短周期的设计需求，建立从需求拆解、创意探索、AI生成、视觉精修到多端交付的标准化流程，形成分级制作策略及可复用视觉资产；沉淀通用参数模板并开展AI培训，推动10名设计师掌握AI工具应用，单条视频制作周期由10天缩短至3天，团队整体设计产能提升约45%。</li>
+                  </ul>
+                </div>
+              </div>
             </article>
             <article class="resume-entry resume-job">
               <header class="resume-entry-head">
-                <h4>杭州阿里巴巴网络科技有限公司<span>（创意设计师 · 外包）</span></h4>
+                <h4>杭州阿里巴巴网络科技有限公司</h4>
                 <p class="resume-date">2023.12-2025.11</p>
+                <p class="resume-entry-role">创意设计师 · 外包</p>
               </header>
-              <p class="resume-entry-summary">负责天猫家享生活、国家补贴和喵速达的创意视觉。参与国补从提案到多渠道落地，连续两届参与 AWE 展会。</p>
-              <details class="resume-entry-details">
-                <summary>职责与成果</summary>
-                <div>
-                  <p><strong>【职位简介】</strong>阿里直管外包，负责天猫家享生活、国家补贴和喵速达等业务的创意视觉设计。</p>
-                  <p><strong>国家补贴业务：</strong>深度参与国补项目从0到1的创意提案与全链路动态设计，输出核心创意方案；独立完成5·16天猫国家补贴发布会动态主KV、现场大屏动效，及淘宝国补会场、弹窗、首页小程序全链路交互动态设计，项目获央视报道，入选阿里2024年度标杆案例。全渠道曝光十几亿，带动全国订单增长。</p>
-                  <p><strong>天猫家享生活业务展会全案：</strong>连续两届参与天猫AWE全球家电展视觉全案设计，负责一千多平线下展厅从主题创意、主KV的线上线下的全流程设计；联动线上宣发物料，实现两届展会累计曝光上亿。</p>
-                  <p><strong>家享生活大促运营设计：</strong>主导2025天猫家享「敦煌奇境」及「故宫联名」春节主题视觉插画设计，负责天猫家享生活官方IP升级；参与年货节、618、双十二等10+场平台级大促全案设计。</p>
-                  <p><strong>喵速达自营业务设计：</strong>负责喵速达阿里自营店两周年的视觉设计，覆盖线上会场主图、详情页及线下门店物料；精准匹配自营品牌调性，输出标准化物料模板，支撑线上流量转化与线下活动声量提升。</p>
+              <div class="resume-entry-details resume-job-details">
+                <div class="resume-job-group">
+                  <h5 class="resume-job-details-heading">职位简介</h5>
+                  <p>阿里直管外包，负责天猫家享生活、国家补贴和喵速达等业务的创意视觉设计。</p>
                 </div>
-              </details>
+                <div class="resume-job-group">
+                  <h5 class="resume-job-details-heading">工作内容</h5>
+                  <ul class="resume-duties">
+                    <li><strong>国家补贴业务：</strong>深度参与国补项目从0到1的创意提案与全链路动态设计，输出核心创意方案；独立完成5·16天猫国家补贴发布会动态主KV、现场大屏动效，及淘宝国补会场、弹窗、首页小程序全链路交互动态设计，项目获央视报道，入选阿里2024年度标杆案例。全渠道曝光十几亿，带动全国订单增长。</li>
+                    <li><strong>天猫家享生活业务展会全案：</strong>连续两届参与天猫AWE全球家电展视觉全案设计，负责一千多平线下展厅从主题创意、主KV的线上线下的全流程设计；联动线上宣发物料，实现两届展会累计曝光上亿。</li>
+                    <li><strong>家享生活大促运营设计：</strong>主导2025天猫家享「敦煌奇境」及「故宫联名」春节主题视觉插画设计，负责天猫家享生活官方IP升级；参与年货节、618、双十二等10+场平台级大促全案设计。</li>
+                    <li><strong>喵速达自营业务设计：</strong>负责喵速达阿里自营店两周年的视觉设计，覆盖线上会场主图、详情页及线下门店物料；精准匹配自营品牌调性，输出标准化物料模板，支撑线上流量转化与线下活动声量提升。</li>
+                  </ul>
+                </div>
+              </div>
             </article>
             <article class="resume-entry resume-job">
               <header class="resume-entry-head">
-                <h4>杭州幻绮文化创意有限公司<span>（C4D视觉设计师）</span></h4>
+                <h4>杭州幻绮文化创意有限公司</h4>
                 <p class="resume-date">2023.06-2023.12</p>
+                <p class="resume-entry-role">C4D视觉设计师</p>
               </header>
-              <p class="resume-entry-summary">为淘宝、天猫和蚂蚁集团等客户设计三维营销视觉、直播间场景与运营物料。</p>
-              <details class="resume-entry-details">
-                <summary>职责与成果</summary>
-                <div>
-                  <p><strong>【职位简介】</strong>负责电商营销与直播场景的三维视觉设计。</p>
-                  <p>负责电商营销与直播场景的三维视觉设计，承接淘宝、天猫、蚂蚁集团等客户项目。参与淘宝「全民Offer大作战」、天猫双11「福气红包」、淘宝「夜淘宝」等营销项目，负责直播间主视觉、活动场景包装、互动视觉及运营物料设计；完成淘宝教育双11kv、招商卡通街道三维网页视觉及抖音珠宝地产品牌主视觉设计；参与蚂蚁集团亚运会主题视觉创作。项目覆盖创意概念、视觉风格定义、主KV设计、三维场景搭建。</p>
+              <div class="resume-entry-details resume-job-details">
+                <div class="resume-job-group">
+                  <h5 class="resume-job-details-heading">职位简介</h5>
+                  <p>负责电商营销与直播场景的三维视觉设计。</p>
                 </div>
-              </details>
+                <div class="resume-job-group">
+                  <h5 class="resume-job-details-heading">工作内容</h5>
+                  <ul class="resume-duties">
+                    <li>负责电商营销与直播场景的三维视觉设计，承接淘宝、天猫、蚂蚁集团等客户项目。参与淘宝「全民Offer大作战」、天猫双11「福气红包」、淘宝「夜淘宝」等营销项目，负责直播间主视觉、活动场景包装、互动视觉及运营物料设计；完成淘宝教育双11kv、招商卡通街道三维网页视觉及抖音珠宝地产品牌主视觉设计；参与蚂蚁集团亚运会主题视觉创作。项目覆盖创意概念、视觉风格定义、主KV设计、三维场景搭建。</li>
+                  </ul>
+                </div>
+              </div>
             </article>
             <article class="resume-entry resume-job">
               <header class="resume-entry-head">
-                <h4>上海游族信息技术有限公司<span>（实习视觉设计师）</span></h4>
+                <h4>上海游族信息技术有限公司</h4>
                 <p class="resume-date">2022.10-2023.01</p>
+                <p class="resume-entry-role">实习视觉设计师</p>
               </header>
-              <p class="resume-entry-summary">负责品牌部节日与企业文化视觉，主导圣诞主题主视觉及线下物料。</p>
-              <details class="resume-entry-details">
-                <summary>职责与成果</summary>
-                <div>
-                  <p><strong>【职位简介】</strong>在公司品牌部创意设计组担任视觉设计实习生。</p>
-                  <p>负责公司节日营销、内部文化的视觉设计，主导圣诞节主题主KV与线下场景物料落地，结合游戏IP提炼视觉符号，强化品牌节日氛围与IP认知。</p>
+              <div class="resume-entry-details resume-job-details">
+                <div class="resume-job-group">
+                  <h5 class="resume-job-details-heading">职位简介</h5>
+                  <p>在公司品牌部创意设计组担任视觉设计实习生。</p>
                 </div>
-              </details>
+                <div class="resume-job-group">
+                  <h5 class="resume-job-details-heading">工作内容</h5>
+                  <ul class="resume-duties">
+                    <li>负责公司节日营销、内部文化的视觉设计，主导圣诞节主题主KV与线下场景物料落地，结合游戏IP提炼视觉符号，强化品牌节日氛围与IP认知。</li>
+                  </ul>
+                </div>
+              </div>
             </article>
             </div>
           </section>
           <section class="resume-section">
-            <h3 class="resume-rule"><span>项目经历</span></h3>
+            <h3 class="resume-rule"><span class="resume-section-label" data-mark="projects">主要项目</span><span lang="en">// PROJECTS</span></h3>
             <div class="resume-projects">
             <article class="resume-entry resume-project">
               <header class="resume-entry-head">
-                <h4>辛选直播营销AI视觉分级生产体系建设<span>（AI视觉体系设计）</span></h4>
-                <p class="resume-date">2025.11-至今</p>
-              </header>
-              <p class="resume-entry-summary">为视频内容和直播场景制定分级制作标准，沉淀可复用资产，应用于 10 多场大型直播营销活动。</p>
-              <details class="resume-entry-details">
-                <summary>职责与成果</summary>
-                <div>
-                  <p><strong>项目背景：</strong>针对直播电商多账号、多场景、高频交付的特点，从 0 到 1 搭建 AI 辅助的分级生产体系，平衡重点项目品质与常规业务效率。</p>
-                  <p><strong>分级生产策略设计：</strong>建立「4级视频内容 + 3级直播场景」分级框架。将视频划分为重点预热及人物内容、福利品视频、商品种草、直播切片4个等级；将直播场景划分为大型活动定制VJ、节日及日播场景、商品拍摄背景3个等级。根据内容重要性、创意复杂度及交付需求，匹配差异化的AI制作方式、视觉标准与资源投入，实现重点内容定制化、常规物料模块化生产。</p>
-                  <p><strong>AI视觉工作流与资产建设：</strong>建立从需求拆解、创意探索、脚本分镜、AI生成、后期精修到多端交付的制作流程；沉淀100+组AI字体生成关键词，以及人物高清修复、光影融合、场景合成、视频封面等可复用视觉资产，制定制作模板与质量验收标准，降低重复设计成本。</p>
-                  <p><strong>业务应用与团队推广：</strong>将分级策略应用于双11、618、年货节、主播IP专场等营销项目，覆盖AI预热视频、人物视觉包装、直播动态大屏及商品营销物料；输出AI工具应用方法与操作规范，协同团队完成多类型视觉交付，推动个人AI制作经验转化为团队可复用的生产方式。</p>
-                  <p><strong>项目成果：</strong>体系覆盖10+场大型直播营销活动及多个常规业务场景；据内部测算，团队物料产能提升约60%，部分视频制作周期由10天缩短至3天。沉淀100+组字体关键词及系列化视觉模板，减少常规需求的重复制作成本，为高频营销内容提供标准化生产支持。</p>
-                </div>
-              </details>
-            </article>
-            <article class="resume-entry resume-project">
-              <header class="resume-entry-head">
-                <h4>2026辛选集团「徐杰拜师」人物IP整合营销视觉项目<span>（AI创意视觉设计师）</span></h4>
-                <p class="resume-date">2026.03-2026.04</p>
-              </header>
-              <p class="resume-entry-summary">负责两支 AI 影片的叙事、制作与后期合成，参与线下盛典视觉延展。项目累计视频播放 1.1 亿次以上。</p>
-              <details class="resume-entry-details">
-                <summary>职责与成果</summary>
-                <div>
-                  <p><strong>项目背景：</strong> 围绕辛选集团「徐杰拜师」人物IP传承节点，以「狮王授业、门徒接棒」为核心创意，将品牌传承与人物成长转化为视觉叙事，通过AI影像预热、IP视觉包装及线下拜师盛典，实现线上线下联动的整合营销传播。</p>
-                  <p><strong>AI影像创意与全流程制作：</strong> 负责动画正片及写实预告片两条AI影片的创意策划、叙事结构、脚本分镜、视觉风格、角色场景、AI影像生成及后期合成。以「征战—传承—觉醒—出征」构建人物成长故事，运用电影化镜头语言与AI生成技术，实现传统实拍难以呈现的史诗级场景与人物情绪表达。</p>
-                  <p><strong>人物IP视觉系统与线下场景设计：</strong> 围绕金狮、权杖、王座、宫殿等核心元素构建人物IP视觉语言，参与「基业、仁爱、基石、统帅」四枚主题勋章设计；将影片中的视觉符号延展至线下拜师盛典，参与宫殿场景、王座、狮子装置及动态VJ大屏设计，形成贯穿AI影像、人物包装与线下仪式的跨媒介视觉表达。</p>
-                  <p><strong>项目成果：</strong> 项目全网曝光1.7亿+、视频累计播放1.1亿+、登上全网热搜7次；其中参与制作的AI写实预告片快手播放达4411.9万次，关联直播单场GMV达16.4亿+，实现人物IP传播与直播商业场景的整合营销落地。</p>
-                </div>
-              </details>
-            </article>
-            <article class="resume-entry resume-project">
-              <header class="resume-entry-head">
-                <h4>2024-2025阿里国家补贴全链路视觉项目<span>（视觉设计师）</span></h4>
+                <h4><a href="projects/trade-in/index.html">2024-2025阿里国家补贴全链路视觉项目 ↗</a></h4>
                 <p class="resume-date">2024.05-2025.10</p>
+                <p class="resume-entry-role">视觉设计师</p>
               </header>
-              <p class="resume-entry-summary">参与从零建立国补视觉体系，独立负责发布会的动态主视觉与大屏。项目入选阿里年度标杆案例。</p>
-              <details class="resume-entry-details">
-                <summary>职责与成果</summary>
-                <div>
-                  <p><strong>项目背景：</strong>围绕国家家电以旧换新补贴政策，深度参与阿里跨年度重点营销专项，从0-1建立国补心智。解决政策信息复杂、传播场景多元及跨渠道视觉统一的设计挑战，推动补贴政策从官方传播到电商营销及线下终端的视觉转化。</p>
-                  <p><strong>核心创意策略与视觉提案：</strong>作为4人项目组核心视觉设计师，参与视觉创意方向探索，输出核心视觉提案；围绕政策认知、补贴利益点及平台营销需求构建视觉表达，推动方案通过阿里与商务部评审，确立专项核心视觉方向，为跨年度、跨场景设计延展奠定基础。</p>
-                  <p><strong>动态体验全链路设计：</strong>独立负责5·16北京发布会动态主KV及现场大屏动效。参与双11、年货节等重点营销节点的活动会场、页面动效及淘宝补贴小程序交互视觉设计，将核心创意延展至发布会、营销会场及用户互动场景，实现多触点视觉表达与动态设计落地。</p>
-                  <p><strong>标准化视觉规范：</strong>围绕线上线下多场景应用需求，推进视觉元素、动效及物料的规范化设计，输出标准化营销物料，适配不同终端、渠道及尺寸规格，支持全国31省、12万+线下门店的视觉应用，提升大规模营销活动的视觉一致性与资产复用效率。</p>
-                  <p><strong>项目成果：</strong>项目获央视报道，入选阿里年度标杆案例，发布蟠淘会 TAOBAO DESIGN账号。全渠道曝光十几亿，带动全国订单增长。</p>
-                </div>
-              </details>
+              <div class="resume-entry-details">
+                <p><strong>项目背景：</strong>围绕国家家电以旧换新补贴政策，深度参与阿里跨年度重点营销专项，从0-1建立国补心智。解决政策信息复杂、传播场景多元及跨渠道视觉统一的设计挑战，推动补贴政策从官方传播到电商营销及线下终端的视觉转化。</p>
+                <p><strong>核心创意策略与视觉提案：</strong>作为4人项目组核心视觉设计师，参与视觉创意方向探索，输出核心视觉提案；围绕政策认知、补贴利益点及平台营销需求构建视觉表达，推动方案通过阿里与商务部评审，确立专项核心视觉方向，为跨年度、跨场景设计延展奠定基础。</p>
+                <p><strong>动态体验全链路设计：</strong>独立负责5·16北京发布会动态主KV及现场大屏动效。参与双11、年货节等重点营销节点的活动会场、页面动效及淘宝补贴小程序交互视觉设计，将核心创意延展至发布会、营销会场及用户互动场景，实现多触点视觉表达与动态设计落地。</p>
+                <p><strong>标准化视觉规范：</strong>围绕线上线下多场景应用需求，推进视觉元素、动效及物料的规范化设计，输出标准化营销物料，适配不同终端、渠道及尺寸规格，支持全国31省、12万+线下门店的视觉应用，提升大规模营销活动的视觉一致性与资产复用效率。</p>
+                <p class="resume-callout"><strong>项目成果：</strong>项目获央视报道，入选阿里年度标杆案例，发布蟠淘会 TAOBAO DESIGN账号。全渠道曝光十几亿，带动全国订单增长。</p>
+              </div>
             </article>
             <article class="resume-entry resume-project">
               <header class="resume-entry-head">
-                <h4>2025天猫AWE展会「到生活里AI」展会创意视觉全流程设计<span>（创意主视觉设计师）</span></h4>
+                <h4><a href="projects/awe/index.html">2025天猫AWE展会「到生活里AI」展会创意视觉全流程设计 ↗</a></h4>
                 <p class="resume-date">2025.03-2025.03</p>
+                <p class="resume-entry-role">创意主视觉设计师</p>
               </header>
-              <p class="resume-entry-summary">以天猫 IP 串联 AI 与智能家居场景，主导展会主视觉和场景延展，并独立设计动态邀请函。</p>
-              <details class="resume-entry-details">
-                <summary>职责与成果</summary>
-                <div>
-                  <p><strong>项目背景：</strong>围绕2025年天猫AWE全球家电展「到生活里AI」主题，聚焦AI技术与智能家居生活场景的融合。以品牌年轻化与科技体验为目标，将抽象技术卖点转化为具象化的生活场景，构建兼具品牌识别、科技感与用户体验的展会视觉方案。</p>
-                  <p><strong>核心视觉策略与展会视觉全案：</strong>围绕「科技融入生活」的创意方向，以天猫猫头IP为基础，融合AI数据流与生活场景切片，构建「天猫未来家」核心视觉符号；主导展会主KV、展区动线视觉、动态大屏及海报、手册、展架等全场景设计，将统一视觉语言延展至展会空间及品牌传播触点，强化品牌识别与科技生活的主题表达。独立负责动态邀请函创意设计，将传统静态邀请升级为可参与的数字互动体验，增强展前传播的趣味性与用户参与感。</p>
-                  <p><strong>项目成果：</strong>动态邀请函互动率较往届提升40%；核心视觉延展应用于展会主KV、空间导视、动态大屏及系列传播物料，形成覆盖展前邀请、现场体验与品牌传播的统一视觉表达。</p>
-                </div>
-              </details>
+              <div class="resume-entry-details">
+                <p><strong>项目背景：</strong>围绕2025年天猫AWE全球家电展「到生活里AI」主题，聚焦AI技术与智能家居生活场景的融合。以品牌年轻化与科技体验为目标，将抽象技术卖点转化为具象化的生活场景，构建兼具品牌识别、科技感与用户体验的展会视觉方案。</p>
+                <p><strong>核心视觉策略与展会视觉全案：</strong>围绕「科技融入生活」的创意方向，以天猫猫头IP为基础，融合AI数据流与生活场景切片，构建「天猫未来家」核心视觉符号；主导展会主KV、展区动线视觉、动态大屏及海报、手册、展架等全场景设计，将统一视觉语言延展至展会空间及品牌传播触点，强化品牌识别与科技生活的主题表达。独立负责动态邀请函创意设计，将传统静态邀请升级为可参与的数字互动体验，增强展前传播的趣味性与用户参与感。</p>
+                <p class="resume-callout"><strong>项目成果：</strong>动态邀请函互动率较往届提升40%；核心视觉延展应用于展会主KV、空间导视、动态大屏及系列传播物料，形成覆盖展前邀请、现场体验与品牌传播的统一视觉表达。</p>
+              </div>
             </article>
             <article class="resume-entry resume-project">
               <header class="resume-entry-head">
-                <h4>2025天猫家享生活年货节-大过中国年&amp;敦煌奇境<span>（插画设计）</span></h4>
+                <h4><a href="projects/dunhuang/index.html">2025天猫家享生活年货节-大过中国年&amp;敦煌奇境 ↗</a></h4>
                 <p class="resume-date">2024.12-2024.12</p>
+                <p class="resume-entry-role">插画设计</p>
               </header>
-              <p class="resume-entry-summary">从飞天、藻井纹样提炼创意，负责天猫春节联动项目的主视觉及插画。</p>
-              <details class="resume-entry-details">
-                <summary>职责与成果</summary>
-                <div>
-                  <p><strong>项目背景：</strong>天猫与敦煌特展、浙江博物馆的春节跨界合作项目，核心围绕“传统文化+电商促销”双主线，搭建文化体验与消费转化的联动场景。</p>
-                  <p><strong>核心职责：</strong>负责项目主视觉创意及插画设计，提炼敦煌飞天、藻井纹样等传统艺术元素，结合天猫猫天天的春节营销的品牌色彩与现代设计语言，构建兼具文化底蕴、节日氛围及商业识别度的视觉表达，实现传统艺术元素的现代化设计转译。</p>
-                  <p><strong>项目成果：</strong> 项目主视觉多渠道曝光达2.3亿次，线下展会吸引5万+人次观展，相关文创销售额同比增长35%；通过敦煌视觉资产的标准化建设，重复设计成本降低约40%，实现传统文化传播与商业营销场景的融合落地。</p>
-                </div>
-              </details>
+              <div class="resume-entry-details">
+                <p><strong>项目背景：</strong>天猫与敦煌特展、浙江博物馆的春节跨界合作项目，核心围绕“传统文化+电商促销”双主线，搭建文化体验与消费转化的联动场景。</p>
+                <p><strong>核心职责：</strong>负责项目主视觉创意及插画设计，提炼敦煌飞天、藻井纹样等传统艺术元素，结合天猫猫天天的春节营销的品牌色彩与现代设计语言，构建兼具文化底蕴、节日氛围及商业识别度的视觉表达，实现传统艺术元素的现代化设计转译。</p>
+                <p class="resume-callout"><strong>项目成果：</strong> 项目主视觉多渠道曝光达2.3亿次，线下展会吸引5万+人次观展，相关文创销售额同比增长35%；通过敦煌视觉资产的标准化建设，重复设计成本降低约40%，实现传统文化传播与商业营销场景的融合落地。</p>
+              </div>
             </article>
             <article class="resume-entry resume-project">
               <header class="resume-entry-head">
-                <h4>2024喵速达阿里自营店两周年视觉设计<span>（主视觉的创意设计）</span></h4>
+                <h4><a href="projects/miaosuda/index.html">2024喵速达阿里自营店两周年视觉设计 ↗</a></h4>
                 <p class="resume-date">2024.04-2024.05</p>
+                <p class="resume-entry-role">主视觉的创意设计</p>
               </header>
-              <p class="resume-entry-summary">围绕「TWO」和「满电出发」设计周年主视觉，延展至小程序、活动页及线下展厅。</p>
-              <details class="resume-entry-details">
-                <summary>职责与成果</summary>
-                <div>
-                  <p><strong>项目背景：</strong> 围绕阿里自营品牌喵速达成立两周年营销节点，以「two发奇想·满电出发」为主题，面向年轻消费群体打造兼具科技感、潮流感与品牌辨识度的周年视觉形象，联动线上营销与线下展厅场景。</p>
-                  <p><strong>品牌创意策略与核心视觉设计：</strong> 以「TWO」双关概念及「满电出发」为创意切入点，融合二进制符号、能量光效、电流纹理等科技元素，构建具有年轻化属性的品牌视觉语言；采用高饱和霓虹蓝、金属银及渐变光效，结合故障艺术，完成周年主KV及核心视觉元素设计，强化品牌科技属性与视觉记忆点。</p>
-                  <p><strong>线上线下视觉延展与资产沉淀：</strong> 负责APP首页、小程序、活动专题页等线上核心场景视觉设计，并延展至线下展厅空间及营销物料；统一品牌色彩、视觉元素及动态表现规范，沉淀可复用视觉组件与空间视觉规范，支撑周年活动多触点应用及后续品牌营销设计。</p>
-                  <p><strong>项目成果：</strong> 完成两周年营销主视觉及线上线下多场景视觉方案，形成从创意概念、视觉符号到应用延展的完整设计链路；建立模块化视觉资产，提高后续营销活动的设计复用效率。</p>
-                </div>
-              </details>
+              <div class="resume-entry-details">
+                <p><strong>项目背景：</strong> 围绕阿里自营品牌喵速达成立两周年营销节点，以「two发奇想·满电出发」为主题，面向年轻消费群体打造兼具科技感、潮流感与品牌辨识度的周年视觉形象，联动线上营销与线下展厅场景。</p>
+                <p><strong>品牌创意策略与核心视觉设计：</strong> 以「TWO」双关概念及「满电出发」为创意切入点，融合二进制符号、能量光效、电流纹理等科技元素，构建具有年轻化属性的品牌视觉语言；采用高饱和霓虹蓝、金属银及渐变光效，结合故障艺术，完成周年主KV及核心视觉元素设计，强化品牌科技属性与视觉记忆点。</p>
+                <p><strong>线上线下视觉延展与资产沉淀：</strong> 负责APP首页、小程序、活动专题页等线上核心场景视觉设计，并延展至线下展厅空间及营销物料；统一品牌色彩、视觉元素及动态表现规范，沉淀可复用视觉组件与空间视觉规范，支撑周年活动多触点应用及后续品牌营销设计。</p>
+                <p class="resume-callout"><strong>项目成果：</strong> 完成两周年营销主视觉及线上线下多场景视觉方案，形成从创意概念、视觉符号到应用延展的完整设计链路；建立模块化视觉资产，提高后续营销活动的设计复用效率。</p>
+              </div>
             </article>
             <article class="resume-entry resume-project">
               <header class="resume-entry-head">
-                <h4>2024天猫AWE展会&amp;串门发现新世界<span>（视觉创意设计）</span></h4>
+                <h4><a href="projects/new-world/index.html">2024天猫AWE展会&amp;串门发现新世界 ↗</a></h4>
                 <p class="resume-date">2024.03-2024.03</p>
+                <p class="resume-entry-role">视觉创意设计</p>
               </header>
-              <p class="resume-entry-summary">以「门」为线索设计生活场景插画和蜜蜂版猫天天，将主题延展至展区物料及动态邀请函。</p>
-              <details class="resume-entry-details">
-                <summary>职责与成果</summary>
-                <div>
-                  <p><strong>项目背景：</strong> 天猫家享生活联合极有家，围绕AWE「串门发现新世界」主题，以「串门串联家的想象」为核心概念，将智能家居产品体验转化为富有生活温度的视觉叙事，打造兼具品牌亲和力与沉浸感的展会视觉体验。</p>
-                  <p><strong>品牌IP创意与主题视觉语言构建：</strong> 围绕「串门」概念，结合「采撷好物、连接生活」的主题寓意，完成天猫「猫天天」蜜蜂主题形象创作；以「门」为核心视觉符号，设计系列生活场景插画，构建贯穿IP形象、主题视觉及展会物料的统一视觉语言，强化品牌识别与情感连接。</p>
-                  <p><strong>沉浸式场景与动态传播视觉设计：</strong> 负责展会主题视觉、场景氛围及系列传播物料设计，将IP形象与主题插画延展至线下展区；设计动态邀请函，通过场景转场与IP元素的动态演绎，强化「串门」的故事性与互动感，形成展前预热与现场体验相衔接的视觉表达。</p>
-                  <p><strong>项目成果：</strong> 完成天猫IP主题形象创新、系列场景插画及展会视觉延展，将抽象的「串门」概念转化为具有识别度和情感温度的视觉符号，形成覆盖品牌形象、展会场景与动态传播的整合视觉方案。</p>
-                </div>
-              </details>
+              <div class="resume-entry-details">
+                <p><strong>项目背景：</strong> 天猫家享生活联合极有家，围绕AWE「串门发现新世界」主题，以「串门串联家的想象」为核心概念，将智能家居产品体验转化为富有生活温度的视觉叙事，打造兼具品牌亲和力与沉浸感的展会视觉体验。</p>
+                <p><strong>品牌IP创意与主题视觉语言构建：</strong> 围绕「串门」概念，结合「采撷好物、连接生活」的主题寓意，完成天猫「猫天天」蜜蜂主题形象创作；以「门」为核心视觉符号，设计系列生活场景插画，构建贯穿IP形象、主题视觉及展会物料的统一视觉语言，强化品牌识别与情感连接。</p>
+                <p><strong>沉浸式场景与动态传播视觉设计：</strong> 负责展会主题视觉、场景氛围及系列传播物料设计，将IP形象与主题插画延展至线下展区；设计动态邀请函，通过场景转场与IP元素的动态演绎，强化「串门」的故事性与互动感，形成展前预热与现场体验相衔接的视觉表达。</p>
+                <p class="resume-callout"><strong>项目成果：</strong> 完成天猫IP主题形象创新、系列场景插画及展会视觉延展，将抽象的「串门」概念转化为具有识别度和情感温度的视觉符号，形成覆盖品牌形象、展会场景与动态传播的整合视觉方案。</p>
+              </div>
             </article>
             <article class="resume-entry resume-project">
               <header class="resume-entry-head">
-                <h4>2024天猫家享生活年货节<span>（插画设计）</span></h4>
+                <h4><a href="projects/new-year/index.html">2024天猫家享生活年货节 ↗</a></h4>
                 <p class="resume-date">2023.12-2023.12</p>
+                <p class="resume-entry-role">插画设计</p>
               </header>
-              <p class="resume-entry-summary">用剪纸、年画和节庆撞色重绘年俗场景，完成年货节主视觉、系列插画及线上线下延展。</p>
-              <details class="resume-entry-details">
-                <summary>职责与成果</summary>
-                <div>
-                  <p><strong>项目背景：</strong>围绕天猫家享生活年货节与北京故宫博物院相关文创展览及推广需求，以「传统年俗年轻化」为创意方向，融合春节文化、文创消费与品牌营销，打造兼具文化辨识度、节日氛围和商业传播属性的年货节视觉方案。</p>
-                  <p><strong>核心创意设计：</strong>提炼剪纸、年画、灯笼等传统年俗元素，通过图形简化、现代插画与撞色设计进行视觉重构；围绕大扫除、贴春联、守岁、拜年、舞龙舞狮等春节习俗，创作系列原创主题插画，结合天猫品牌视觉语言完成年货节主视觉及核心图形设计，并延展至线上活动会场、线下文创展览及系列营销物料，形成兼具文化韵味与年轻化表达的节日视觉语言。</p>
-                  <p><strong>项目成果：</strong>完成年货节主视觉、系列原创插画及线上线下视觉延展，将传统年俗元素转化为适用于品牌营销与文创展示的视觉内容，支撑春节文化传播与商业营销的融合落地。</p>
-                </div>
-              </details>
+              <div class="resume-entry-details">
+                <p><strong>项目背景：</strong>围绕天猫家享生活年货节与北京故宫博物院相关文创展览及推广需求，以「传统年俗年轻化」为创意方向，融合春节文化、文创消费与品牌营销，打造兼具文化辨识度、节日氛围和商业传播属性的年货节视觉方案。</p>
+                <p><strong>核心创意设计：</strong>提炼剪纸、年画、灯笼等传统年俗元素，通过图形简化、现代插画与撞色设计进行视觉重构；围绕大扫除、贴春联、守岁、拜年、舞龙舞狮等春节习俗，创作系列原创主题插画，结合天猫品牌视觉语言完成年货节主视觉及核心图形设计，并延展至线上活动会场、线下文创展览及系列营销物料，形成兼具文化韵味与年轻化表达的节日视觉语言。</p>
+                <p class="resume-callout"><strong>项目成果：</strong>完成年货节主视觉、系列原创插画及线上线下视觉延展，将传统年俗元素转化为适用于品牌营销与文创展示的视觉内容，支撑春节文化传播与商业营销的融合落地。</p>
+              </div>
+            </article>
+            <article class="resume-entry resume-project">
+              <header class="resume-entry-head">
+                <h4><a href="projects/xinxuan-campaign/index.html#production-system">辛选直播营销AI视觉分级生产体系建设 ↗</a></h4>
+                <p class="resume-date">2025.11-至今</p>
+                <p class="resume-entry-role">AI视觉体系设计</p>
+              </header>
+              <div class="resume-entry-details">
+                <p><strong>项目背景：</strong>针对直播电商多账号、多场景、高频交付的特点，从 0 到 1 搭建 AI 辅助的分级生产体系，平衡重点项目品质与常规业务效率。</p>
+                <p><strong>分级生产策略设计：</strong>建立「4级视频内容 + 3级直播场景」分级框架。将视频划分为重点预热及人物内容、福利品视频、商品种草、直播切片4个等级；将直播场景划分为大型活动定制VJ、节日及日播场景、商品拍摄背景3个等级。根据内容重要性、创意复杂度及交付需求，匹配差异化的AI制作方式、视觉标准与资源投入，实现重点内容定制化、常规物料模块化生产。</p>
+                <p><strong>AI视觉工作流与资产建设：</strong>建立从需求拆解、创意探索、脚本分镜、AI生成、后期精修到多端交付的制作流程；沉淀100+组AI字体生成关键词，以及人物高清修复、光影融合、场景合成、视频封面等可复用视觉资产，制定制作模板与质量验收标准，降低重复设计成本。</p>
+                <p><strong>业务应用与团队推广：</strong>将分级策略应用于双11、618、年货节、主播IP专场等营销项目，覆盖AI预热视频、人物视觉包装、直播动态大屏及商品营销物料；输出AI工具应用方法与操作规范，协同团队完成多类型视觉交付，推动个人AI制作经验转化为团队可复用的生产方式。</p>
+                <p class="resume-callout"><strong>项目成果：</strong>体系覆盖10+场大型直播营销活动及多个常规业务场景；据内部测算，团队物料产能提升约60%，部分视频制作周期由10天缩短至3天。沉淀100+组字体关键词及系列化视觉模板，减少常规需求的重复制作成本，为高频营销内容提供标准化生产支持。</p>
+              </div>
+            </article>
+            <article class="resume-entry resume-project">
+              <header class="resume-entry-head">
+                <h4><a href="projects/xujie/index.html">2026辛选集团「徐杰拜师」人物IP整合营销视觉项目 ↗</a></h4>
+                <p class="resume-date">2026.03-2026.04</p>
+                <p class="resume-entry-role">AI创意视觉设计师</p>
+              </header>
+              <div class="resume-entry-details">
+                <p><strong>项目背景：</strong> 围绕辛选集团「徐杰拜师」人物IP传承节点，以「狮王授业、门徒接棒」为核心创意，将品牌传承与人物成长转化为视觉叙事，通过AI影像预热、IP视觉包装及线下拜师盛典，实现线上线下联动的整合营销传播。</p>
+                <p><strong>AI影像创意与全流程制作：</strong> 负责动画正片及写实预告片两条AI影片的创意策划、叙事结构、脚本分镜、视觉风格、角色场景、AI影像生成及后期合成。以「征战—传承—觉醒—出征」构建人物成长故事，运用电影化镜头语言与AI生成技术，实现传统实拍难以呈现的史诗级场景与人物情绪表达。</p>
+                <p><strong>人物IP视觉系统与线下场景设计：</strong> 围绕金狮、权杖、王座、宫殿等核心元素构建人物IP视觉语言，参与「基业、仁爱、基石、统帅」四枚主题勋章设计；将影片中的视觉符号延展至线下拜师盛典，参与宫殿场景、王座、狮子装置及动态VJ大屏设计，形成贯穿AI影像、人物包装与线下仪式的跨媒介视觉表达。</p>
+                <p class="resume-callout"><strong>项目成果：</strong> 项目全网曝光1.7亿+、视频累计播放1.1亿+、登上全网热搜7次；其中参与制作的AI写实预告片快手播放达4411.9万次，关联直播单场GMV达16.4亿+，实现人物IP传播与直播商业场景的整合营销落地。</p>
+              </div>
             </article>
             </div>
           </section>
           <section class="resume-section">
-            <h3 class="resume-rule"><span>专业技能</span></h3>
+            <h3 class="resume-rule"><span class="resume-section-label" data-mark="skills">专业技能</span><span lang="en">// SKILLS</span></h3>
             <dl class="resume-skills">
               <dt>AI 生成</dt><dd>即梦 · 可灵 · Seedance · MiniMax · Midjourney · Banana Pro · TapNow</dd>
               <dt>平面 / 三维</dt><dd>Photoshop · Illustrator · C4D</dd>
@@ -378,15 +378,7 @@
             </dl>
           </section>
           <section class="resume-section">
-            <h3 class="resume-rule"><span>教育经历</span></h3>
-            <div class="resume-education">
-              <h4>哈尔滨商业大学</h4>
-              <p>视觉传达设计 / 本科</p>
-              <p class="resume-date">2019–2023</p>
-            </div>
-          </section>
-          <section class="resume-section">
-            <h3 class="resume-rule"><span>获奖经历</span></h3>
+            <h3 class="resume-rule"><span class="resume-section-label" data-mark="awards">获奖经历</span><span lang="en">// AWARDS</span></h3>
             <ul class="resume-awards">
               <li>2022 米兰设计周中国高校设计学科师生作品展 · 全国决赛一等奖</li>
               <li>中国好创意数字艺术设计大赛 · 国赛二等奖</li>
@@ -394,6 +386,7 @@
               <li>全国大学生广告艺术大赛 · HBN 命题省赛一等奖 / 国赛一等奖</li>
             </ul>
           </section>
+          <footer class="resume-footer" lang="en"><span>YANG WENXIANG</span><span>VISUAL DESIGNER</span></footer>
         </article>
       </div>
     </div>

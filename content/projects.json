@@ -577,7 +577,7 @@
       {
         "id": "service-ip",
         "title": "天猫家享服务 · 品牌 IP 升级",
-        "group": "ip",
+        "group": "operations",
         "summary": "从角色定位到造型规范，建立亲和、专业的服务形象。",
         "tags": [
           "角色定位",
@@ -585,7 +585,7 @@
           "应用规范"
         ],
         "year": "2024",
-        "image": "assets/catalog/service-ip-cover.webp",
+        "image": "assets/catalog/service-ip-cover-doorway.webp",
         "entry": "projects/illustration/index.html#service-ip",
         "featured": true,
         "filmFirst": false
@@ -593,7 +593,7 @@
       {
         "id": "asian-games",
         "title": "蚂蚁亚运会 · 剪纸视觉",
-        "group": "ip",
+        "group": "operations",
         "summary": "将已有吉祥物与剪纸语言，演绎为三维场景。",
         "tags": [
           "三维执行",

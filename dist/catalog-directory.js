@@ -4,7 +4,6 @@ window.createPortfolioDirectory = function ({projects, filmPreview, reduced, res
     {id: 'integrated', name: '品牌整合与营销设计'},
     {id: 'film', name: 'AI 创意影像与人物叙事'},
     {id: 'operations', name: '运营视觉与节点传播'},
-    {id: 'ip', name: '品牌 IP 与三维设计'},
     {id: 'explore', name: '个人设计探索'}
   ];
   const items = projects.flatMap(parent => (parent.catalogItems || []).map(item => ({
@@ -564,11 +563,17 @@ window.createPortfolioDirectory = function ({projects, filmPreview, reduced, res
     directory.querySelector('.is-dissolving')?.classList.remove('is-dissolving');
     let saved = null;
     try { saved = JSON.parse(sessionStorage.getItem(storageKey)); } catch {}
-    const route = groups.find(entry => location.hash === routeFor(entry));
+    const legacyIpRoute = location.hash === '#gallery-ip';
+    const hash = legacyIpRoute ? '#gallery-operations' : location.hash;
+    const savedGroup = saved?.open === 'ip' ? 'operations' : saved?.open;
+    const route = groups.find(entry => hash === routeFor(entry));
     if (route) {
+      if (legacyIpRoute) history.replaceState(history.state, '', hash);
       if (group?.id !== route.id) {
+        let item = savedGroup === route.id ? saved.item : null;
+        if (legacyIpRoute && saved?.open !== 'ip') item = 'service-ip';
         hideGallery();
-        showGallery(route, saved?.open === route.id ? saved.item : null);
+        showGallery(route, item);
       }
       return;
     }
@@ -577,7 +582,7 @@ window.createPortfolioDirectory = function ({projects, filmPreview, reduced, res
       return;
     }
     if (location.hash === '#catalog' && allowProjectReturn) {
-      const previous = groups.find(entry => entry.id === saved?.open);
+      const previous = groups.find(entry => entry.id === savedGroup);
       if (previous) {
         history.replaceState(history.state, '', routeFor(previous));
         showGallery(previous, saved.item);
