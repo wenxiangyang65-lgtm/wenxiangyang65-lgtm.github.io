@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {mkdtemp,mkdir,writeFile,readFile,rm} from 'node:fs/promises';
 import {join} from 'node:path';
 import {tmpdir} from 'node:os';
+import {runInNewContext} from 'node:vm';
 import {preparePagesMirror,rewriteMediaReferences} from '../scripts/build-pages.mjs';
 
 test('shared film rewriting handles dynamic clips, root catalogs, queries and time offsets',()=>{
@@ -39,5 +40,35 @@ test('complete mirror retains pages and image bytes, shares original video, and 
   assert.ok(manifest.files['projects/demo/assets/image.webp']);
   assert.ok(manifest.externalMedia['projects/demo/assets/film.mp4']);
   await assert.rejects(preparePagesMirror(input,join(root,'too-small'),{commit,mediaPaths:['projects/demo/assets/film.mp4'],limit:1}),/capacity/);
+ }finally{await rm(root,{recursive:true,force:true});}
+});
+
+test('the complete Pages build shares campaign and outdoor clips while keeping their artwork',async()=>{
+ const root=await mkdtemp(join(tmpdir(),'portfolio-pages-video-'));
+ const input=join(root,'build'),output=join(root,'mirror'),commit='b'.repeat(40);
+ const campaign='projects/xinxuan-campaign/media';
+ const outdoor='projects/operations-outdoor/assets/videos';
+ try {
+  await mkdir(join(input,campaign),{recursive:true});
+  await mkdir(join(input,outdoor),{recursive:true});
+  await writeFile(join(input,campaign,'stage.mp4'),'campaign video');
+  await writeFile(join(input,campaign,'stage.webp'),'campaign artwork');
+  await writeFile(join(input,outdoor,'intro.mp4'),'outdoor video');
+  await writeFile(join(input,'projects/operations-outdoor/index.html'),'<video data-src="assets/videos/intro.mp4"></video>');
+  await writeFile(join(input,'shared-video-sources.js'),'window.PORTFOLIO_VIDEO_SOURCES={};');
+  await writeFile(join(input,'deploy-manifest.json'),JSON.stringify({commit,projects:[],files:{}}));
+
+  const report=await preparePagesMirror(input,output,{commit});
+  assert.equal(report.sharedVideos,2);
+  assert.equal(await readFile(join(output,campaign,'stage.webp'),'utf8'),'campaign artwork');
+  const prefix='https://yangwenxiang.com/';
+  const query='?release='+commit.slice(0,16);
+  const window={};
+  runInNewContext(await readFile(join(output,'shared-video-sources.js'),'utf8'),{window});
+  assert.equal(window.PORTFOLIO_VIDEO_SOURCES.stage,prefix+campaign+'/stage.mp4'+query);
+  const page=await readFile(join(output,'projects/operations-outdoor/index.html'),'utf8');
+  assert.ok(page.includes(prefix+outdoor+'/intro.mp4'+query));
+  await assert.rejects(readFile(join(output,campaign,'stage.mp4')),/ENOENT/);
+  await assert.rejects(readFile(join(output,outdoor,'intro.mp4')),/ENOENT/);
  }finally{await rm(root,{recursive:true,force:true});}
 });

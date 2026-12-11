@@ -1,5 +1,5 @@
 import {cp,readFile,writeFile,rm,stat} from 'node:fs/promises';
-import {resolve,relative,dirname} from 'node:path';
+import {resolve,relative,dirname,basename} from 'node:path';
 import {createHash} from 'node:crypto';
 import {gzipSync} from 'node:zlib';
 import {fileURLToPath} from 'node:url';
@@ -20,6 +20,8 @@ export const sharedMediaPaths=[
   'projects/operations-lighting/assets/lighting-retro.mp4',
   'projects/operations-top-talk/assets/main.mp4'
 ];
+const campaignVideo=/^projects\/xinxuan-campaign\/media\/[^/]+\.mp4$/;
+const outdoorVideo=/^projects\/operations-outdoor\/assets\/videos\/[^/]+\.mp4$/;
 
 export function rewriteMediaReferences(text,name,mediaPaths,origin) {
   const forms=new Map();
@@ -32,14 +34,17 @@ export function rewriteMediaReferences(text,name,mediaPaths,origin) {
   return text.replace(pattern,(_,before,path)=>before+forms.get(path));
 }
 
-export async function preparePagesMirror(input,output,{commit,mediaPaths=sharedMediaPaths,limit=1_000_000_000}={}) {
+export async function preparePagesMirror(input,output,{commit,mediaPaths,limit=1_000_000_000}={}) {
   if(!/^[a-f0-9]{40}$/.test(commit||''))throw Error('GitHub mirror requires an exact commit');
   const origin='https://yangwenxiang.com/';
   const release=commit.slice(0,16);
   const versioned=text=>text.replace(/https:\/\/yangwenxiang\.com\/[^\s\x22\x27\x60<>]*?\.mp4([?#])?/g,(url,separator)=>{const base=separator?url.slice(0,-1):url;return base+'?release='+release+(separator==='?'?'&':separator==='#'?'#':'');});
-  const excluded=path=>mediaPaths.some(prefix=>prefix.endsWith('/')?path.startsWith(prefix):path===prefix);
+  const sourceFiles=await filesIn(input);
+  const sharedPaths=mediaPaths??[...sharedMediaPaths,...sourceFiles.map(file=>relative(input,file))
+    .filter(path=>campaignVideo.test(path)||outdoorVideo.test(path))];
+  const excluded=path=>sharedPaths.some(prefix=>prefix.endsWith('/')?path.startsWith(prefix):path===prefix);
   const external={};
-  for(const file of await filesIn(input)) {
+  for(const file of sourceFiles) {
     const name=relative(input,file);
     if(!excluded(name))continue;
     const bytes=await readFile(file);
@@ -51,12 +56,20 @@ export async function preparePagesMirror(input,output,{commit,mediaPaths=sharedM
     return !name.endsWith('.gz')&&!excluded(name)&&name!=='deploy-manifest.json';
   }});
   const textFiles=(await filesIn(output)).filter(p=>/\.(?:html|css|js|json|svg)$/.test(p));
+  // Campaign players look up clips by filename stem instead of storing their URLs in markup.
+  const campaignSources=Object.fromEntries(Object.entries(external)
+    .filter(([path])=>campaignVideo.test(path))
+    .map(([path,{url}])=>[basename(path,'.mp4'),url]));
   let references=0;
   // Recompute code hashes after rewriting scripts, so the mirror never retains
   // a cache key from the Tencent variant of the same file.
   for(const file of textFiles) {
     const text=await readFile(file,'utf8');
-    const next=versioned(rewriteMediaReferences(text,relative(output,file),mediaPaths,origin));
+    const name=relative(output,file);
+    let next=versioned(rewriteMediaReferences(text,name,sharedPaths,origin));
+    if(name==='shared-video-sources.js'&&Object.keys(campaignSources).length) {
+      next+=`\nwindow.PORTFOLIO_VIDEO_SOURCES={...${JSON.stringify(campaignSources)},...window.PORTFOLIO_VIDEO_SOURCES};\n`;
+    }
     if(next!==text){await writeFile(file,next);references++;}
   }
   for(const file of textFiles.filter(p=>p.endsWith('.html'))) {
