@@ -9,7 +9,7 @@ function applyMotion() {
   motionButton.textContent = motionPaused ? '开启动效' : '暂停动态';
   document.documentElement.style.scrollBehavior = motionPaused ? 'auto' : 'smooth';
   cancelAnimationFrame(collageFrame);
-  const collage = document.querySelector('.hero-collage');
+  const collage = document.querySelector('.opening-board');
   if (collage) collage.style.transform = 'none';
   document.dispatchEvent(new CustomEvent('memoir:motionchange'));
 }
@@ -30,6 +30,8 @@ menu.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false);
 
 const frames = window.MEMOIR_FRAMES;
 const lightbox = document.querySelector('#lightbox');
+const backgroundDialog = document.querySelector('#background-dialog');
+const photoDialog = document.querySelector('#photo-dialog');
 const filmDialog = document.querySelector('#film-dialog');
 const film = document.querySelector('#full-film');
 let activeFrame = 0;
@@ -126,6 +128,16 @@ film.addEventListener('error', () => {
   filmInitialized = false;
 });
 document.addEventListener('click', e => {
+  if (e.target.closest('[data-panel="background-dialog"]')) openDialog(backgroundDialog);
+  const photo = e.target.closest('[data-photo]');
+  if (photo) {
+    const image = photo.querySelector('img');
+    const full = photoDialog.querySelector('img');
+    full.src = image.currentSrc || image.src;
+    full.alt = image.alt;
+    photoDialog.querySelector('h2').textContent = image.alt;
+    openDialog(photoDialog);
+  }
   const frame = e.target.closest('[data-seconds]');
   if (frame) {
     const index = frames.findIndex(f => f.seconds === Number(frame.dataset.seconds));
@@ -150,7 +162,7 @@ lightbox.addEventListener('keydown', e => {
   if (e.key === 'ArrowLeft') { e.preventDefault(); displayFrame(activeFrame - 1); }
   if (e.key === 'ArrowRight') { e.preventDefault(); displayFrame(activeFrame + 1); }
 });
-for (const dialog of [lightbox, filmDialog]) {
+for (const dialog of [lightbox, filmDialog, photoDialog, backgroundDialog]) {
   dialog.addEventListener('close', () => {
     const otherDialogOpen = Boolean(document.querySelector('dialog[open]'));
     document.body.classList.toggle('dialog-open', otherDialogOpen);
@@ -184,6 +196,7 @@ const chapterLinks = [...document.querySelectorAll('[data-chapter]')];
 let scrollTick = false, lastChapter = '';
 function trackReading() {
   const max = document.documentElement.scrollHeight - innerHeight;
+  document.body.classList.toggle('past-opening', scrollY >= hero.offsetHeight);
   document.querySelector('.reading-progress i').style.transform = `scaleX(${max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0})`;
   let current = '';
   for (const section of chapterSections) if (section.getBoundingClientRect().top < innerHeight * .43) current = section.id;
@@ -202,8 +215,8 @@ function trackReading() {
 }
 addEventListener('scroll', () => { if (!scrollTick) { requestAnimationFrame(trackReading); scrollTick = true; } }, { passive: true });
 addEventListener('resize', trackReading, { passive: true });
+const hero = document.querySelector('#top'), collage = document.querySelector('.opening-board');
 trackReading();
-const hero = document.querySelector('.hero'), collage = document.querySelector('.hero-collage');
 hero.addEventListener('pointermove', e => {
   if (motionPaused || e.pointerType !== 'mouse' || innerWidth < 1100) return;
   cancelAnimationFrame(collageFrame);

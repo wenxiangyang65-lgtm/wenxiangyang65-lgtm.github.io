@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><script src="../../desktop-preview.js?v=20261009-details&revision=20261009-details"></script>
-  <meta name="theme-color" content="#f4e7d5">
+  <meta name="theme-color" content="#15120f">
   <title>初瑞雪 · 逆境中开花｜影像作品集</title>
   <meta name="description" content="以八段人生与52帧影像，展开人物故事与镜头创意。初瑞雪《逆境中开花》AI人物传记作品集。">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%23101311'/%3E%3Cpath d='M14 13h32v38H14zM21 13v38' fill='none' stroke='%23d4c5a2' stroke-width='2'/%3E%3Cpath d='M28 23h11M28 31h11M28 39h6' stroke='%23d4c5a2' stroke-width='2'/%3E%3C/svg%3E">
@@ -18,81 +18,104 @@
 <link rel="stylesheet" href="image-led.css?v=20261002&revision=20261009-details">
 <link rel="stylesheet" href="landscape-sections.css?v=20261006-169&revision=20261009-details">
 
-<link rel="stylesheet" href="archive-edition.css?v=stamped-folder">
+<link rel="stylesheet" href="archive-edition.css?v=archive-20261213">
+<link rel="stylesheet" href="opening.css?v=20261213-3">
 <script src="/portfolio-performance.js?v=20261023-1" defer></script></head>
 <body class="memoir-layout">
 <a href="#main" class="skip-link">跳到作品正文</a>
 <header class="site-header">
- <nav class="desktop-nav" aria-label="主要导航"><a href="#dossier">项目档案</a><a href="#story">人生章节</a><a href="#archive">真实相册</a><a href="#film">观看作品</a></nav>
- <div class="header-controls"><button class="motion-toggle" aria-pressed="false">暂停动态</button><button class="menu-toggle" aria-label="打开目录" aria-expanded="false" aria-controls="mobile-menu">目录 <span>＋</span></button></div>
+ <a class="catalog-link" href="/#catalog">←　作品目录</a>
+ <nav class="desktop-nav" aria-label="主要导航"><a href="#dossier">项目档案</a><a href="#cast">人物造型</a><a href="#contents">人生章节</a></nav>
+ <div class="header-controls"><button class="watch-film" data-play-film>▸　观看正片</button><button class="motion-toggle" aria-pressed="false">暂停动态</button><button class="menu-toggle" aria-label="打开目录" aria-expanded="false" aria-controls="mobile-menu">目录 <span>＋</span></button></div>
 </header>
-<nav id="mobile-menu" class="mobile-menu" aria-label="手机目录" hidden><a href="#dossier">项目档案</a><a href="#story">人生章节</a><a href="#archive">真实相册</a><a href="#film">观看与下载</a></nav>
+<nav id="mobile-menu" class="mobile-menu" aria-label="手机目录" hidden><a href="#dossier">项目档案</a><a href="#cast">人物造型</a><a href="#contents">人生章节</a><a href="#archive">真实相册</a><a href="#film">观看与下载</a></nav>
 <div class="reading-progress" aria-hidden="true"><i></i></div>
 <main id="main">
-<section class="hero archive-hero" id="top" aria-labelledby="hero-title">
-<h1 id="hero-title" class="edition-sr-only">初瑞雪 · 逆境中开花</h1>
-<div class="hero-collage archive-board">
-<div class="cover-media">
-<section class="cover-poster">
- <img class="cover-folder-art" src="assets/archive-edition/cover-hd/folder.webp" width="984" height="1454" alt="" decoding="async">
- <img class="cover-folder-seal" src="assets/archive-edition/cover-hd/archive-seal.webp" width="165" height="168" alt="" decoding="async">
- <div class="cover-poster-sheet cover-sheet">
-  <header class="cover-label"><strong class="cover-red-square">影片封面</strong><span>05:11 / 快手</span></header>
-  <button type="button" class="cover-poster-button" data-play-film aria-label="观看《初瑞雪 · 逆境中开花》完整影片"><img src="assets/archive-edition/cover.webp" width="941" height="1672" alt="初瑞雪 · 逆境中开花影片封面" fetchpriority="high" decoding="async"></button>
- </div>
- <img class="cover-folder-clip" src="assets/photo-memoir/clip.webp" width="220" height="175" alt="" decoding="async">
-</section>
-<div class="foreword-images">
-    <figure class="foreword-photo foreword-mother"><button class="frame-button" data-seconds="66.5" aria-label="放大前言照片：母女合唱"><img src="assets/archive-edition/frame-066.5.webp" width="1600" height="1200" alt="原片中的初瑞雪与母亲合唱影像" loading="lazy" decoding="async"></button><figcaption><span>声音里的亲近</span><time>01:06.5</time></figcaption></figure>
-    <figure class="foreword-photo foreword-work"><span class="cover-photo-tape" aria-hidden="true"></span><button class="frame-button" data-seconds="260.5" aria-label="放大前言照片：早年工作"><img src="assets/archive-edition/frame-260.5.webp" width="1600" height="1200" alt="原片片尾资料相册中的初瑞雪早年工作影像" loading="lazy" decoding="async"></button><figcaption><span>从手边的工作开始</span><time>04:20.5</time></figcaption></figure>
-    <p class="foreword-margin"><img class="fine-ink" src="assets/archive-edition/fine-ink/photo-note.webp" width="640" height="222" alt="一些画面，替时间留下声音。" decoding="async"></p>
-   </div>
+<section class="film-opening" id="top" aria-labelledby="opening-title">
+<svg class="light" viewBox="0 0 1600 1100" preserveAspectRatio="none" aria-hidden="true">
+<defs><filter id="blur"><feGaussianBlur stdDeviation="26"></feGaussianBlur></filter><filter id="rub"><feTurbulence type="fractalNoise" baseFrequency=".62" numOctaves="3" result="noise"></feTurbulence><feColorMatrix in="noise" type="saturate" values="0"></feColorMatrix><feComponentTransfer><feFuncA type="linear" slope="4.6" intercept="-1.75"></feFuncA></feComponentTransfer><feComposite in="SourceGraphic" operator="in"></feComposite></filter></defs>
+<g fill="#040201" filter="url(#blur)"><path d="M-100 72 L460 -100 H635 L-100 245Z M-120 830L790 -100H986L-150 1120Z M-40 1110 L1090 -70H1180L80 1120Z"></path>
+<path d="M1290 1090Q1480 898 1640 857Q1540 950 1290 1090M1376 1112Q1386 978 1350 897Q1335 1020 1376 1112M1458 950Q1459 802 1570 696Q1513 851 1458 950M1501 932Q1619 731 1700 803Q1592 880 1501 932M1408 1011Q1516 996 1647 1047Q1559 980 1408 1011M1517 844Q1520 789 1489 660Q1442 751 1517 844"></path></g></svg>
+<div class="opening-board">
+<section class="opening-pair" id="dossier">
+<div class="file">
+<img class="folder" src="assets/archive-edition/cover-hd/folder.webp" width="984" height="1454" alt="">
+<img class="seal" src="assets/archive-edition/cover-hd/archive-seal.webp" alt="" width="165" height="168">
+<span class="serial">CRX — 0511</span><i class="flag"></i><i class="binding"></i><div class="print paper"><div class="caption"><span>影片封面</span><small>05:11 &nbsp; / &nbsp; 快手</small></div><img class="poster" src="assets/archive-edition/cover.webp" alt="初瑞雪 · 逆境中开花" fetchpriority="high" width="941" height="1672"></div>
+<img class="clip" src="assets/photo-memoir/clip.webp" alt="" width="220" height="175">
+<button data-play-film="" aria-label="观看《初瑞雪 · 逆境中开花》完整影片" class="photo-action"></button></div>
+<div class="intro">
+<button class="tab" data-panel="background-dialog" aria-label="展开项目档案和人物背景" aria-haspopup="dialog">项目档案 <small>FOREWORD</small></button>
+<div class="inner paper">
+<div class="fold"></div><div class="postmark" aria-hidden="true">
+<svg viewBox="0 0 194 136" fill="none" stroke="currentColor">
+<defs><path id="arc" d="M 78 66 a 46 46 0 1 1 92 0"></path><path id="bottom" d="M 69 68 a 55 55 0 0 0 110 0"></path></defs>
+<g filter="url(#rub)" transform="rotate(8,124,66)">
+<circle cx="124" cy="66" r="61" stroke-width="2.25"></circle><circle cx="124" cy="66" r="57.5" stroke-width=".7"></circle><circle cx="124" cy="66" r="41" stroke-width="1.4" stroke-dasharray="2 2"></circle>
+<g stroke="none" fill="currentColor" text-anchor="middle" font-size="11.5" font-weight="600" letter-spacing="2.6"><text><textPath href="#arc" startOffset="50%">影 像 档 案</textPath></text><text font-family="Courier New" letter-spacing="2" font-size="12"><textPath href="#bottom" startOffset="50%">CHU RUIXUE</textPath></text></g>
+<path stroke-width="1.6" d="M3 68Q19 60 35 66T68 66T100 66M3 75Q19 67 35 73T68 73T100 73M3 82Q19 74 35 80T68 80T100 80"></path>
+<path fill="currentColor" stroke="none" d="M74 62l1 3 4 1-4 1-1 4-1-4-4-1 4-1zM173 62l1 3 4 1-4 1-1 4-1-4-4-1 4-1z"></path></g></svg>
+</div><i class="tack"></i>
+<img class="flower" src="assets/photo-memoir/flower.webp" alt="" width="220" height="393">
+<div class="heading"><div class="meta">初瑞雪 <i></i> AI 人物传记</div><h1 id="opening-title" aria-label="初瑞雪 · 逆境中开花">逆境中开花</h1>
+<img class="script" src="assets/archive-edition/fine-ink/dossier.webp" alt="把一生，收进影像。" width="720" height="128"></div>
+<p class="story">小时候，妈妈牵着初瑞雪的手，教她走路。<br>南下那年，妈妈在车站说：“到了给妈打电话。”<br>后来，她也做了妈妈。女儿握住了她的手指。</p>
+<div class="stills">
+<div class="strip"><button aria-label="放大画面，学步" data-seconds="3"><img src="assets/archive-edition/frame-003.0.webp" alt="学步" width="2560" height="1911"></button><button aria-label="放大画面，送别" data-seconds="96.5"><img src="assets/archive-edition/frame-096.5.webp" alt="送别" width="2560" height="1911"></button><button aria-label="放大画面，握住" data-seconds="186.5"><img src="assets/archive-edition/frame-186.5.webp" alt="握住" width="2560" height="1911"></button><div class="edge" aria-hidden="true"><span>01 ▸</span><span>04 ▸</span><span>07 ▸</span></div>
+</div><div class="times"><span><svg class="ink-word" viewBox="0 0 204 116" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="学步"><path transform="translate(13 5) skewX(-4) rotate(-2 46 54)" d="M20 25 Q28 30 28 36 M43 13 Q51 20 50 28 M76 6 Q78 10 61 29 M12 43 Q11 53 6 61 M14 46 C29 40 89 24 92 30 Q94 32 79 43 M31 55 Q66 39 63 45 L47 61 M44 59 Q53 58 46 101 L35 92 M7 79 Q61 58 87 60"></path><path transform="translate(109 1) skewX(-4) rotate(1 46 54)" d="M52 6 Q55 6 53 11 L46 43 M51 28 Q62 22 73 20 M24 30 Q27 32 24 51 M5 60 Q68 34 93 36 M47 47 Q48 51 44 76 L36 70 M30 58 Q28 66 10 81 M72 52 C70 64 47 90 13 104"></path></svg>00:03.0</span><span><svg class="ink-word" viewBox="0 0 204 116" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="送别"><path transform="translate(13 5) skewX(-4) rotate(-2 46 54)" d="M39 22 Q48 24 50 31 M78 5 Q79 9 60 30 M33 44 Q58 31 79 29 M57 37 C57 50 48 66 29 80 M31 62 Q69 45 90 46 M57 59 Q71 65 76 72 M10 21 Q18 23 20 31 M1 55 Q24 41 21 48 L11 67 Q25 56 20 69 Q18 79 3 89 M10 78 C30 78 52 100 96 94"></path><path transform="translate(109 1) skewX(-4) rotate(1 46 54)" d="M8 32 Q11 32 11 58 M12 34 Q48 13 46 22 Q45 28 35 47 M11 53 Q29 43 38 43 M25 52 Q24 74 1 97 M4 70 Q40 50 41 56 C41 63 35 87 28 91 L22 83 M62 29 Q63 31 59 61 M87 7 C90 15 77 96 73 101 L59 89"></path></svg>01:36.5</span><span><svg class="ink-word" viewBox="0 0 204 116" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="握住"><path transform="translate(13 5) skewX(-4) rotate(-2 46 54)" d="M5 43 L36 29 M25 13 Q28 16 15 96 L7 87 M3 73 Q7 74 33 49 M46 25 Q82 5 84 13 L77 30 M47 36 L78 28 M44 22 C42 53 39 73 23 96 M46 52 Q70 41 91 39 M63 47 Q57 57 47 67 L78 56 M73 52 Q82 55 85 62 M64 64 Q66 68 60 88 M45 79 Q66 69 80 69 M32 96 Q74 82 96 86"></path><path transform="translate(109 1) skewX(-4) rotate(1 46 54)" d="M35 14 C36 22 18 48 2 60 M22 43 Q24 45 17 92 M54 9 Q65 12 66 20 M35 46 Q70 30 92 30 M62 40 Q62 49 53 85 M36 68 Q66 55 80 55 M22 95 C38 90 73 78 96 83"></path></svg>03:06.5</span></div>
 </div>
-<div class="cover-documents">
-<section id="dossier" class="cover-foreword cover-sheet" aria-labelledby="dossier-title">
- <div class="dossier-tab">前言 · 项目档案 <span>FOREWORD</span></div>
- <span class="cover-flower-sticker" aria-hidden="true"></span>
- <header class="dossier-heading"><p class="eyebrow">初瑞雪 · 逆境中开花</p><h2 id="dossier-title"><img class="fine-ink" src="assets/archive-edition/fine-ink/dossier.webp" width="720" height="128" alt="把一生，收进影像。" decoding="async"></h2><p>一部关于成长、创业与家庭的第一人称 AI 人物传记。</p></header>
- <div class="foreword-reading">
+<div class="action"><button class="play" data-play-film="" data-film-time="0"><i></i>观看正片 <small>05:11</small></button><div class="count">八段人生 &nbsp; / &nbsp; 52 帧影像</div></div>
+</div></div>
+</section>
+
+<div class="archive" id="cast">
+<div class="images">
+<div class="ticket"><div><small>CH. 04</small><strong>南下</strong></div><div><strong>长春 <svg viewBox="0 0 96 20"><path d="M1 14H94L84 6" stroke="currentColor" stroke-width="1.8" fill="none"></path></svg> 南方</strong><small>01:38.5　/　拉起行李</small></div></div>
+<figure class="paper first"><img src="assets/archive-edition/frame-066.5.webp" alt="母女合唱" loading="lazy" width="2560" height="1911"><figcaption><svg class="ink-word" viewBox="0 0 492 116" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="和妈妈合唱"><path transform="translate(13 5) skewX(-4) rotate(-2 46 54)" d="M43 12 Q41 18 10 30 M2 55 Q30 39 49 35 M32 25 Q33 29 21 97 M28 48 Q18 67 0 82 M28 53 Q41 56 45 62 M56 39 Q59 42 54 80 M58 43 Q92 19 92 29 L82 70 M55 74 Q77 61 86 63"></path><path transform="translate(109 1) skewX(-4) rotate(1 46 54)" d="M26 9 Q29 16 9 66 Q34 74 37 83 M0 53 Q21 39 45 33 M36 26 Q37 67 2 96 M48 28 Q86 8 84 16 L71 55 M54 37 L46 63 Q87 46 91 50 Q94 55 76 99 L64 89 M41 81 L73 67"></path><path transform="translate(205 4) skewX(-4) rotate(-3 46 54)" d="M26 9 Q29 16 9 66 Q34 74 37 83 M0 53 Q21 39 45 33 M36 26 Q37 67 2 96 M48 28 Q86 8 84 16 L71 55 M54 37 L46 63 Q87 46 91 50 Q94 55 76 99 L64 89 M41 81 L73 67"></path><path transform="translate(301 0) skewX(-4) rotate(-1 46 54)" d="M53 7 Q51 19 3 68 M43 26 Q72 49 95 51 M30 54 L56 43 M28 66 Q30 69 31 96 M31 71 Q77 50 75 62 Q72 71 63 85 M33 91 Q63 81 72 83"></path><path transform="translate(397 2) skewX(-4) rotate(0 46 54)" d="M3 42 L6 71 M6 43 Q35 22 29 38 L20 59 M6 63 L21 56 M44 17 L43 47 M47 20 Q85 3 86 11 Q83 23 72 41 M46 32 L66 24 M44 45 L72 39 M38 57 L38 94 M39 60 C50 54 94 42 93 52 Q87 77 73 98 L67 92 M41 75 L73 65 M39 91 L73 83"></path></svg><small>01:06.5</small></figcaption><button data-seconds="66.5" aria-label="放大照片，母女合唱" class="photo-action"></button></figure>
+<figure class="paper last"><img src="assets/archive-edition/frame-260.5.webp" alt="早年工作" loading="lazy" width="1920" height="1440"><figcaption><img class="ink-work" src="assets/archive-edition/cover-hd/caption-work.webp" alt="早年工作" loading="lazy" width="480" height="150"> <small>04:20.5</small></figcaption><button data-seconds="260.5" aria-label="放大照片，早年工作" class="photo-action"></button></figure>
+<img class="note" src="assets/archive-edition/fine-ink/photo-note.webp" alt="一些画面，替时间留下声音。" loading="lazy" width="640" height="222">
+</div>
+<section class="development paper" aria-labelledby="cover-look-title">
+<svg class="pin" viewBox="0 0 42 94" aria-hidden="true"><defs>
+<linearGradient id="metal" x1="0" x2="0.35" y1="0" y2="1"><stop stop-color="#c5b299"></stop><stop offset=".08" stop-color="#f5eddb"></stop><stop offset=".18" stop-color="#89735c"></stop><stop offset=".32" stop-color="#dccfbb"></stop><stop offset=".6" stop-color="#958268"></stop><stop offset=".84" stop-color="#eadfc5"></stop><stop offset="1" stop-color="#ab9880"></stop></linearGradient></defs>
+<path id="wire" d="M7 26V16C7 -1 34 -1 34 16V77C34 93 12 93 12 77V24C12 13 27 13 27 24V70" stroke="#746858" stroke-width="4" fill="none" stroke-linecap="round"></path><use href="#wire" stroke="url(#metal)" stroke-width="2.7" x="-.6"></use><path d="M7 26V16C7 -1 34 -1 34 16V77C34 93 12 93 12 77V24C12 13 27 13 27 24V70" stroke="url(#metal)" stroke-width="2.6" fill="none" stroke-linecap="round" transform="translate(-.6,0)"></path></svg>
+<h2 class="label" id="cover-look-title">人物与造型 <small>LOOK DEVELOPMENT</small></h2>
+
+<div class="portraits"><button data-photo="" aria-label="放大图片，正面" aria-haspopup="dialog"><img alt="正面" src="assets/archive-edition/cover-hd/look-front.webp" loading="lazy" width="759" height="1599"></button><button data-photo="" aria-label="放大图片，侧面" aria-haspopup="dialog"><img alt="侧面" src="assets/archive-edition/cover-hd/look-side.webp" loading="lazy" width="794" height="1588"></button><button data-photo="" aria-label="放大图片，背面" aria-haspopup="dialog"><img alt="背面" src="assets/archive-edition/cover-hd/look-back.webp" loading="lazy" width="823" height="1582"></button><button data-photo="" aria-label="放大图片，面部特写" aria-haspopup="dialog"><img alt="面部特写" src="assets/archive-edition/cover-hd/face-front.webp" loading="lazy" width="1140" height="2153"></button><button data-photo="" aria-label="放大图片，斜侧面" aria-haspopup="dialog"><img alt="斜侧面" src="assets/archive-edition/cover-hd/face-angle.webp" loading="lazy" width="1140" height="2042"></button><button data-photo="" aria-label="放大图片，侧面特写" aria-haspopup="dialog"><img alt="侧面特写" src="assets/archive-edition/cover-hd/face-side.webp" loading="lazy" width="1140" height="2111"></button><button data-photo="" aria-label="放大图片，背面特写" aria-haspopup="dialog"><img alt="背面特写" src="assets/archive-edition/cover-hd/face-back.webp" loading="lazy" width="1140" height="2173"></button></div>
+<div class="detail"><span>造型线索</span><p>南下那年，她留着短发，<br class="narrow-break">穿红西装，拎一只格纹包。</p></div>
+<div class="detail"><span>我的职责</span><p>作品集视觉设计、关键帧筛选<br class="narrow-break">与影像档案编排。</p></div>
+</section></div>
+<section class="book paper" id="contents">
+<div class="toc">
+<h2 class="label"><a href="#story">人生章节</a><small>CHAPTERS</small></h2>
+<nav class="rows" aria-label="封面章节索引"><div><a href="#memory-1"><i>01</i>牵挂<span></span></a><button aria-label="播放第1章，牵挂，00:00" data-play-film="" data-film-time="0"><time>00:00</time><b>▷</b></button></div><div><a href="#memory-2"><i>02</i>谋生<span></span></a><button aria-label="播放第2章，谋生，00:29" data-play-film="" data-film-time="29"><time>00:29</time><b>▷</b></button></div><div><a href="#memory-3"><i>03</i>背弃<span></span></a><button aria-label="播放第3章，背弃，01:13" data-play-film="" data-film-time="73"><time>01:13</time><b>▷</b></button></div><div><a href="#memory-4"><i>04</i>南下<span></span></a><button aria-label="播放第4章，南下，01:35" data-play-film="" data-film-time="95"><time>01:35</time><b>▷</b></button></div><div><a href="#memory-5"><i>05</i>重建<span></span></a><button aria-label="播放第5章，重建，02:14" data-play-film="" data-film-time="134"><time>02:14</time><b>▷</b></button></div><div><a href="#memory-6"><i>06</i>同行<span></span></a><button aria-label="播放第6章，同行，02:41" data-play-film="" data-film-time="161"><time>02:41</time><b>▷</b></button></div><div><a href="#memory-7"><i>07</i>相守<span></span></a><button aria-label="播放第7章，相守，02:57" data-play-film="" data-film-time="177"><time>02:57</time><b>▷</b></button></div><div><a href="#memory-8"><i>08</i>再起<span></span></a><button aria-label="播放第8章，再起，03:37" data-play-film="" data-film-time="217"><time>03:37</time><b>▷</b></button></div></nav>
+</div>
+<div class="album">
+<button class="platform photo-mount" data-photo="" aria-label="放大图片，南下，站台与行李" aria-haspopup="dialog"><i></i><img src="assets/archive-edition/cover-hd/train.webp" alt="南下，站台与行李" loading="lazy" width="1600" height="2867"></button>
+<div class="snapshots">
+<button class="wedding" data-photo="" aria-label="放大图片，婚礼原相" aria-haspopup="dialog"><img src="assets/archive-edition/cover-hd/wedding.webp" alt="婚礼原相" loading="lazy" width="1060" height="596"><img src="assets/archive-edition/cover-hd/caption-wedding.webp" alt="" loading="lazy" width="480" height="131"></button>
+<button class="child" data-play-film="" data-film-time="186.5"><img src="assets/archive-edition/frame-186.5.webp" alt="握住" loading="lazy" width="2560" height="1911"><span>03:06.5</span></button>
+</div>
+</div></section>
+<footer><a href="#archive">真实相册　↗</a><img src="assets/archive-edition/fine-ink/position.webp" alt="从被牵住，到去承担。" loading="lazy" width="560" height="99"><a href="#top">回到顶部　↑</a></footer>
+</div>
+</section>
+
+<dialog id="background-dialog" class="archive-panel" aria-labelledby="background-title">
+ <header><h2 id="background-title">项目档案</h2><button data-close-dialog>关闭 ×</button></header>
+ <div class="background-columns">
     <article class="foreword-project"><p class="foreword-label">01 / 项目背景</p><h3>让日常细节，讲出人生的选择。</h3><p>《初瑞雪 · 逆境中开花》以 AI 影像重构人物经历，将成长、创业与家庭节点，组织为一部 05:11 的短视频人物传记。</p><p>影片采用第一人称观看位置，以手部动作、生活物件与空间变化连接不同阶段：童年被母亲牵住，长大后为母亲谋生，经历挫折与重建，后来成为孩子与更多人的依靠。</p></article>
-    <article class="foreword-person"><p class="foreword-label">02 / 人物背景</p><h3>初瑞雪</h3><p class="foreword-identity">辛选联合创始人 · 供应链与品牌运营</p><p>据北京商报 2025 年 8 月报道，初瑞雪长期主导辛选的供应链与品牌运营，并在当月被任命全面接管辛选集团。</p><p>在这部影片里，职业履历与家庭关系并行展开。对母亲的牵挂是故事的起点，创业、相守与新的承担，则构成她一步步向前的人生。</p><a class="foreword-source" href="https://finance.sina.com.cn/jjxw/2025-08-29/doc-infnrnmn2792828.shtml" target="_blank" rel="noopener noreferrer">背景资料 · 北京商报 / 2025.08.29 ↗</a></article>
+    <article class="foreword-person"><p class="foreword-label">02 / 人物背景</p><h3>初瑞雪</h3><p class="foreword-identity">辛选联合创始人 · 供应链与品牌运营</p><p>初瑞雪长期主导辛选的供应链与品牌运营，后被任命全面接管辛选集团。</p><p>在这部影片里，职业履历与家庭关系并行展开。对母亲的牵挂是故事的起点，创业、相守与新的承担，则构成她一步步向前的人生。</p><a class="foreword-source" href="https://finance.sina.com.cn/jjxw/2025-08-29/doc-infnrnmn2792828.shtml" target="_blank" rel="noopener noreferrer">背景资料 · 北京商报 / 2025.08.29 ↗</a></article>
    </div>
- <div class="foreword-position"><div><span>项目定位</span><p>AI 人物传记影像 / 快手短视频人物叙事</p></div><div><span>我的职责</span><p>作品集视觉设计、关键帧筛选与影像档案编排。</p></div><p class="foreword-position-note"><img class="fine-ink" src="assets/archive-edition/fine-ink/position.webp" width="560" height="99" alt="从被牵住，到去承担。" decoding="async"></p></div>
+ <div class="background-roles"><div><span>项目定位</span><p>AI 人物传记影像 / 快手短视频人物叙事</p></div><div><span>我的职责</span><p>作品集视觉设计、关键帧筛选与影像档案编排。</p></div></div>
   <div class="project-credit" hidden><h3>创作职责</h3><p id="project-role"></p><span id="project-credit-name"></span></div>
-  <dl class="project-facts"><div><dt>作品类型</dt><dd>AI 人物传记</dd></div><div><dt>应用场景</dt><dd>快手</dd></div><div><dt>影片规格</dt><dd>05:11 · 4:3</dd></div><div><dt>影像结构</dt><dd>八段人生 · 52 帧相册</dd></div></dl>
-</section>
-<section class="cover-look cover-sheet" aria-labelledby="cover-look-title">
-  <span class="archive-clip cover-wire" aria-hidden="true"></span>
-  <h2 id="cover-look-title">造型参考 <small>/ LOOK DEVELOPMENT</small></h2>
-  <div class="cover-look-grid">
-   <div>
-    <p>造型开发 / Look Development</p>
-    <div class="cover-look-full"><figure><figcaption>正面</figcaption><img src="assets/archive-edition/cover-hd/look-front.webp" alt="正面造型" decoding="async"></figure><figure><figcaption>侧面</figcaption><img src="assets/archive-edition/cover-hd/look-side.webp" alt="侧面造型" decoding="async"></figure><figure><figcaption>背面</figcaption><img src="assets/archive-edition/cover-hd/look-back.webp" alt="背面造型" decoding="async"></figure></div>
-    <div class="cover-look-faces"><img src="assets/archive-edition/cover-hd/face-front.webp" alt="" decoding="async"><img src="assets/archive-edition/cover-hd/face-side.webp" alt="" decoding="async"><img src="assets/archive-edition/cover-hd/face-angle.webp" alt="" decoding="async"><img src="assets/archive-edition/cover-hd/face-back.webp" alt="" decoding="async"></div>
-   </div>
-   <img src="assets/archive-edition/cover-hd/face-front.webp" alt="红衣人物正面肖像" decoding="async">
-  </div>
- </section>
-</div>
-<section class="cover-selected cover-sheet" aria-labelledby="cover-selected-title">
+  <dl class="background-facts"><div><dt>作品类型</dt><dd>AI 人物传记</dd></div><div><dt>应用场景</dt><dd>快手</dd></div><div><dt>影片规格</dt><dd>05:11 · 4:3</dd></div><div><dt>影像结构</dt><dd>八段人生 · 52 帧相册</dd></div></dl>
 
- <h2 id="cover-selected-title" class="cover-red-square"><img class="fine-ink" src="assets/archive-edition/fine-ink/selected.webp" width="350" height="104" alt="影片选帧" decoding="async"></h2>
- <div><figure class="cover-photo "><button type="button" data-seconds="44.5" aria-label="放大：服装选货"><img src="assets/archive-edition/frame-044.5.webp" width="1920" height="1440" alt="服装选货" loading="lazy" decoding="async"></button><figcaption><span>选货</span><time>00:44.5</time></figcaption></figure><figure class="cover-photo "><button type="button" data-seconds="116.5" aria-label="放大：黑心工厂事件：抱箱进厂"><img src="assets/archive-edition/frame-116.5.webp" width="1920" height="1440" alt="黑心工厂事件：抱箱进厂" loading="lazy" decoding="async"></button><figcaption><span>进厂</span><time>01:56.5</time></figcaption></figure><figure class="cover-photo "><button type="button" data-seconds="208.5" aria-label="放大：陪伴孩子学习"><img src="assets/archive-edition/frame-208.5.webp" width="1920" height="1440" alt="陪伴孩子学习" loading="lazy" decoding="async"></button><figcaption><span>陪伴</span><time>03:28.5</time></figcaption></figure><figure class="cover-photo "><button type="button" data-seconds="278.5" aria-label="放大：资料影像_母女同唱"><img src="assets/archive-edition/frame-278.5.webp" width="1920" height="1440" alt="资料影像_母女同唱" loading="lazy" decoding="async"></button><figcaption><span>合唱</span><time>04:38.5</time></figcaption></figure></div>
-</section>
-<section class="cover-index cover-sheet" aria-labelledby="cover-index-title">
-
- <nav aria-label="封面章节索引">
-  <h2 id="cover-index-title"><a href="#story">人生章节</a></h2>
-  <ol><li><a href="#memory-1"><span>01</span>牵挂</a></li><li><a href="#memory-2"><span>02</span>谋生</a></li><li><a href="#memory-3"><span>03</span>背弃</a></li><li><a href="#memory-4"><span>04</span>南下</a></li><li><a href="#memory-5"><span>05</span>重建</a></li><li><a href="#memory-6"><span>06</span>同行</a></li><li><a href="#memory-7"><span>07</span>相守</a></li><li><a href="#memory-8"><span>08</span>再起</a></li></ol>
- </nav>
- <div class="cover-index-photos">
-<div class="cover-index-scene"><button type="button" class="cover-rail-image" data-play-film data-film-time="95" aria-label="观看南下段落"><img src="assets/archive-edition/cover-hd/train.webp" alt="红衣人物与红格旅行袋站在列车旁" width="1600" height="2867" loading="lazy" decoding="async"></button></div>
- <figure class="cover-wedding cover-sheet cover-print"><button type="button" data-seconds="196.5" aria-label="放大：婚礼分镜"><img src="assets/archive-edition/cover-hd/wedding.webp" width="1060" height="596" alt="婚礼双人台上致辞资料照片" loading="lazy" decoding="async"></button><figcaption><span class="cover-ink-label"><img src="assets/archive-edition/cover-hd/caption-wedding.webp" width="480" height="131" alt="婚礼原相" decoding="async"></span></figcaption></figure>
- <div class="cover-index-child cover-sheet cover-print"><figure class="cover-photo "><button type="button" data-seconds="186.5" aria-label="放大：孩子握住手指"><img src="assets/archive-edition/frame-186.5.webp" width="1920" height="1440" alt="孩子握住手指" loading="lazy" decoding="async"></button><figcaption><span>相守</span><time>03:06.5</time></figcaption></figure></div>
-</div>
-</section>
-</div>
-</section>
+</dialog>
+<dialog id="photo-dialog" class="archive-panel" aria-labelledby="photo-title">
+ <header><h2 id="photo-title"></h2><button data-close-dialog>关闭 ×</button></header>
+ <img alt="">
+</dialog>
 
 <section class="edition-story" id="story" aria-label="人生章节">
 <nav class="chapter-nav" aria-label="人生章节"><a href="#memory-1" data-chapter="memory-1"><span>01</span>牵挂</a><a href="#memory-2" data-chapter="memory-2"><span>02</span>谋生</a><a href="#memory-3" data-chapter="memory-3"><span>03</span>背弃</a><a href="#memory-4" data-chapter="memory-4"><span>04</span>南下</a><a href="#memory-5" data-chapter="memory-5"><span>05</span>重建</a><a href="#memory-6" data-chapter="memory-6"><span>06</span>同行</a><a href="#memory-7" data-chapter="memory-7"><span>07</span>相守</a><a href="#memory-8" data-chapter="memory-8"><span>08</span>再起</a></nav>
@@ -374,6 +397,6 @@
 <footer class="site-footer"><a href="#top"><img class="fine-ink" src="assets/archive-edition/fine-ink/footer.webp" width="275" height="94" alt="初瑞雪" decoding="async"></a><p>《逆境中开花》 · 影像作品集</p><span>一段人生，一本回忆录。</span></footer>
 <script src="gallery-data.js?revision=20261009-details" defer></script>
 <script src="project-profile.js?revision=20261009-details" defer></script>
-<script src="site.js?revision=fine-ink" defer></script>
+<script src="site.js?revision=20261213" defer></script>
 <script src="experience.js?v=20261006-169&revision=20261009-details" defer></script>
 <script src="../../project-navigation.js?v=20261023-performance"></script></body></html>
