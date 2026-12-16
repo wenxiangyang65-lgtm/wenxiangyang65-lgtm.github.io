@@ -123,7 +123,227 @@ window.initializeCatalogGlyphs = function (reduced) {
   let fragments = [];
   let lastFragment = {time: -Infinity, x: -Infinity, y: -Infinity};
   const discFlight = window.initializeCatalogDiscFlight?.({art, compose, reduced,
-    onFinish() { progress = 0; finish(760, false); }});
+    onFrame: vinyl, onFinish() { hover.inside=false; lens.amount=0; fragments=[]; progress = 1; queueDraw(); }});
+
+  // Assign every letter pixel a spot on the pressing. Keeping angular order
+  // makes the transition fold like a spiral instead of dissolving to noise.
+  const turn = Math.PI * 2;
+  const blue = '#203eff';
+  const smooth = v => { const t = unit(v); return t*t*(3-2*t); };
+  let radius = 0, record = null, sheet, cell, offset;
+  function press(pitch) {
+    radius = Math.min(width * .35, height * .423);
+    const tracks = Math.max(9,Math.round(radius * .685 / (pitch * 1.12)));
+    const rings = Array.from({length:tracks},(_,i)=>.321+.666*i/(tracks-1));
+    const sum = rings.reduce((a,b)=>a+b);
+    const queue = dots.slice().sort((a,b) => {
+      const r = p => Math.hypot((p.x/width-.5)*1.55,p.y/height-.5)+p.seed*.065;
+      return r(a)-r(b);
+    });
+    let start=0, total=0;
+    for(const r of rings){
+      total += r;
+      const end=Math.round(dots.length*total/sum);
+      const band=queue.slice(start,end);
+      start=end;
+      for(const d of band)d.az=Math.atan2(d.y-height*.5,d.x-width*.5);
+      band.sort((a,b)=>a.az-b.az);
+      band.forEach((d,i)=>{
+        d.rr = r;
+        d.theta = (i+.5)*turn/band.length-Math.PI;
+        d.lag = .18*(1-r)+d.seed*.06;
+      });
+    }
+    // Reuse the same glyph bitmaps during the twist instead of rasterizing
+    // thousands of glyph/rotation combinations during playback.
+    sheet = document.createElement('canvas');
+    cell = Math.ceil(pitch * 2.4);
+    sheet.width = cell * characters.length;
+    sheet.height = cell;
+    const symbols=sheet.getContext('2d');
+    symbols.scale(2,2);
+    symbols.font=context.font;symbols.textAlign='center';symbols.textBaseline='middle';
+    symbols.fillStyle='#111';
+    offset=symbols.measureText('0').width*.5;
+    for(let i=0;i<characters.length;i++)symbols.fillText(characters[i],(i+.5)*cell/2,cell/4);
+    for(const d of dots)d.src=characters.indexOf(d.glyph)*cell;
+    prepareFlight(pitch);
+    // Cache the rotating type as one transparent layer for the hold.
+    record=document.createElement('canvas');
+    const pad = radius*1.09;
+    record.width=record.height=Math.ceil(pad*2*density);
+    const c=record.getContext('2d');
+    c.scale(density,density);
+    c.translate(pad,pad);
+    c.font=context.font;c.fillStyle='#111';c.textBaseline='middle';c.textAlign='center';
+    for(const d of dots){
+      c.save();c.rotate(d.theta+Math.PI*.5);
+      c.drawImage(sheet,d.src,0,cell,cell,-cell/4,-radius*d.rr-cell/4,cell/2,cell/2);c.restore();
+    }
+    c.scale(radius,radius);
+    for(const r of [1.013,1.024,.936,.823,.703,.583,.462,.30,.285]){
+      c.beginPath();c.arc(0,0,r,0,turn);
+      c.lineWidth=(r>1?.88:.55)/radius;c.strokeStyle=r>1?'#111':'#1118';c.stroke();
+    }
+    for(let i=0;i<120;i++){
+      c.rotate(turn/120);
+      c.fillStyle=i%10?'#151515':'#203eff';
+      c.fillRect(-.002,1.039,.004,i%10?.009:.035);
+    }
+  }
+
+  function spindle(scale,angle){
+    if(scale<=.0001)return;
+    const c=context;
+    c.save();c.scale(scale,scale);
+    c.fillStyle=blue;
+    c.beginPath();c.arc(0,0,1,0,turn);c.fill();
+    c.rotate(angle*.32);
+    c.fillStyle='white';c.textAlign='center';c.textBaseline='middle';
+    c.save();c.scale(.01,.01);
+    c.font='500 13px Menlo, monospace';
+    const words='YANG WENXIANG   ✳   VISUAL PORTFOLIO   ✳   ';
+    for(const letter of words){c.fillText(letter,0,-83);c.rotate(turn/words.length);}
+    c.restore();
+    c.strokeStyle='#ffffff94';c.lineWidth=.009;
+    c.beginPath();c.arc(0,0,.701,0,turn);c.stroke();
+    c.fillStyle='white';
+    c.beginPath();c.arc(0,0,.164,0,turn);c.fill();
+    c.scale(.01,.01);
+    c.font='italic 38px Georgia,serif';c.fillText('YW',0,-38);
+    c.font='13px Menlo, monospace';c.fillText('33 ⅓',0,40);
+    c.restore();
+  }
+
+  // Sample the two trailing covers at emission time. Each glyph follows one
+  // continuous trajectory, independent of frame rate and of the mouse.
+  let glyphFlight;
+  const launchAt=5910, launchWindow=334, lastLanding=7110;
+  function prepareFlight(pitch) {
+    const motion=window.CatalogDiscMotion;
+    const size=Math.min(200,Math.max(80,width*.15));
+    const pad=Math.min(12,height*.05);
+    const stage={width,height,baseSize:size,top:pad,bottom:height-pad};
+    const steps=128;
+    const rims=Array.from({length:2},(_,i)=>Array.from({length:steps},(_,j)=>{
+      const time=launchAt+launchWindow*(j/(steps-1));
+      return motion.sample((time-1470)/motion.duration,i===0 ? 4 : 9,stage);
+    }));
+    // A small texture atlas gives each particle one draw call, even as it
+    // changes from a blue or charcoal speck into its original type.
+    const atlas=document.createElement('canvas');
+    const frames=23, tile=Math.ceil(pitch*2.6);
+    atlas.width=(frames+1)*tile;atlas.height=2*characters.length*tile;
+    const pens=atlas.getContext('2d');
+    pens.scale(2,2);pens.textAlign='center';pens.textBaseline='middle';pens.font=context.font;
+    for(let i=0;i<2*characters.length;i++)for(let j=0;j<=frames;j++){
+      const x=(j+.5)*tile/2,y=(i+.5)*tile/2;
+      const f=smooth(j/frames);
+      const blueInk=i>=characters.length;
+      pens.globalAlpha=1-f;
+      pens.fillStyle=blueInk?blue:'#171920';
+      const side=Math.max(1.2,pitch*(blueInk?.39:.32));
+      pens.fillRect(x-side*.5,y-side*.5,side,side);
+      pens.globalAlpha=f;pens.fillStyle='#111';
+      pens.fillText(characters[i%characters.length],x,y);
+    }
+    // A static final frame prevents any change in weight on handoff to hover.
+    const still=document.createElement('canvas');
+    still.width=canvas.width;still.height=canvas.height;
+    const ink=still.getContext('2d');
+    ink.scale(density,density);ink.font=context.font;ink.textBaseline='middle';ink.fillStyle='#111';
+    let state=26953;
+    const rand=()=>{state=(Math.imul(1664525,state)+1013904223)>>>0;return state/4294967296};
+    const paths=dots.map(d=>{
+      ink.globalAlpha=d.seed<.06?.8:1;ink.fillText(d.glyph,d.x,d.y);
+      const u=d.x/width, v=d.y/height;
+      const side=u+.28*(rand()-.5)>.5?-1:1;
+      const seq=Math.round((.72*rand()+.28*(1-2*Math.abs(u-.5)))*(steps-1));
+      const p=rims[side===-1?0:1][seq];
+      const theta=(side<0?0:Math.PI)-Math.atan2(p.matrix[1],p.matrix[0])+(rand()-.5)*1.02;
+      const r=size*.49*p.scale,dx=r*Math.cos(theta),dy=r*Math.sin(theta);
+      const [a,b,c,e]=p.matrix;
+      const sx=p.x+a*dx+c*dy,sy=p.y+b*dx+e*dy;
+      const tx=d.x-width*.5+offset,ty=d.y-height*.5;
+      const start=launchAt+seq/(steps-1)*launchWindow;
+      // Launch along a shallow tangent, then follow a single curve.
+      // Coincident final controls give zero velocity and acceleration at rest.
+      const finish=6730+v*131+seq/steps*143+rand()*72;
+      const depth=.63+rand()*.37;
+      const bend=side*height*(.14+.18*depth+.13*(rand()-.5));
+      const along=width*(.04+.105*rand());
+      const x1=sx-side*along*.45, y1=sy+bend*.42;
+      const x2=tx*.35-side*width*(.045+.15*rand()), y2=sy*.48+bend;
+      const x3=tx*.87-side*along*.44, y3=ty*.57+bend*.56;
+      return {sx,sy,x1,y1,x2,y2,x3,y3,tx,ty,start,span:1/(finish-start),
+        depth,opacity:d.seed<.06?.8:1,
+        row:tile*(characters.indexOf(d.glyph)+(rand()<.115?characters.length:0))};
+    });
+    glyphFlight={paths,atlas,tile,frames,still};
+  }
+
+  function gather(ms){
+    const {paths,atlas,frames,tile,still}=glyphFlight;
+    const c=context,half=tile/4;
+    const lock=smooth((ms-6970)/(lastLanding-6970));
+    if(lock<1)for(const p of paths){
+      if(ms<=p.start)continue;
+      const t=unit((ms-p.start)*p.span), u=1-t;
+      const tt=t*t, uu=u*u, u4=uu*uu;
+      const b0=u4*uu, b1=6*t*u4*u, b2=15*tt*u4, b3=20*tt*t*uu*u;
+      const end=1-b0-b1-b2-b3;
+      const x=b0*p.sx+b1*p.x1+b2*p.x2+b3*p.x3+end*p.tx;
+      const y=b0*p.sy+b1*p.y1+b2*p.y2+b3*p.y3+end*p.ty;
+      const morph=smooth((t-.52)/.41);
+      c.globalAlpha=(1-lock)*smooth(t*7)*(p.depth+(p.opacity-p.depth)*morph);
+      c.drawImage(atlas,Math.round(frames*morph)*tile,p.row,tile,tile,x-half,y-half,half*2,half*2);
+    }
+    if(lock>0){
+      c.globalCompositeOperation="lighter";
+      c.globalAlpha=lock;
+      c.drawImage(still,-width/2,-height/2,still.width/density,still.height/density);
+    }
+  }
+
+  let hasInk=true;
+  function vinyl(ms) {
+    if(!width||!record||!dots.length||lastTransfer>0)return;
+    const c=context;
+    if(ms>2140 && ms<launchAt && !hasInk)return;
+    c.clearRect(0,0,width,height);
+    hasInk=ms<=2140 || ms>=launchAt;
+    if(!hasInk)return;
+    c.save();c.translate(width*.5,height*.5);c.textAlign='center';
+    const theta=.84 + (ms-940)*.00182;
+    if(ms<940){
+      const time=unit(ms/940);
+      for(const d of dots){
+        const k=smooth((time-d.lag)/.755);
+
+        const x=d.x-width*.5+offset, y=d.y-height*.5;
+        const from=Math.atan2(y,x);
+        const angle=from+(d.theta-from)*k+.84*k+(ms-940)*.00182*k;
+        const rad=Math.hypot(x,y)*(1-k)+d.rr*radius*k;
+        const rotate=d.theta+Math.PI*.5+.84-turn*Math.round((d.theta+Math.PI*.5+.84)/turn)+(ms-940)*.00182;
+        const cos=Math.cos(rotate*k)*density, sin=Math.sin(rotate*k)*density;
+        c.setTransform(cos,sin,-sin,cos,(width*.5+rad*Math.cos(angle))*density,(height*.5+rad*Math.sin(angle))*density);
+        c.drawImage(sheet,d.src,0,cell,cell,-cell/4,-cell/4,cell/2,cell/2);
+      }
+      c.setTransform(density,0,0,density,width*.5*density,height*.5*density);
+      spindle(radius*.265*smooth((time-.36)/.46),theta);
+    } else if(ms<=2140){
+      const release=smooth((ms-1470)/288);
+      const zoom=1;
+      const half=record.width/density*.5*zoom;
+      c.save();c.rotate(theta);
+      c.globalAlpha=1-release;
+      c.drawImage(record,-half,-half,2*half,2*half);c.restore();
+      c.globalAlpha=1-release;spindle(radius*.265,theta);
+    } else {
+      gather(ms);
+    }
+    c.restore();
+  }
 
   function scatterCode(event) {
     if (reduced.matches || pointer || returning || discFlight?.active || progress < .97) return;
@@ -207,7 +427,7 @@ window.initializeCatalogGlyphs = function (reduced) {
     width = Math.round(rect.width);
     height = Math.round(rect.height);
     if (!width || !height) return;
-    density = Math.min(1.5, devicePixelRatio || 1);
+    density = Math.min(2, Math.max(1.5,devicePixelRatio || 1));
     canvas.width = Math.ceil(width * density);
     canvas.height = Math.ceil(height * density);
     mask.width = width;
@@ -244,6 +464,7 @@ window.initializeCatalogGlyphs = function (reduced) {
     context.font = `600 ${pitch * .96}px ui-monospace, Menlo, monospace`;
     context.textBaseline = 'middle';
     context.fillStyle = '#111';
+    if (discFlight && !reduced.matches) press(pitch);
     art.classList.add('has-glyphs');
     compose.hidden = reduced.matches;
     sampleDirectory(rect, pitch);
@@ -362,12 +583,14 @@ window.initializeCatalogGlyphs = function (reduced) {
     const indexLanding = index.getBoundingClientRect().top - rect.top - 16;
     const landing = Math.min(typesetLanding, indexLanding);
     const transfer = reduced.matches ? 1 : unit((-rect.top - 12) / Math.max(100, landing - 12));
+    if (transfer > 0 && discFlight?.active) discFlight.cancel();
     drawTransfer(transfer, settled);
     if (rect.bottom <= 0 || rect.top > innerHeight || !rect.height) {
       lens.amount = 0;
       fragments = [];
       return;
     }
+    if (discFlight?.active && transfer === 0) return;
     const scrollExit = reduced.matches ? 0 : Math.max(0, Math.min(1, -rect.top / (rect.height * .68)));
     const exit = Math.max(scrollExit, returnProgress);
     const follow = updateLens(exit);
@@ -405,7 +628,7 @@ window.initializeCatalogGlyphs = function (reduced) {
   }
 
   function updateLens(exit) {
-    const active = hover.inside && !pointer && !reduced.matches && progress >= .97 && !returning && exit < .35;
+    const active = hover.inside && !discFlight?.active && !pointer && !reduced.matches && progress >= .97 && !returning && exit < .35;
     const target = active ? 1 : 0;
     let followsPointer = false;
     if (active) {
@@ -569,6 +792,7 @@ window.initializeCatalogGlyphs = function (reduced) {
       progress = 1;
     }
     compose.hidden = reduced.matches;
+    if (!reduced.matches) resample();
     queueDraw();
   });
 
