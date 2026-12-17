@@ -15,7 +15,14 @@ async function videoViewer(key,time=0){
   const toolbar=document.createElement('div');toolbar.className='video-quality';const status=document.createElement('span');const switcher=document.createElement('button');switcher.type='button';toolbar.append(status,switcher);content.append(toolbar,video);
   let isHd=true,start=time,usingFallback=false,loadAttempt=0,bufferUrl=null,bufferRequest=null;
   const clearBuffer=()=>{bufferRequest?.abort();bufferRequest=null;if(bufferUrl){URL.revokeObjectURL(bufferUrl);bufferUrl=null;}};
-  dialog.addEventListener('close',clearBuffer,{once:true});
+  dialog.addEventListener('close',()=>{
+    loadAttempt++;
+    video.onloadedmetadata=video.oncanplay=null;
+    video.pause();
+    video.removeAttribute('src');
+    video.load();
+    clearBuffer();
+  },{once:true});
   const fallback=()=>{if(isHd&&hd?.videos[key]?.smoothSrc&&hd.videos[key].smoothSrc!==hd.videos[key].src){load(false,video.currentTime||start,!video.paused);return;}stopStream();usingFallback=true;status.textContent='视频暂时无法加载，请重新打开。';};
   const load=(high,position,play=false)=>{
     stopStream();clearBuffer();start=position;isHd=high;usingFallback=false;
@@ -25,9 +32,10 @@ async function videoViewer(key,time=0){
     const seek=()=>{
       if(buffering)return false;
       if(!start||Math.abs(video.currentTime-start)<.1)return true;
-      // Local previews may not support byte ranges. Buffer once before seeking,
-      // rather than silently starting at the beginning of a requested chapter.
-      if(!buffered&&(!video.seekable.length||video.seekable.end(video.seekable.length-1)<start)){
+      // Only local preview servers without byte ranges need a full-file fallback.
+      // A browser may not have populated seekable yet when metadata arrives.
+      const localPreview=['localhost','127.0.0.1','[::1]'].includes(location.hostname);
+      if(localPreview&&!buffered&&(!video.seekable.length||video.seekable.end(video.seekable.length-1)<start)){
         buffering=true;status.textContent='正在定位片段…';bufferRequest=new AbortController();
         fetch(src,{signal:bufferRequest.signal}).then(response=>{if(!response.ok)throw new Error('Video unavailable');return response.blob();}).then(blob=>{
           if(attempt!==loadAttempt||revision!==mediaRevision||!dialog.open)return;

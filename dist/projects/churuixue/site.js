@@ -166,7 +166,16 @@ for (const dialog of [lightbox, filmDialog, photoDialog, backgroundDialog]) {
   dialog.addEventListener('close', () => {
     const otherDialogOpen = Boolean(document.querySelector('dialog[open]'));
     document.body.classList.toggle('dialog-open', otherDialogOpen);
-    if (dialog === filmDialog) { film.pause(); hdPlayer?.stopLoad(); }
+    if (dialog === filmDialog && !filmDialog.open) {
+      film.pause();
+      pendingSeek = null;
+      if (hdPlayer) hdPlayer.stopLoad();
+      else {
+        filmInitialized = false;
+        film.removeAttribute('src');
+        film.load();
+      }
+    }
     if (!otherDialogOpen) dialogFocus.get(dialog)?.focus({ preventScroll: true });
   });
   dialog.addEventListener('click', e => {

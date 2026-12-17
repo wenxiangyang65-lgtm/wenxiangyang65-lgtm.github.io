@@ -1,5 +1,6 @@
 {
   "schema": 1,
+  "catalogVersions": ["horse", "snow", "xujie"],
   "aliases": {
     "projects/xinxuan-campaign/media/horse.mp4": "projects/spring-horse/assets/film-final-1080.mp4",
     "projects/xinxuan-campaign/media/sword.mp4": "projects/mr-chen/assets/film.mp4",

@@ -25,8 +25,7 @@ async function exploreArtwork(entry, pages) {
 export async function compileContent(target='dist') {
   const projects=JSON.parse(await readFile('content/projects.json','utf8'));
   const explorePages = new Map();
-  const videoSources=JSON.parse(await readFile('content/video-sources.json','utf8')).aliases;
-  await writeFile(resolve(target,'shared-video-sources.js'), '/* Generated from content/video-sources.json. */\nwindow.PORTFOLIO_VIDEO_SOURCES='+JSON.stringify(Object.fromEntries(Object.entries(videoSources).map(([alias,source])=>[alias.split('/').pop().replace(/\.mp4$/,''),'/'+source])))+';\n');
+  const {aliases, catalogVersions=[]}=JSON.parse(await readFile('content/video-sources.json','utf8'));
   const result=await Promise.all(projects.map(async project=>{
     const p={...project};
     for(const field of ['cover','card','tab']) if(p[field]) {
@@ -52,6 +51,15 @@ export async function compileContent(target='dist') {
     }));
     return p;
   }));
+  // Share the catalog's cache key so the same film is reused across players.
+  const films=new Map(result.flatMap(p=>p.films||[]).map(f=>[f.src.split('?')[0],f.src]));
+  const sources=Object.fromEntries(Object.entries(aliases).map(([alias,source])=>{
+    const id=posix.basename(alias,'.mp4');
+    const versioned=catalogVersions.includes(id) ? films.get(source) : source;
+    if(!versioned)throw Error('共享影片未在目录中找到 '+source);
+    return [id,'/'+versioned];
+  }));
+  await writeFile(resolve(target,'shared-video-sources.js'), '/* Generated from content/video-sources.json. */\nwindow.PORTFOLIO_VIDEO_SOURCES='+JSON.stringify(sources)+';\n');
   await writeFile(resolve(target,'project-data.js'),`/* Generated from content/projects.json. Run npm run content after editing. */\nwindow.PORTFOLIO_PROJECTS=${JSON.stringify(result).replaceAll('<','\\u003c')};\n`);
   if(target!=='dist')for(const p of projects)if(p.description) {
     const page=resolve(target,p.entry),html=await readFile(page,'utf8');

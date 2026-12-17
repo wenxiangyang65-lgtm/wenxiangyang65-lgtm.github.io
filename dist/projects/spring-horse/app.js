@@ -40,14 +40,28 @@ $$('[data-image]').forEach(b=>b.addEventListener('click',()=>openImage(b.dataset
 [imageDialog,filmDialog].forEach(dialog=>{
  dialog.querySelector('.dialog-close').addEventListener('click',()=>dialog.close());
  dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();}});
- dialog.addEventListener('close',()=>{document.body.classList.remove('dialog-open');if(dialog===filmDialog)video.pause();syncStoryPlayback();syncFramePlayback();});
+ dialog.addEventListener('close',()=>{
+  if(dialog.open)return;
+  document.body.classList.remove('dialog-open');
+  if(dialog===filmDialog){
+   video.onloadedmetadata=null;
+   releaseFilm(video);
+  }
+  syncStoryPlayback();syncFramePlayback();
+ });
 });
+function releaseFilm(player){
+ if(!player.hasAttribute('src'))return;
+ player.pause();
+ player.removeAttribute('src');
+ player.load();
+}
 function openFilm(start=0){
- const source=video.querySelector('source');
- if(!source.getAttribute('src')){source.src=source.dataset.src;video.load();}
- const seek=()=>{video.currentTime=Math.min(start,Math.max(0,video.duration-.05));};
- if(video.readyState>=1)seek();else video.addEventListener('loadedmetadata',seek,{once:true});
- $('.video-error').hidden=true;document.body.classList.add('dialog-open');filmDialog.showModal();syncStoryPlayback();syncFramePlayback();video.play().catch(()=>{});
+ $('.video-error').hidden=true;document.body.classList.add('dialog-open');filmDialog.showModal();
+ syncStoryPlayback();syncFramePlayback();
+ video.onloadedmetadata=()=>{video.currentTime=Math.min(start,Math.max(0,video.duration-.05));};
+ video.src=filmSource;
+ video.play().catch(()=>{});
 }
 $$('[data-open-film]').forEach(b=>b.addEventListener('click',()=>openFilm()));
 video.addEventListener('error',()=>$('.video-error').hidden=false);
@@ -105,14 +119,28 @@ function tabKeys(list,select){
 }
 tabKeys($$('.act-tabs button'),b=>setStory(Number(b.dataset.act)));
 const frameVideo=$('#frame-video'),frameVideoError=$('#frame-video-error');
-const filmSource=video.querySelector('source').dataset.src;
+const filmSource=video.dataset.src;
 let frameVisible=false,framePendingTime=0;
 function seekFrameVideo(second){
  framePendingTime=second;
  if(frameVideo.readyState>=1){frameVideo.currentTime=Math.min(second,Math.max(0,frameVideo.duration-.05));framePendingTime=null;}
 }
+// The inline viewer and the full-screen dialog share one film. Keep one decoder active.
+let frameReleaseTimer;
+function releaseFrameVideo(){
+ if(!frameVideo.hasAttribute('src'))return;
+ if(framePendingTime===null)framePendingTime=frameVideo.currentTime;
+ if(frames[frameIndex])frameVideo.poster=frames[frameIndex].image;
+ releaseFilm(frameVideo);
+}
 function syncFramePlayback(){
- if(!frameVisible||document.hidden||filmDialog.open||imageDialog.open){frameVideo.pause();return;}
+ clearTimeout(frameReleaseTimer);
+ if(filmDialog.open){releaseFrameVideo();return;}
+ if(!frameVisible||document.hidden||imageDialog.open){
+  frameVideo.pause();
+  if(!frameVisible)frameReleaseTimer=setTimeout(releaseFrameVideo,1500);
+  return;
+ }
  if(!frameVideo.getAttribute('src')){frameVideo.src=filmSource;frameVideo.load();}
  frameVideo.muted=true;frameVideo.defaultMuted=true;
  if(!reduced.matches)frameVideo.play().catch(()=>{});
