@@ -6,7 +6,7 @@ import vm from 'node:vm';
 const source=await readFile(new URL('../dist/catalog-disc-flight.js',import.meta.url),'utf8');
 const projects=JSON.parse(await readFile(new URL('../content/projects.json',import.meta.url),'utf8'));
 function scene({reduced=false,width=1440,offscreen=false,decode=()=>Promise.resolve()}={}) {
- const callbacks=new Map(),documentEvents=new Map();let now=0,nextFrame=0,finished=0,intersection;
+ const callbacks=new Map(),documentEvents=new Map();let now=0,nextFrame=0,finished=0,completed=0,intersection;
  const textures=[],frames=[];
  class Element {
   get lastChild(){return this.children.at(-1);}
@@ -41,7 +41,8 @@ function scene({reduced=false,width=1440,offscreen=false,decode=()=>Promise.reso
   requestAnimationFrame(fn){const id=++nextFrame;callbacks.set(id,fn);return id;},cancelAnimationFrame(id){callbacks.delete(id);},
   IntersectionObserver:class{constructor(fn){intersection=fn;}observe(){}},ResizeObserver:class{observe(){}}};
  vm.runInNewContext(source,context);
- const flight=context.window.initializeCatalogDiscFlight({art,compose,reduced:preference,onFrame(ms){frames.push(ms);},onFinish(){finished++;}});
+ const flight=context.window.initializeCatalogDiscFlight({art,compose,reduced:preference,
+  onFrame(ms){frames.push(ms);},onFinish(){finished++;},onComplete(){completed++;}});
  // Feed the animation normal display frames. Long pauses are deliberately
  // capped by the player and cannot be used to seek to the next scene.
  function step(t){
@@ -53,7 +54,7 @@ function scene({reduced=false,width=1440,offscreen=false,decode=()=>Promise.reso
   }
  }
  return {art,compose,document,flight,frames,textures,step,layer:art.children[0],motion:context.window.CatalogDiscMotion,
-  get finished(){return finished;},hide(){document.hidden=true;documentEvents.get('visibilitychange')();},
+  get finished(){return finished;},get completed(){return completed;},hide(){document.hidden=true;documentEvents.get('visibilitychange')();},
   intersect(isIntersecting){intersection([{isIntersecting}]);}};
 }
 
@@ -112,11 +113,31 @@ test('a late decode cannot reopen the flight after leaving the cover',async()=>{
  const slowCover=new Promise(resolve=>{finishDecode=resolve;});
  const s=scene({decode:()=>slowCover});
  const start=s.flight.start();
+ assert.equal(s.flight.pending,true);
  s.intersect(false);
+ assert.equal(s.flight.pending,false);
  finishDecode();
  assert.equal(await start,false);
  assert.equal(s.layer.hidden,true);
  assert.equal(s.finished,0);
+});
+
+test('only a full playback can advance to the categories, once per run',async()=>{
+ const s=scene();
+ let now=0;
+ for (const action of ['skip','cancel']) {
+  assert.equal(await s.flight.start(),true);
+  now+=7100;
+  s.step(now);
+  s.flight[action]();
+  assert.equal(s.completed,0);
+ }
+ for (const count of [1,2]) {
+  assert.equal(await s.flight.start(),true);
+  now+=8000;
+  s.step(now);
+  assert.equal(s.completed,count);
+ }
 });
 
 test('glyph interlude uses only real integrated/AI covers and returns to the original lettering once',async()=>{

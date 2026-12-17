@@ -131,7 +131,7 @@ window.CatalogDiscMotion = (() => {
   return Object.freeze({duration,count,sample});
 })();
 
-window.initializeCatalogDiscFlight = function ({art,compose,reduced,onFinish,onFrame}) {
+window.initializeCatalogDiscFlight = function ({art,compose,reduced,onFinish,onFrame,onComplete}) {
   const projects=window.PORTFOLIO_PROJECTS||[];
   const integrated=[],film=[];
   for(const project of projects) for(const item of project.catalogItems||[]) {
@@ -247,7 +247,13 @@ window.initializeCatalogDiscFlight = function ({art,compose,reduced,onFinish,onF
     previousFrame=now;
     const ms=Math.max(0,now-began);
     paint(ms);
-    if(ms<totalMs) frame=requestAnimationFrame(tick);else complete();
+    if(ms<totalMs) {
+      frame=requestAnimationFrame(tick);
+    } else {
+      complete();
+      // Skipping and cancelling restore the lettering too, but must never advance the page.
+      onComplete?.();
+    }
   }
   function waitForCover(img) {
     if (img.decode) return img.decode();
@@ -305,5 +311,5 @@ window.initializeCatalogDiscFlight = function ({art,compose,reduced,onFinish,onF
   document.addEventListener('visibilitychange',()=>{if(document.hidden) cancel();});
   window.addEventListener('pagehide',cancel);
   reduced.addEventListener('change',()=>{if(reduced.matches) cancel();});label(false);
-  return {schedule,start,cancel,skip:complete,get active(){return active;}};
+  return {schedule,start,cancel,skip:complete,get active(){return active;},get pending(){return loading || !!timer;}};
 };

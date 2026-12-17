@@ -3,6 +3,7 @@ window.initializeCatalogGlyphs = function (reduced) {
   const catalog = document.querySelector('#catalog');
   const cover = catalog.querySelector('.catalog-letter-cover');
   const index = catalog.querySelector('#catalog-index');
+  const folders = index.querySelector('#catalog-folders');
   const typeset = catalog.querySelector('.catalog-typeset');
   const headingRows = [...typeset.querySelectorAll('h3, .catalog-selected-works span')];
   const rows = [...headingRows, ...typeset.querySelectorAll('.catalog-category-label')];
@@ -113,6 +114,7 @@ window.initializeCatalogGlyphs = function (reduced) {
   let progress = reduced.matches ? 1 : 0;
   let animation = 0;
   let queued = 0;
+  let drawnScroll;
   let started = false;
   let returning = false;
   let directoryScroll;
@@ -122,8 +124,11 @@ window.initializeCatalogGlyphs = function (reduced) {
   const lens = {x: 0, y: 0, amount: 0};
   let fragments = [];
   let lastFragment = {time: -Infinity, x: -Infinity, y: -Infinity};
-  const discFlight = window.initializeCatalogDiscFlight?.({art, compose, reduced,
-    onFrame: vinyl, onFinish() { hover.inside=false; lens.amount=0; fragments=[]; progress = 1; queueDraw(); }});
+  const discFlight = window.initializeCatalogDiscFlight?.({
+    art, compose, reduced, onFrame: vinyl,
+    onFinish() { hover.inside = false; lens.amount = 0; fragments = []; progress = 1; queueDraw(); },
+    onComplete() { scrollToIndex({automatic: true}); }
+  });
 
   // Assign every letter pixel a spot on the pressing. Keeping angular order
   // makes the transition fold like a spiral instead of dissolving to noise.
@@ -154,19 +159,6 @@ window.initializeCatalogGlyphs = function (reduced) {
         d.lag = .18*(1-r)+d.seed*.06;
       });
     }
-    // Reuse the same glyph bitmaps during the twist instead of rasterizing
-    // thousands of glyph/rotation combinations during playback.
-    sheet = document.createElement('canvas');
-    cell = Math.ceil(pitch * 2.4);
-    sheet.width = cell * characters.length;
-    sheet.height = cell;
-    const symbols=sheet.getContext('2d');
-    symbols.scale(2,2);
-    symbols.font=context.font;symbols.textAlign='center';symbols.textBaseline='middle';
-    symbols.fillStyle='#111';
-    offset=symbols.measureText('0').width*.5;
-    for(let i=0;i<characters.length;i++)symbols.fillText(characters[i],(i+.5)*cell/2,cell/4);
-    for(const d of dots)d.src=characters.indexOf(d.glyph)*cell;
     prepareFlight(pitch);
     // Cache the rotating type as one transparent layer for the hold.
     record=document.createElement('canvas');
@@ -190,6 +182,21 @@ window.initializeCatalogGlyphs = function (reduced) {
       c.fillStyle=i%10?'#151515':'#203eff';
       c.fillRect(-.002,1.039,.004,i%10?.009:.035);
     }
+  }
+
+  // The title, disc and descending particles share one sheet of pre-rendered glyphs.
+  function prepareSymbols(pitch) {
+    sheet = document.createElement('canvas');
+    cell = Math.ceil(pitch * 2.4);
+    sheet.width = cell * characters.length;
+    sheet.height = cell;
+    const symbols=sheet.getContext('2d');
+    symbols.scale(2,2);
+    symbols.font=context.font;symbols.textAlign='center';symbols.textBaseline='middle';
+    symbols.fillStyle='#111';
+    offset=symbols.measureText('0').width*.5;
+    for(let i=0;i<characters.length;i++)symbols.fillText(characters[i],(i+.5)*cell/2,cell/4);
+    for(const d of dots)d.src=characters.indexOf(d.glyph)*cell;
   }
 
   function spindle(scale,angle){
@@ -346,7 +353,7 @@ window.initializeCatalogGlyphs = function (reduced) {
   }
 
   function scatterCode(event) {
-    if (reduced.matches || pointer || returning || discFlight?.active || progress < .97) return;
+    if (reduced.matches || pointer || returning || directoryScroll || discFlight?.active || progress < .97) return;
     const rect = art.getBoundingClientRect();
     if (rect.bottom <= 0 || rect.top >= innerHeight) return;
     const x = event.clientX - rect.left, y = event.clientY - rect.top;
@@ -464,7 +471,10 @@ window.initializeCatalogGlyphs = function (reduced) {
     context.font = `600 ${pitch * .96}px ui-monospace, Menlo, monospace`;
     context.textBaseline = 'middle';
     context.fillStyle = '#111';
-    if (discFlight && !reduced.matches) press(pitch);
+    if (!reduced.matches) {
+      prepareSymbols(pitch);
+      if (discFlight) press(pitch);
+    }
     art.classList.add('has-glyphs');
     compose.hidden = reduced.matches;
     sampleDirectory(rect, pitch);
@@ -486,9 +496,6 @@ window.initializeCatalogGlyphs = function (reduced) {
     transferCanvas.height = Math.ceil(transferHeight * scale);
     transferCanvas.style.height = `${transferHeight}px`;
     transferContext.setTransform(scale, 0, 0, scale, 0, 0);
-    transferContext.fillStyle = '#111';
-    transferContext.textBaseline = 'middle';
-    transferContext.font = `600 ${Math.max(2.8, pitch * .8)}px ui-monospace, Menlo, monospace`;
 
     const points = [];
     const step = Math.max(2, Math.round(pitch * .62));
@@ -528,25 +535,36 @@ window.initializeCatalogGlyphs = function (reduced) {
         }
       }
     });
-    const sources = [...dots].sort((a, b) => a.seed - b.seed);
+    // Pair nearby columns, with enough overlap to keep the flow organic.
+    // Departure time is independent of the order of the destination rows.
+    const sources = [...dots].sort((a, b) => a.x - b.x + (a.seed - b.seed) * width * .21);
+    points.sort((a, b) => a.x - b.x);
     const count = Math.min(points.length, sources.length);
     flights = Array.from({length: count}, (_, i) => {
       const target = points[Math.floor(i * points.length / count)];
       const dot = sources[Math.floor(i * sources.length / count)];
-      const delay = target.row * .028 + dot.seed * .11;
+      const delay = target.row * .012 + dot.seed * .12;
+      const landing = .72 + target.row * .032 + dot.seed * .04;
       dot.departure = delay;
-      return {dot, target, delay};
+      return {dot, target, delay, rate: 1 / (landing - delay)};
     });
     transferPainted = false;
     lastTransfer = -1;
   }
 
-  function drawTransfer(transfer, settled) {
+  function drawTransfer(transfer, settled, carry) {
     if (!flights.length) return;
     if (transfer !== lastTransfer) {
+      // A row passing under a stationary cursor isn't a hover gesture.
+      // The directory restores pointer effects on the next mouse movement.
+      if (transfer > 0 && transfer < 1 && folders.dataset.markerInput !== 'scroll') {
+        folders.dataset.markerInput = 'scroll';
+      }
       rows.forEach((row, i) => {
-        const inkAmount = unit((transfer - .67 - rowOrder(i) * .029) / .145);
-        row.style.setProperty('--catalog-row-ink', inkAmount.toFixed(3));
+        const inkAmount = smooth((transfer - .66 - rowOrder(i) * .032) / .18).toFixed(3);
+        if (row.style.getPropertyValue('--catalog-row-ink') !== inkAmount) {
+          row.style.setProperty('--catalog-row-ink', inkAmount);
+        }
       });
       lastTransfer = transfer;
     }
@@ -557,57 +575,65 @@ window.initializeCatalogGlyphs = function (reduced) {
     }
     transferContext.clearRect(0, 0, transferWidth, transferHeight);
     transferPainted = true;
-    for (const {dot, target, delay} of flights) {
+    for (const {dot, target, delay, rate} of flights) {
       if (transfer <= delay) continue;
-      const age = unit((transfer - delay) / .63);
-      const fade = 1 - unit((transfer - .68 - target.row * .029) / .15);
+      const fade = 1 - smooth((transfer - .66 - target.row * .032) / .18);
       if (!fade) continue;
-      const eased = age * age * (3 - 2 * age);
-      const wave = Math.sin(age * Math.PI);
-      const sx = artOffsetX + dot.sx + (dot.x - dot.sx) * settled;
+      const eased = smooth((transfer - delay) * rate);
+      // Carry the title's current position into flight. Both the bend and
+      // its velocity vanish at each endpoint, including on reverse scroll.
+      const wave = 4 * eased * (1 - eased);
+      const sx = artOffsetX + dot.sx + (dot.x - dot.sx) * settled + offset;
       const sy = artOffsetY + dot.sy + (dot.y - dot.sy) * settled;
-      const x = sx + (target.x - sx) * eased + wave * (dot.seed - .5) * transferWidth * .32;
-      const y = sy + (target.y - sy) * eased + wave * dot.seed * 40;
-      transferContext.globalAlpha = fade * (.42 + age * .44);
-      transferContext.fillText(dot.glyph, x, y);
+      const x = sx + (target.x - sx) * eased + wave * (dot.seed - .5) * transferWidth * .15;
+      const y = sy + (target.y - sy) * eased + carry * (1 - eased) ** 2 + wave * dot.seed * 24;
+      const size = cell * (.5 - .075 * eased);
+      transferContext.globalAlpha = fade * (dot.seed < .06 ? .8 : 1) * (1 - .32 * wave);
+      transferContext.drawImage(sheet, dot.src, 0, cell, cell, x - size / 2, y - size / 2, size, size);
     }
     transferContext.globalAlpha = 1;
   }
 
   function draw() {
     queued = 0;
+    drawnScroll = scrollY;
     if (!width || !dots.length) return;
     const rect = cover.getBoundingClientRect();
     const settled = progress * (2 - progress);
-    const typesetLanding = typeset.getBoundingClientRect().top - rect.top - Math.min(86, innerHeight * .12);
-    const indexLanding = index.getBoundingClientRect().top - rect.top - 16;
-    const landing = Math.min(typesetLanding, indexLanding);
-    const transfer = reduced.matches ? 1 : unit((-rect.top - 12) / Math.max(100, landing - 12));
-    if (transfer > 0 && discFlight?.active) discFlight.cancel();
-    drawTransfer(transfer, settled);
+    const landing = index.getBoundingClientRect().top - rect.top - 16;
+    const distance = Math.max(0, -rect.top - 12);
+    const transfer = reduced.matches || -rect.top >= landing - 1 ? 1 : unit(distance / Math.max(100, landing - 12));
+    const carry = distance * .62;
+    if (transfer > 0 && (discFlight?.active || discFlight?.pending)) discFlight.cancel();
+    drawTransfer(transfer, settled, carry);
     if (rect.bottom <= 0 || rect.top > innerHeight || !rect.height) {
       lens.amount = 0;
       fragments = [];
       return;
     }
     if (discFlight?.active && transfer === 0) return;
-    const scrollExit = reduced.matches ? 0 : Math.max(0, Math.min(1, -rect.top / (rect.height * .68)));
+    const scrollExit = reduced.matches ? 0 : smooth(transfer / .62);
     const exit = Math.max(scrollExit, returnProgress);
     const follow = updateLens(exit);
     const radius = Math.max(42, Math.min(112, width * .117)) * .4;
     const radiusSquared = radius * radius;
     context.clearRect(0, 0, width, height);
+    if (exit === 1) {
+      fragments = [];
+      return;
+    }
     const now = performance.now();
     for (const dot of dots) {
       if (!reduced.matches && dot.detachedUntil > now) continue;
       if (!reduced.matches && dot.departure !== undefined && transfer > dot.departure) continue;
       // At rest the dots make a legible wordmark. On exit, the grid breaks into short streams.
-      const opacity = (dot.seed < .06 ? .8 : Math.max(0, (settled - dot.seed * .58) / .42)) * (1 - exit);
+      const waiting = dot.departure !== undefined && !reduced.matches && !returning;
+      const opacity = (dot.seed < .06 ? .8 : unit((settled - dot.seed * .58) / .42)) * (waiting ? 1 : 1 - exit);
       if (opacity < .04) continue;
       context.globalAlpha = Math.min(1, opacity);
-      const x = dot.sx + (dot.x - dot.sx) * settled + (dot.seed - .5) * width * exit * .28;
-      const scatterY = (dot.seed - .24) * scrollExit * .6 - (dot.seed + .22) * returnProgress * .46;
-      const y = dot.sy + (dot.y - dot.sy) * settled + height * scatterY;
+      const x = dot.sx + (dot.x - dot.sx) * settled + (waiting ? 0 : (dot.seed - .5) * width * exit * .22);
+      const scatterY = (dot.seed - .36) * scrollExit * .4 - (dot.seed + .22) * returnProgress * .46;
+      const y = dot.sy + (dot.y - dot.sy) * settled + (waiting ? carry : height * scatterY);
       const dx = x - lens.x;
       const dy = y - lens.y;
       const distanceSquared = dx * dx + dy * dy;
@@ -620,6 +646,8 @@ window.initializeCatalogGlyphs = function (reduced) {
         context.scale(magnification, magnification);
         context.fillText(dot.glyph, 0, 0);
         context.restore();
+      } else if (sheet && transfer > 0 && !reduced.matches) {
+        context.drawImage(sheet, dot.src, 0, cell, cell, x + offset - cell / 4, y - cell / 4, cell / 2, cell / 2);
       } else context.fillText(dot.glyph, x, y);
     }
     context.globalAlpha = 1;
@@ -628,7 +656,7 @@ window.initializeCatalogGlyphs = function (reduced) {
   }
 
   function updateLens(exit) {
-    const active = hover.inside && !discFlight?.active && !pointer && !reduced.matches && progress >= .97 && !returning && exit < .35;
+    const active = hover.inside && !directoryScroll && !discFlight?.active && !pointer && !reduced.matches && progress >= .97 && !returning && exit < .35;
     const target = active ? 1 : 0;
     let followsPointer = false;
     if (active) {
@@ -663,12 +691,13 @@ window.initializeCatalogGlyphs = function (reduced) {
       progress = from + (1 - from) * amount;
       queueDraw();
       if (amount < 1) animation = requestAnimationFrame(tick);
-      else if (playDiscs) discFlight?.schedule();
+      else if (playDiscs && !directoryScroll && cover.getBoundingClientRect().top >= -12) discFlight?.schedule();
     }
     animation = requestAnimationFrame(tick);
   }
 
   function disperse(duration) {
+    directoryScroll?.abort();
     discFlight?.cancel();
     const rect = art.getBoundingClientRect();
     if (!dots.length || rect.bottom <= 0 || rect.top >= innerHeight) return false;
@@ -686,6 +715,7 @@ window.initializeCatalogGlyphs = function (reduced) {
   }
 
   function reassemble() {
+    directoryScroll?.abort();
     discFlight?.cancel();
     cancelAnimationFrame(animation);
     returning = false;
@@ -708,42 +738,81 @@ window.initializeCatalogGlyphs = function (reduced) {
     }
     observer.disconnect();
   }, {threshold: .18}).observe(cover);
-  window.addEventListener('scroll', queueDraw, {passive: true});
-  cover.querySelector('.catalog-down').addEventListener('click', event => {
-    discFlight?.cancel();
-    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    directoryScroll?.abort();
-    const route = '#' + index.id;
-    if (location.hash === '#resume') location.hash = route;
-    else if (location.hash !== route) history.pushState(history.state, '', route);
+  window.addEventListener('scroll', () => {
+    if (scrollY !== drawnScroll) queueDraw();
+  }, {passive: true});
 
-    requestAnimationFrame(() => {
-      const from = scrollY;
-      const to = from + index.getBoundingClientRect().top - 16;
-      if (reduced.matches) {
-        window.scrollTo({top: to, behavior: 'instant'});
+  // Both paths drive the existing glyph transfer by moving the actual viewport.
+  // Manual input owns it immediately, even during the pause on the finished title.
+  function scrollToIndex({automatic = false} = {}) {
+    const route = '#' + index.id;
+    if (automatic) {
+      if (directoryScroll || reduced.matches || document.hidden || returning || pointer ||
+          (location.hash !== '#catalog' && location.hash !== route) ||
+          Math.abs(cover.getBoundingClientRect().top) > 2 || document.querySelector('dialog[open]')) return;
+    } else {
+      directoryScroll?.abort();
+      if (location.hash === '#resume') location.hash = route;
+      else if (location.hash !== route) history.pushState(history.state, '', route);
+    }
+
+    const hash = location.hash;
+    const input = new AbortController();
+    directoryScroll = input;
+    const stop = () => input.abort();
+    const options = {passive: true, capture: true, signal: input.signal};
+    for (const name of ['wheel', 'pointerdown', 'touchstart', 'keydown', 'pagehide', 'popstate']) {
+      window.addEventListener(name, stop, options);
+    }
+    document.addEventListener('visibilitychange', stop, options);
+    reduced.addEventListener('change', stop, options);
+
+    const from = scrollY;
+    const pause = automatic ? 320 : 0;
+    const duration = automatic ? 1560 : 650;
+    let frame, to, lastFrame;
+    let elapsed = 0;
+    let previous = from;
+    function step(now) {
+      if (location.hash !== hash || document.hidden ||
+          (automatic && (reduced.matches || Math.abs(scrollY - previous) > 1 || document.querySelector('dialog[open]')))) {
+        stop();
         return;
       }
-      const start = performance.now();
-      const input = new AbortController();
-      directoryScroll = input;
-      for (const name of ['wheel', 'touchstart', 'keydown']) {
-        window.addEventListener(name, () => input.abort(), {passive: true, signal: input.signal});
+      to ??= scrollY + index.getBoundingClientRect().top - 16;
+      // Keep a slow frame from skipping a section of the particle paths.
+      elapsed += Math.min(34, now - (lastFrame ?? now));
+      lastFrame = now;
+      const time = reduced.matches ? 1 : unit(elapsed / duration);
+      const eased = smooth(time);
+      const position = automatic ? eased + 1.5 * (time * (1 - time)) ** 2 * (1 - 2 * time) : eased;
+      previous = from + (to - from) * position;
+      window.scrollTo({top: previous, behavior: 'instant'});
+      // Paint the particles in the same frame as the scroll, even when
+      // the browser batches native scroll events.
+      if (scrollY !== drawnScroll) {
+        cancelAnimationFrame(queued);
+        draw();
       }
-      function step(now) {
-        if (input.signal.aborted || location.hash !== route) {
-          input.abort();
-          return;
-        }
-        const time = unit((now - start) / 650);
-        const eased = time * time * (3 - 2 * time);
-        window.scrollTo({top: from + (to - from) * eased, behavior: 'instant'});
-        if (time < 1) requestAnimationFrame(step);
-        else input.abort();
+      if (time < 1) frame = requestAnimationFrame(step);
+      else {
+        if (automatic && hash !== route) history.replaceState(history.state, '', route);
+        stop();
       }
-      requestAnimationFrame(step);
+    }
+    const timer = setTimeout(() => { frame = requestAnimationFrame(step); }, pause);
+    input.signal.addEventListener('abort', () => {
+      clearTimeout(timer);
+      cancelAnimationFrame(frame);
+      directoryScroll = undefined;
     });
+  }
+
+  cover.querySelector('.catalog-down').addEventListener('click', event => {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    discFlight?.cancel();
+    scrollToIndex();
   });
   art.addEventListener('pointermove', event => {
     if (event.pointerType !== 'mouse' || reduced.matches) return;
@@ -758,6 +827,7 @@ window.initializeCatalogGlyphs = function (reduced) {
     queueDraw();
   });
   compose.addEventListener('click', () => {
+    directoryScroll?.abort();
     if (discFlight?.active) discFlight.skip();
     else if (progress >= 1) discFlight?.start();
     else finish();
