@@ -1,14 +1,15 @@
 const A='assets/';
 const acts=[
- {name:'乱象与独行',start:0,clip:'film.mp4?v=20261010-all-film-hd',previewStart:0,previewDuration:23,color:'#9eafbd',intro:'风沙、巨狮与绝壁逐层加压。以人物与环境的尺度对比，建立逆境守道的侠客身份。',main:[81,'黄沙至风雪',0,'从黄沙独行、逆风披袍，到冰川巨狮与绝壁攀登，完整展现第一幕的环境变化。'],frames:[[83,'逆风披袍',5,'斗笠与黑袍成为贯穿全片的人物锚点。'],[84,'巨狮压境',11.7,'巨物构图与冰川冷调，让一人的坚持有了可被感知的重量。'],[93,'风雪凝神',14,'克制的人物神态，回应逆风守道。'],[85,'绝壁攀登',17,'以垂直落差表现坚持所付出的代价。']]},
- {name:'淬炼与铸心',clip:'film.mp4?v=20261010-all-film-hd',previewStart:34.4,previewDuration:2.8,start:23,color:'#d66a3c',intro:'从熔炼、浇铸到锤击、淬火，让长期坚持成为有温度、有重量的物理过程。',main:[59,'入水淬火',35.3,'冰火相激，黑壳剥落，透出内里的金色。以材质变化讲述去伪存真。'],frames:[[61,'熔铁入模',26.4,'用流动的铁水完成神兵的重塑。'],[62,'赤诚熔炼',24.7,'原石经火淬炼，初心成为叙事中的唯一热源。'],[63,'锤击成刃',33.2,'锻造动作与放射火花，为坚持赋予冲击力。'],[41,'亲手铸剑',32,'匠人的动作，让抽象信念成为切实的劳动。']]},
- {name:'立则与聚心',clip:'film.mp4?v=20261010-all-film-hd',previewStart:48.2,previewDuration:4.8,start:38,color:'#c1a06e',intro:'以“择、质、价”立则，完成价值聚心。人物、熔火图腾与剑身铭文共同完成从个体到集体的升华。',main:[73,'人剑立于图腾',50.9,'主角位于图腾中心，岩浆沿阵纹蔓延，镜头拉升为众心聚力。'],frames:[[78,'剑冢立阵',39.8,'石狮环伺、万剑列阵，建立庄重的仪式空间。'],[79,'人物走入',41,'人物进入阵心，叙事由行走转向激活。'],[65,'人物定势',42.8,'高潮前保留一个静场，积蓄情绪。'],[66,'择 · 选择',45.3,'择，以选择立则。'],[67,'质 · 品质',45.8,'质，以品质为内核。'],[68,'价 · 价值',46.3,'价，以价值完成聚心。']]},
- {name:'万剑与亮剑',clip:'film.mp4?v=20261010-all-film-hd',previewStart:68,previewDuration:3.4,start:55.5,color:'#e8c58e',intro:'擎天巨剑破土，万剑响应。从一人持剑到众心成锋，最终以人狮合一的画面收束品牌宣言。',main:[72,'万剑归宗',68.8,'巨剑为中心、万剑形成风暴，把个体的坚持升华为集体的力量。'],frames:[[74,'激活神剑',53.3,'545818 与青铜回纹一同铸入剑身。'],[75,'巨剑破土',58,'尺度瞬间放大，叙事进入史诗高潮。'],[69,'人物登顶',66.3,'以仰视构图与纵向落差强化人物气势。'],[76,'万剑响应',62.3,'飞剑由四方汇聚，形成众心的视觉隐喻。'],[77,'亮剑终章',75.8,'半脸半狮，完成人物、品牌与信息的共同收束。']]}
+ {name:'乱象与独行',start:0,previewStart:0,previewDuration:23,color:'#9eafbd',intro:'风沙、巨狮与绝壁逐层加压。以人物与环境的尺度对比，建立逆境守道的侠客身份。',main:[81,'黄沙至风雪',0,'从黄沙独行、逆风披袍，到冰川巨狮与绝壁攀登，完整展现第一幕的环境变化。'],frames:[[83,'逆风披袍',5,'斗笠与黑袍成为贯穿全片的人物锚点。'],[84,'巨狮压境',11.7,'巨物构图与冰川冷调，让一人的坚持有了可被感知的重量。'],[93,'风雪凝神',14,'克制的人物神态，回应逆风守道。'],[85,'绝壁攀登',17,'以垂直落差表现坚持所付出的代价。']]},
+ {name:'淬炼与铸心',previewStart:34.4,previewDuration:2.8,start:23,color:'#d66a3c',intro:'从熔炼、浇铸到锤击、淬火，让长期坚持成为有温度、有重量的物理过程。',main:[59,'入水淬火',35.3,'冰火相激，黑壳剥落，透出内里的金色。以材质变化讲述去伪存真。'],frames:[[61,'熔铁入模',26.4,'用流动的铁水完成神兵的重塑。'],[62,'赤诚熔炼',24.7,'原石经火淬炼，初心成为叙事中的唯一热源。'],[63,'锤击成刃',33.2,'锻造动作与放射火花，为坚持赋予冲击力。'],[41,'亲手铸剑',32,'匠人的动作，让抽象信念成为切实的劳动。']]},
+ {name:'立则与聚心',previewStart:48.2,previewDuration:4.8,start:38,color:'#c1a06e',intro:'以“择、质、价”立则，完成价值聚心。人物、熔火图腾与剑身铭文共同完成从个体到集体的升华。',main:[73,'人剑立于图腾',50.9,'主角位于图腾中心，岩浆沿阵纹蔓延，镜头拉升为众心聚力。'],frames:[[78,'剑冢立阵',39.8,'石狮环伺、万剑列阵，建立庄重的仪式空间。'],[79,'人物走入',41,'人物进入阵心，叙事由行走转向激活。'],[65,'人物定势',42.8,'高潮前保留一个静场，积蓄情绪。'],[66,'择 · 选择',45.3,'择，以选择立则。'],[67,'质 · 品质',45.8,'质，以品质为内核。'],[68,'价 · 价值',46.3,'价，以价值完成聚心。']]},
+ {name:'万剑与亮剑',previewStart:68,previewDuration:3.4,start:55.5,color:'#e8c58e',intro:'擎天巨剑破土，万剑响应。从一人持剑到众心成锋，最终以人狮合一的画面收束品牌宣言。',main:[72,'万剑归宗',68.8,'巨剑为中心、万剑形成风暴，把个体的坚持升华为集体的力量。'],frames:[[74,'激活神剑',53.3,'545818 与青铜回纹一同铸入剑身。'],[75,'巨剑破土',58,'尺度瞬间放大，叙事进入史诗高潮。'],[69,'人物登顶',66.3,'以仰视构图与纵向落差强化人物气势。'],[76,'万剑响应',62.3,'飞剑由四方汇聚，形成众心的视觉隐喻。'],[77,'亮剑终章',75.8,'半脸半狮，完成人物、品牌与信息的共同收束。']]}
 ];
 let actIndex=0, galleryItems=[], galleryIndex=0, motionEnabled=!matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $=s=>document.querySelector(s);const $$=s=>[...document.querySelectorAll(s)];
+const fullFilm=$('#full-film');
 const time=t=>`${String(Math.floor(t/60)).padStart(2,'0')}:${(t%60).toFixed(1).padStart(4,'0')}`;
-function frameMarkup(f,idx,featured=false,act=0){return `<button class="frame-card" data-gallery="${idx}" data-gallery-act="${act}" aria-label="查看高清：${f[1]}"><div class="frame-media"><img src="${A}p${f[0]}.webp" srcset="${A}p${f[0]}.webp 1x, ${A}p${f[0]}-hd.webp 2x" alt="${f[1]}" loading="lazy" width="900" height="1600">${featured?`<video class="act-loop" data-start="${acts[act].previewStart||0}" data-end="${(acts[act].previewStart||0)+(acts[act].previewDuration||6)}" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="${A}${acts[act].clip||`act-${act+1}.mp4`}"></video>`:''}<span class="frame-overlay">查看高清画面 ＋</span></div><div class="frame-meta"><span>${time(f[2])}</span><span>${f[1]}</span></div></button>`}
+function frameMarkup(f,idx,featured=false,act=0){return `<button class="frame-card" data-gallery="${idx}" data-gallery-act="${act}" aria-label="查看高清：${f[1]}"><div class="frame-media"><img src="${A}p${f[0]}.webp" srcset="${A}p${f[0]}.webp 1x, ${A}p${f[0]}-hd.webp 2x" alt="${f[1]}" loading="lazy" width="900" height="1600">${featured?`<video class="act-loop" data-start="${acts[act].previewStart||0}" data-end="${(acts[act].previewStart||0)+(acts[act].previewDuration||6)}" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="${fullFilm.dataset.src}"></video>`:''}<span class="frame-overlay">查看高清画面 ＋</span></div><div class="frame-meta"><span>${time(f[2])}</span><span>${f[1]}</span></div></button>`}
 function setActiveAct(i){
  actIndex=i;$('.story').style.setProperty('--accent',acts[i].color);
  $$('[data-act]').forEach((button,index)=>{if(index===i)button.setAttribute('aria-current','step');else button.removeAttribute('aria-current');});
@@ -59,8 +60,26 @@ window.addEventListener('resize',queueStoryChapter);
 window.addEventListener('pageshow',queueStoryChapter);
 function showGallery(items,index){pauseActVideos();pauseConceptVideos();pauseColorVideo();galleryItems=items;galleryIndex=index;updateGallery();$('#gallery-dialog').showModal();document.body.classList.add('dialog-open');}
 function updateGallery(){const f=galleryItems[galleryIndex];$('#gallery-image').src=`${A}p${f[0]}-hd.webp`;$('#gallery-image').alt=f[1];$('#gallery-title').textContent=f[1];$('#gallery-caption').textContent=f[3]||'';$('#gallery-index').textContent=`${String(galleryIndex+1).padStart(2,'0')} / ${String(galleryItems.length).padStart(2,'0')}${f[2]!=null?' · '+time(f[2]):''}`;$('#gallery-play').hidden=f[2]==null;$('.gallery-image-wrap').classList.remove('zoomed');$('#gallery-zoom').setAttribute('aria-pressed','false');$('#gallery-zoom').textContent='放大细节';}
-function openFilm(t=0){pauseActVideos();pauseConceptVideos();pauseColorVideo();const gallery=$('#gallery-dialog');if(gallery.open)gallery.close();const d=$('#film-dialog');if(!d.open)d.showModal();document.body.classList.add('dialog-open');const v=$('#full-film'),source=v.querySelector('source');if(!source.getAttribute('src'))source.src=source.dataset.src;const seek=()=>{v.currentTime=t;v.play().catch(()=>{});};if(v.readyState>=1)seek();else{v.addEventListener('loadedmetadata',seek,{once:true});v.load();}}
-function closeDialog(d){d.close();if(d.id==='film-dialog')$('#full-film').pause();document.body.classList.remove('dialog-open');}
+function openFilm(t=0){
+ pauseActVideos();pauseConceptVideos();pauseColorVideo();
+ const gallery=$('#gallery-dialog');if(gallery.open)gallery.close();
+ const dialog=$('#film-dialog');if(!dialog.open)dialog.showModal();
+ document.body.classList.add('dialog-open');
+ if(!fullFilm.hasAttribute('src'))fullFilm.src=fullFilm.dataset.src;
+ const seek=()=>{fullFilm.currentTime=t;};
+ if(fullFilm.readyState>=1)seek();else fullFilm.onloadedmetadata=seek;
+ fullFilm.play().catch(()=>{});
+}
+function closeDialog(d){
+ d.close();
+ if(d.id==='film-dialog'){
+  fullFilm.onloadedmetadata=null;
+  fullFilm.pause();
+  fullFilm.removeAttribute('src');
+  fullFilm.load();
+ }
+ document.body.classList.remove('dialog-open');
+}
 document.addEventListener('click',e=>{const b=e.target.closest('button,a');if(!b)return;if(b.dataset.act!==undefined)jumpToAct(+b.dataset.act);if(b.dataset.gallery!==undefined){const act=acts[Number(b.dataset.galleryAct)];showGallery([act.main,...act.frames],+b.dataset.gallery);}if(b.dataset.film!==undefined)openFilm(+b.dataset.film);if(b.dataset.seek!==undefined)openFilm(+b.dataset.seek);if(b.classList.contains('close-dialog'))closeDialog(b.closest('dialog'));if(b.classList.contains('motion-switch')){motionEnabled=!motionEnabled;b.setAttribute('aria-pressed',motionEnabled);observeStage();}});
 $$('dialog').forEach(d=>{d.addEventListener('cancel',e=>{e.preventDefault();closeDialog(d)});d.addEventListener('click',e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeDialog(d);}})});
 $('#gallery-prev').onclick=()=>{galleryIndex=(galleryIndex-1+galleryItems.length)%galleryItems.length;updateGallery()};$('#gallery-next').onclick=()=>{galleryIndex=(galleryIndex+1)%galleryItems.length;updateGallery()};$('#gallery-play').onclick=()=>openFilm(galleryItems[galleryIndex][2]);$('#gallery-zoom').onclick=()=>{const z=$('.gallery-image-wrap').classList.toggle('zoomed');$('#gallery-zoom').setAttribute('aria-pressed',z);$('#gallery-zoom').textContent=z?'适应窗口':'放大细节'};
@@ -128,7 +147,7 @@ function seekColorVideo(){if(colorVideo.readyState>=1){colorVideo.classList.remo
 function syncColorVideo(){
  $('#color-motion-toggle').textContent=colorMotion?'暂停动态':'播放动态';$('#color-motion-toggle').setAttribute('aria-pressed',String(colorMotion));
  if(!colorVisible||!colorMotion||document.hidden||document.querySelector('dialog[open]')){pauseColorVideo();return;}
- if(!colorVideo.getAttribute('src')){colorVideo.src=$('#full-film source').dataset.src;colorVideo.load();}
+ if(!colorVideo.getAttribute('src')){colorVideo.src=fullFilm.dataset.src;colorVideo.load();}
  colorVideo.muted=true;colorVideo.play().catch(()=>{});
 }
 function setColor(i){
