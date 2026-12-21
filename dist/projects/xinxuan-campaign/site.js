@@ -241,7 +241,11 @@ const storyMotionPreference=matchMedia('(prefers-reduced-motion: reduce)');
 let storyMotion=!storyMotionPreference.matches, storyVisible=false;
 let storyFrameRequestedAt=0;
 const shotNumber=index=>String(index+1).padStart(2,'0');
-const storyClip=(key,thumbnail=false)=>'./media/story-clips/'+(thumbnail?'thumbnails/':'')+key+'.mp4?v=20261202-hd';
+const storyClipVersions={horse:'550d94b2aea5', sword:'65fd09853611', xujie:'d082a65fd86c', snow:'da1bff678fb0'};
+function storyClip(key,thumbnail=false){
+  const version=storyClipVersions[key.split('-')[0]]||'20261202-hd';
+  return './media/story-clips/'+(thumbnail?'thumbnails/':'')+key+'.mp4?v='+version;
+}
 function syncStoryMotion(){
   const play=storyMotion&&storyVisible&&!document.hidden&&!$('viewer').open;
   storyMotionToggle.textContent=storyMotion?'暂停动态':'播放动态';

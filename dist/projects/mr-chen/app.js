@@ -113,7 +113,7 @@ function syncConceptVideos(){
  $('#concept-motion-toggle').setAttribute('aria-pressed',String(conceptMotion));
  conceptVideos.forEach(v=>{
   if(!conceptMotion||document.hidden||document.querySelector('dialog[open]')||!conceptVisible.has(v)){v.pause();return;}
-  if(!v.getAttribute('src')){v.src=v.dataset.src;v.load();}
+  if(!v.getAttribute('src')){v.src=v.dataset.src+'?v=87739b36fce6';v.load();}
   v.muted=true;v.defaultMuted=true;v.play().catch(()=>{});
  });
 }
