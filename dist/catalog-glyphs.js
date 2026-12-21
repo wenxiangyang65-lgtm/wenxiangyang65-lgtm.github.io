@@ -124,10 +124,19 @@ window.initializeCatalogGlyphs = function (reduced) {
   const lens = {x: 0, y: 0, amount: 0};
   let fragments = [];
   let lastFragment = {time: -Infinity, x: -Infinity, y: -Infinity};
+  const coverSlack = 12;
+  const atCover = () => Math.abs(cover.getBoundingClientRect().top) <= coverSlack;
+  function clearHover() {
+    hover.inside = false;
+    lens.amount = 0;
+    if (!fragments.length) return;
+    for (const dot of dots) dot.detachedUntil = 0;
+    fragments = [];
+  }
   const discFlight = window.initializeCatalogDiscFlight?.({
     art, compose, reduced, onFrame: vinyl,
-    onFinish() { hover.inside = false; lens.amount = 0; fragments = []; progress = 1; queueDraw(); },
-    onComplete() { scrollToIndex({automatic: true}); }
+    onFinish() { clearHover(); progress = 1; queueDraw(); },
+    onComplete() { scrollDirectory({automatic: true}); }
   });
 
   // Assign every letter pixel a spot on the pressing. Keeping angular order
@@ -353,7 +362,7 @@ window.initializeCatalogGlyphs = function (reduced) {
   }
 
   function scatterCode(event) {
-    if (reduced.matches || pointer || returning || directoryScroll || discFlight?.active || progress < .97) return;
+    if (pointer || progress < .97) return;
     const rect = art.getBoundingClientRect();
     if (rect.bottom <= 0 || rect.top >= innerHeight) return;
     const x = event.clientX - rect.left, y = event.clientY - rect.top;
@@ -601,14 +610,15 @@ window.initializeCatalogGlyphs = function (reduced) {
     const rect = cover.getBoundingClientRect();
     const settled = progress * (2 - progress);
     const landing = index.getBoundingClientRect().top - rect.top - 16;
-    const distance = Math.max(0, -rect.top - 12);
-    const transfer = reduced.matches || -rect.top >= landing - 1 ? 1 : unit(distance / Math.max(100, landing - 12));
+    const distance = Math.max(0, -rect.top - coverSlack);
+    const transfer = reduced.matches || -rect.top >= landing - 1 ? 1 : unit(distance / Math.max(100, landing - coverSlack));
     const carry = distance * .62;
+    // Hover is local to the settled title. The moving dots belong to the transfer canvas.
+    if (transfer > 0 || returning) clearHover();
     if (transfer > 0 && (discFlight?.active || discFlight?.pending)) discFlight.cancel();
     drawTransfer(transfer, settled, carry);
     if (rect.bottom <= 0 || rect.top > innerHeight || !rect.height) {
-      lens.amount = 0;
-      fragments = [];
+      clearHover();
       return;
     }
     if (discFlight?.active && transfer === 0) return;
@@ -639,11 +649,11 @@ window.initializeCatalogGlyphs = function (reduced) {
       const distanceSquared = dx * dx + dy * dy;
       if (lens.amount > .015 && distanceSquared < radiusSquared) {
         const falloff = 1 - distanceSquared / radiusSquared;
-        const strength = lens.amount * falloff * falloff;
-        const magnification = 1 + 1.45 * strength;
+        // Grow the spacing and the glyphs together so small screens keep distinct strokes.
+        const spread = .26 * lens.amount * falloff * falloff;
         context.save();
-        context.translate(x + dx * strength * .66, y + dy * strength * .66);
-        context.scale(magnification, magnification);
+        context.translate(x + dx * spread, y + dy * spread);
+        context.scale(1 + spread, 1 + spread);
         context.fillText(dot.glyph, 0, 0);
         context.restore();
       } else if (sheet && transfer > 0 && !reduced.matches) {
@@ -691,7 +701,7 @@ window.initializeCatalogGlyphs = function (reduced) {
       progress = from + (1 - from) * amount;
       queueDraw();
       if (amount < 1) animation = requestAnimationFrame(tick);
-      else if (playDiscs && !directoryScroll && cover.getBoundingClientRect().top >= -12) discFlight?.schedule();
+      else if (playDiscs && !directoryScroll && atCover()) discFlight?.schedule();
     }
     animation = requestAnimationFrame(tick);
   }
@@ -742,18 +752,20 @@ window.initializeCatalogGlyphs = function (reduced) {
     if (scrollY !== drawnScroll) queueDraw();
   }, {passive: true});
 
-  // Both paths drive the existing glyph transfer by moving the actual viewport.
+  // Replay reverses the same transfer before the disc player takes over.
   // Manual input owns it immediately, even during the pause on the finished title.
-  function scrollToIndex({automatic = false} = {}) {
-    const route = '#' + index.id;
+  function scrollDirectory({automatic = false, replay = false} = {}) {
+    const route = '#' + (replay ? catalog : index).id;
     if (automatic) {
       if (directoryScroll || reduced.matches || document.hidden || returning || pointer ||
           (location.hash !== '#catalog' && location.hash !== route) ||
-          Math.abs(cover.getBoundingClientRect().top) > 2 || document.querySelector('dialog[open]')) return;
+          !atCover() || document.querySelector('dialog[open]')) return;
     } else {
       directoryScroll?.abort();
-      if (location.hash === '#resume') location.hash = route;
-      else if (location.hash !== route) history.pushState(history.state, '', route);
+      if (!replay) {
+        if (location.hash === '#resume') location.hash = route;
+        else if (location.hash !== route) history.pushState(history.state, '', route);
+      }
     }
 
     const hash = location.hash;
@@ -769,17 +781,19 @@ window.initializeCatalogGlyphs = function (reduced) {
 
     const from = scrollY;
     const pause = automatic ? 320 : 0;
-    const duration = automatic ? 1560 : 650;
+    const duration = replay
+      ? Math.min(420, 160 + Math.abs(cover.getBoundingClientRect().top) * .5)
+      : automatic ? 1560 : 650;
     let frame, to, lastFrame;
     let elapsed = 0;
     let previous = from;
     function step(now) {
-      if (location.hash !== hash || document.hidden ||
-          (automatic && (reduced.matches || Math.abs(scrollY - previous) > 1 || document.querySelector('dialog[open]')))) {
+      if (location.hash !== hash || document.hidden || Math.abs(scrollY - previous) > 1 ||
+          (automatic && (reduced.matches || document.querySelector('dialog[open]')))) {
         stop();
         return;
       }
-      to ??= scrollY + index.getBoundingClientRect().top - 16;
+      to ??= scrollY + (replay ? cover.getBoundingClientRect().top : index.getBoundingClientRect().top - 16);
       // Keep a slow frame from skipping a section of the particle paths.
       elapsed += Math.min(34, now - (lastFrame ?? now));
       lastFrame = now;
@@ -796,8 +810,9 @@ window.initializeCatalogGlyphs = function (reduced) {
       }
       if (time < 1) frame = requestAnimationFrame(step);
       else {
-        if (automatic && hash !== route) history.replaceState(history.state, '', route);
+        if ((automatic || replay) && hash !== route) history.replaceState(history.state, '', route);
         stop();
+        if (replay && atCover()) discFlight?.start();
       }
     }
     const timer = setTimeout(() => { frame = requestAnimationFrame(step); }, pause);
@@ -812,10 +827,11 @@ window.initializeCatalogGlyphs = function (reduced) {
     if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
     discFlight?.cancel();
-    scrollToIndex();
+    scrollDirectory();
   });
   art.addEventListener('pointermove', event => {
-    if (event.pointerType !== 'mouse' || reduced.matches) return;
+    if (event.pointerType !== 'mouse' || reduced.matches || directoryScroll || lastTransfer > 0 ||
+        discFlight?.active || returning) return;
     hover.inside = true;
     hover.clientX = event.clientX;
     hover.clientY = event.clientY;
@@ -828,7 +844,9 @@ window.initializeCatalogGlyphs = function (reduced) {
   });
   compose.addEventListener('click', () => {
     directoryScroll?.abort();
+    clearHover();
     if (discFlight?.active) discFlight.skip();
+    else if (!atCover() || lastTransfer > 0) scrollDirectory({replay: true});
     else if (progress >= 1) discFlight?.start();
     else finish();
   });
