@@ -693,43 +693,6 @@
     ]
   },
   {
-    "n": 9,
-    "slug": "churuixue",
-    "title": "初瑞雪 · 逆境中开花",
-    "label": "初瑞雪·逆境中开花",
-    "year": 2026,
-    "description": "以八段人生与52帧影像，展开人物故事与镜头创意。初瑞雪《逆境中开花》AI人物传记作品集。",
-    "entry": "projects/churuixue/index.html",
-    "template": "sleeve",
-    "cover": "assets/disc-churuixue.webp",
-    "category": "品牌影像",
-    "films": [
-      {
-        "label": "完整影片",
-        "src": "projects/churuixue/assets/full-film-hd.mp4",
-        "poster": "projects/churuixue/assets/cover-redesign.webp"
-      }
-    ],
-    "catalogItems": [
-      {
-        "id": "churuixue",
-        "title": "初瑞雪 · 逆境中开花",
-        "group": "film",
-        "summary": "用八段人生与第一人称视角，讲述成长与承担。",
-        "tags": [
-          "人物传记",
-          "影像叙事",
-          "AIGC"
-        ],
-        "year": "2026",
-        "image": "assets/disc-churuixue.webp",
-        "entry": "projects/churuixue/index.html",
-        "featured": false,
-        "filmFirst": true
-      }
-    ]
-  },
-  {
     "n": 10,
     "slug": "xinxuan-redesign",
     "title": "辛选年货为你而来",
@@ -761,6 +724,43 @@
         "year": "2026",
         "image": "assets/disc-xinxuan-redesign.webp",
         "entry": "projects/xinxuan-redesign/index.html",
+        "featured": false,
+        "filmFirst": true
+      }
+    ]
+  },
+  {
+    "n": 9,
+    "slug": "churuixue",
+    "title": "初瑞雪 · 逆境中开花",
+    "label": "初瑞雪·逆境中开花",
+    "year": 2026,
+    "description": "以八段人生与52帧影像，展开人物故事与镜头创意。初瑞雪《逆境中开花》AI人物传记作品集。",
+    "entry": "projects/churuixue/index.html",
+    "template": "sleeve",
+    "cover": "assets/disc-churuixue.webp",
+    "category": "品牌影像",
+    "films": [
+      {
+        "label": "完整影片",
+        "src": "projects/churuixue/assets/full-film-hd.mp4",
+        "poster": "projects/churuixue/assets/cover-redesign.webp"
+      }
+    ],
+    "catalogItems": [
+      {
+        "id": "churuixue",
+        "title": "初瑞雪 · 逆境中开花",
+        "group": "film",
+        "summary": "用八段人生与第一人称视角，讲述成长与承担。",
+        "tags": [
+          "人物传记",
+          "影像叙事",
+          "AIGC"
+        ],
+        "year": "2026",
+        "image": "assets/disc-churuixue.webp",
+        "entry": "projects/churuixue/index.html",
         "featured": false,
         "filmFirst": true
       }
@@ -841,6 +841,35 @@
     ]
   },
   {
+    "n": 28,
+    "slug": "xinxuan-campaign",
+    "title": "辛选｜直播电商创意营销视觉",
+    "label": "辛选｜直播电商创意营销视觉",
+    "year": 2026,
+    "description": "收录辛选直播电商的活动视觉、AI 影像、视频包装和设计工作流。",
+    "entry": "projects/xinxuan-campaign/index.html",
+    "template": "sleeve",
+    "cover": "assets/disc-xinxuan-campaign-poster-wall.webp",
+    "category": "整合营销",
+    "catalogItems": [
+      {
+        "id": "xinxuan-campaign",
+        "title": "辛选｜直播电商创意营销视觉",
+        "group": "integrated",
+        "summary": "收录辛选直播电商的活动视觉、AI 影像、视频包装和设计工作流。",
+        "tags": [
+          "活动视觉",
+          "AI 影像",
+          "视频包装"
+        ],
+        "year": "2026",
+        "image": "assets/disc-xinxuan-campaign-poster-wall.webp",
+        "entry": "projects/xinxuan-campaign/index.html",
+        "featured": false
+      }
+    ]
+  },
+  {
     "n": 13,
     "slug": "xujie",
     "title": "徐杰拜师整合营销",
@@ -880,35 +909,6 @@
         "entry": "projects/xujie/index.html",
         "featured": true,
         "filmFirst": true
-      }
-    ]
-  },
-  {
-    "n": 28,
-    "slug": "xinxuan-campaign",
-    "title": "辛选｜直播电商创意营销视觉",
-    "label": "辛选｜直播电商创意营销视觉",
-    "year": 2026,
-    "description": "收录辛选直播电商的活动视觉、AI 影像、视频包装和设计工作流。",
-    "entry": "projects/xinxuan-campaign/index.html",
-    "template": "sleeve",
-    "cover": "assets/disc-xinxuan-campaign-poster-wall.webp",
-    "category": "整合营销",
-    "catalogItems": [
-      {
-        "id": "xinxuan-campaign",
-        "title": "辛选｜直播电商创意营销视觉",
-        "group": "integrated",
-        "summary": "收录辛选直播电商的活动视觉、AI 影像、视频包装和设计工作流。",
-        "tags": [
-          "活动视觉",
-          "AI 影像",
-          "视频包装"
-        ],
-        "year": "2026",
-        "image": "assets/disc-xinxuan-campaign-poster-wall.webp",
-        "entry": "projects/xinxuan-campaign/index.html",
-        "featured": false
       }
     ]
   },
