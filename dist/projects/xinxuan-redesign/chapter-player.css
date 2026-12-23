@@ -1,0 +1,6 @@
+/* Chapter playback lives next to the timecode, clear of the original artwork. */
+.act-time{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.act-play{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border:1px solid rgba(234,225,209,.4);border-radius:24px;background:transparent;color:var(--white);font:400 calc(14px * var(--project-type-scale))/1.4 MiSans,sans-serif;cursor:pointer}
+.act-play::before{content:"";border-block:4px solid transparent;border-left:6px solid currentColor}
+.act-play:is(:hover,:focus-visible){border-color:var(--red)}
+@media (pointer:coarse){.act-play{min-height:36px}}

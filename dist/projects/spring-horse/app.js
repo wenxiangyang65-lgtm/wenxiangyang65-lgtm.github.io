@@ -108,7 +108,7 @@ function setStory(index){
  storyVideo.poster=a.image;storyVideo.setAttribute('aria-label',a.image_alt||a.title);
  if(storyVideo.dataset.clip!==a.clip){storyVideo.removeAttribute('src');storyVideo.load();storyPaused=reduced.matches;}
  storyVideo.dataset.clip=a.clip;storyVideoStatus.hidden=true;
- $('#story-clip-range').textContent=`高清片段 · ${a.clip_time} · 1080p`;
+ $('#story-clip-range').textContent=`高清片段 · ${a.clip_time} · 1440p`;
  syncStoryPlayback();
  $('#story-number').textContent=`${String(index+1).padStart(2,'0')} / ${a.title}`;$('#story-french').textContent=a.subtitle;
  $('#story-animal').src=`assets/animal-${a.actor}.webp?revision=20261022-animal-match`;$('#story-animal').alt=actors[a.actor];$('#story-speaker').textContent=a.speaker||`${actors[a.actor]}的旁白`;$('#story-voice').textContent=a.voice;
