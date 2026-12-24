@@ -19,7 +19,8 @@ async function exploreArtwork(entry, pages) {
     if (!artwork.has(src)) artwork.set(src, {...attributes, src});
   }
   if (!artwork.size) throw Error(`个人设计探索缺少作品图片: ${entry}`);
-  return [...artwork.values()];
+  const credit = article.match(/<span class="credit-copy">([^<]+)<\/span>/)?.[1];
+  return {artwork: [...artwork.values()], credit};
 }
 
 export async function compileContent(target='dist') {
@@ -46,7 +47,7 @@ export async function compileContent(target='dist') {
         const digest=createHash('sha256').update(await readFile(resolve('dist',item[field]))).digest('hex').slice(0,12);
         result[field]+=`?v=${digest}`;
       }
-      if(item.group==='explore') result.artwork=await exploreArtwork(item.entry, explorePages);
+      if(item.group==='explore') Object.assign(result, await exploreArtwork(item.entry, explorePages));
       return result;
     }));
     return p;

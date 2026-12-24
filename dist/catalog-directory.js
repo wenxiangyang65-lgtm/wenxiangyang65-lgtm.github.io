@@ -193,7 +193,14 @@ window.createPortfolioDirectory = function ({projects, filmPreview, reduced, res
         image.src = src;
         grid.append(image);
       }
-      section.append(heading, grid);
+      section.append(heading);
+      if (entry.credit) {
+        const credit = document.createElement('p');
+        credit.className = 'gallery-artwork-credit';
+        credit.textContent = '个人创作　—　' + entry.credit;
+        section.append(credit);
+      }
+      section.append(grid);
       artworks.append(section);
     }
   }

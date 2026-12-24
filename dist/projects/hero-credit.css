@@ -1,0 +1,231 @@
+/* Shared credit hierarchy. The project controls its own colour and placement. */
+.hero-credit {
+  --credit-scale: .7;
+  position: relative;
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  box-sizing: border-box;
+  max-width: 100%;
+  text-align: left;
+  font: 400 calc(var(--credit-size, 15px) * var(--credit-scale))/1.65 -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  letter-spacing: .025em;
+  text-transform: none;
+  white-space: normal;
+}
+.hero-credit .credit-label {
+  flex: none;
+  display: flex;
+  align-items: center;
+  font-size: calc(var(--label-size, 13px) * var(--credit-scale));
+  font-weight: 500;
+  letter-spacing: .12em;
+  color: var(--credit-accent);
+  white-space: nowrap;
+}
+.hero-credit .credit-label::after {
+  content: "";
+  width: 24px;
+  height: 1px;
+  background: currentColor;
+  opacity: .62;
+  margin-left: 16px;
+}
+.hero-credit .credit-copy { text-wrap: balance; }
+.hero-credit .credit-short { display: none; }
+@media (max-width: 650px) {
+  .hero-credit { gap: 10px; align-items: flex-start; --credit-size: 13px; letter-spacing: .01em; }
+  .hero-credit .credit-label { --label-size: 12px; line-height: calc(21px * var(--credit-scale)); letter-spacing: .09em; }
+  .hero-credit .credit-label::after { width: 1px; height: 14px; margin-left: 10px; opacity: .4; }
+  .hero-credit .credit-long { display: none; }
+  .hero-credit .credit-short { display: inline; }
+}
+
+/* Keep text registered to the width of the original long artboard, even in zoom mode. */
+main:has(> .credit-plate) {
+  position: relative;
+  container: artwork / inline-size;
+}
+.credit-plate {
+  position: absolute;
+  top: var(--credit-y);
+  left: var(--credit-x);
+  transform: translateY(-50%);
+  z-index: 3;
+  pointer-events: none;
+  white-space: nowrap;
+  align-items: center;
+  --credit-size: clamp(12px, 1.18cqw, 15px);
+}
+@container artwork (max-width: 890px) {
+  .credit-plate { --credit-size: clamp(10px, 2.8cqw, 13px); gap: 6px; line-height: 1.3; letter-spacing: 0; }
+  .credit-plate .credit-label { font-size: .92em; line-height: inherit; letter-spacing: 0; }
+  .credit-plate .credit-label::after { width: 9px; height: 1px; margin-left: 6px; }
+  .credit-plate .credit-long { display: none; }
+  .credit-plate .credit-short { display: inline; }
+}
+@container artwork (min-width: 891px) {
+  .credit-plate .credit-long { display: inline; }
+  .credit-plate .credit-short { display: none; }
+}
+
+/* AWE exhibitions */
+.credit-awe {
+  --credit-accent: #baff00;
+  position: absolute;
+  z-index: 25;
+  left: 8.6vw;
+  bottom: 19%;
+  width: 40vw;
+  display: block;
+  color: white;
+  --credit-size: clamp(13px, 1.15vw, 16px);
+}
+.credit-awe .credit-label { margin-bottom: 10px; }
+.credit-awe .credit-label::before { content: ""; width: 7px; height: 7px; margin-right: 10px; background: currentColor; }
+.credit-awe .credit-label::after {
+  content: "MY ROLE";
+  width: auto;
+  height: auto;
+  background: none;
+  color: #aaa;
+  font: 500 calc(10px * var(--credit-scale)) Arial, sans-serif;
+  letter-spacing: .16em;
+  opacity: 1;
+}
+@media (min-width: 621px) and (max-width: 1000px) {
+  .credit-awe { bottom: 14%; }
+  .credit-awe .credit-label { margin-bottom: 4px; }
+}
+@media (max-width: 620px) {
+  .awe-page #hero { padding-bottom: 126px; }
+  .awe-page #hero > a[href="#background"] { bottom: 10px; }
+  .credit-awe { bottom: 42px; left: 6vw; right: 6vw; width: auto; display: flex; }
+  .credit-awe .credit-label { margin: 0; }
+  .credit-awe .credit-label::before, .credit-awe .credit-label::after { display: none; }
+}
+.credit-new-world { margin: 12px 0 0 5px; color: #162f2b; --credit-size: clamp(12px, 1.15vw, 15px); }
+@media (min-width: 701px) {
+  .hero-copy:has(.credit-new-world) { top: 7%; width: 45vw; }
+  .credit-new-world { width: max-content; max-width: 52vw; }
+  .hero-copy:has(.credit-new-world) h1 img { width: clamp(218px, 22vw, 420px); }
+}
+@media (max-width: 700px) {
+  .hero-copy:has(.credit-new-world) { height: auto; padding-bottom: 14px; }
+  .credit-new-world { margin-top: 7px; }
+}
+
+/* Operations and personal projects */
+.case-header:has(+ .credit-case) { padding-bottom: 16px; margin-bottom: 0; }
+.credit-case { margin: 0 0 33px; }
+.lighting-intro + .credit-case { justify-content: center; margin: 6px auto 20px; }
+:is(.lighting-case, .top-talk) .credit-case { --credit-size: 12px; }
+:is(.lighting-case, .top-talk) .credit-label { --label-size: 11px; }
+.credit-gallery { color: #dcdcd9; --credit-size: 14px; }
+.work-head > .credit-gallery { padding-top: 18px; }
+@media (max-width: 650px) {
+  .case-header:has(+ .credit-case) { padding-bottom: 9px; }
+  .credit-case { margin-bottom: 21px; }
+  .work-meta:has(.credit-gallery) { flex-direction: column; align-items: flex-start; gap: 9px; }
+  .credit-gallery { --credit-size: 13px; }
+}
+
+/* The IP board is one original image. Show its title and body around the live credit. */
+#service-ip--brief { container-type: inline-size; }
+#service-ip--brief .service-title-art {
+  display: block;
+  width: 100%;
+  height: 18.3cqw;
+  object-fit: cover;
+  object-position: top;
+}
+#service-ip--brief .original-zoom { height: calc(100cqw * 1409 / 1920 - 18.3cqw); }
+#service-ip--brief .original-zoom img { object-fit: cover; object-position: bottom; }
+#service-ip--brief .original-zoom::before { content: ""; position: absolute; inset: 0 0 auto; height: 18.3cqw; }
+#service-ip--brief .credit-gallery { justify-content: center; background: #030303; width: 96.9%; padding: 14px 4%; margin: auto; }
+
+/* The film pages retain their own title treatments and live controls. */
+.project-facts.facts-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.project-facts.facts-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.project-facts:is(.facts-3, .facts-4) > div { grid-column: auto; }
+@media (max-width: 650px) {
+  .project-facts.facts-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .project-facts.facts-3 { column-gap: 8px; }
+}
+.credit-mr-chen {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: min(51.6vw, 826px);
+  justify-content: center;
+  color: #efe5d4;
+}
+#top .credit-churuixue {
+  border-block: 1px solid #87624047;
+  margin-top: 14px;
+  padding: 11px 0;
+  color: #38281e;
+  font-family: inherit;
+  --credit-size: 13px;
+  gap: 10px;
+}
+.credit-churuixue .credit-label { letter-spacing: .07em; --label-size: 12px; }
+.credit-churuixue .credit-label::after { width: 12px; height: 1px; margin-left: 10px; }
+#top .intro .credit-churuixue + .story, #top .intro:has(.credit-churuixue) .stills { margin-top: 14px; }
+@media (max-width: 360px) {
+  #top .credit-churuixue { margin-top: 8px; padding-block: 6px; }
+}
+.masthead .hero-credit {
+  position: absolute;
+  inset: auto 0 0;
+  justify-content: center;
+  color: #edf6fa;
+  background: linear-gradient(transparent, #051622 54%);
+  padding: 2.64vw 0 1.18vw;
+  --credit-size: clamp(12px, 1vw, 14px);
+  pointer-events: none;
+}
+.credit-a-horse {
+  position: absolute;
+  bottom: 6%;
+  left: 4%;
+  color: #fff4df;
+  --credit-size: 14px;
+  text-shadow: 0 1px 4px #300508;
+  z-index: 1;
+}
+.hero-original:has(.credit-a-horse)::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 16%;
+  pointer-events: none;
+  background: linear-gradient(transparent, #30010899);
+}
+.hero-original .hero-watch { z-index: 2; }
+.credit-spring-horse, .credit-xujie, .credit-xinxuan-campaign {
+  margin-top: 14px;
+  color: #f2eee7;
+  --credit-size: 14px;
+  gap: 12px;
+  text-shadow: 0 1px 6px #041624;
+}
+.credit-spring-horse .credit-label { --label-size: 12px; }
+.credit-xujie, .credit-xinxuan-campaign { justify-content: center; margin-inline: auto; text-shadow: 0 1px 5px #130b04; }
+.credit-xujie { color: #f6e9d4; letter-spacing: .06em; }
+.credit-xinxuan-campaign { color: white; gap: 10px; max-width: 88%; }
+@media (max-width: 760px) {
+  .credit-mr-chen, .masthead .hero-credit, .credit-a-horse {
+    position: static;
+    justify-content: center;
+    padding: 12px 5vw;
+    --credit-size: 12px;
+  }
+  .credit-mr-chen { padding: 5px 12px 13px; }
+  .masthead .hero-credit { background: #061622; }
+  .masthead:has(.hero-credit) .film-play { position: static; margin: 10px auto 0; }
+  .hero-original:has(.credit-a-horse)::after { display: none; }
+  .hero-original:has(.credit-a-horse) .hero-watch { bottom: auto; top: 53.3vw; transform: translateY(-100%); }
+  .credit-a-horse { color: #fff3de; background: #470b16; padding-bottom: 4px; }
+  .credit-xujie, .credit-spring-horse, .credit-xinxuan-campaign { --credit-size: 12px; }
+}

@@ -660,6 +660,13 @@ html.catalog-gallery-open {
 }
 .gallery-artwork-section + .gallery-artwork-section { margin-top: clamp(36px, 6vw, 84px); }
 .gallery-artwork-section h4 { margin: 0 0 12px; font-size: 13px; font-weight: 500; }
+.gallery-artwork-section h4:has(+ .gallery-artwork-credit) { margin-bottom: 3px; }
+.gallery-artwork-credit {
+  margin: 0 0 12px;
+  font: 400 10px/1.65 -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  color: #555;
+  letter-spacing: .025em;
+}
 .gallery-artwork-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
