@@ -98,7 +98,7 @@ const colors=[[87,'废土黄沙','孤独 · 隐忍 · 逆风'],[50,'幽冥冰川
 let conceptIndex=0,swordIndex=0,characterIndex=0;
 function swapImage(el,path,alt){el.style.animation='none';el.src=path;el.srcset=path.endsWith('.webp')&&!path.includes('-hd')?`${path} 1x, ${path.replace('.webp','-hd.webp')} 2x`:path;el.alt=alt;void el.offsetWidth;el.style.animation='';}
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.concept!==undefined)selectConcept(+b.dataset.concept,true);if(b.dataset.sword!==undefined){swordIndex=+b.dataset.sword;const f=swords[swordIndex];$$('[data-sword]').forEach((el,i)=>el.setAttribute('aria-pressed',i===swordIndex));swapImage($('#sword-image'),`${A}p${f[0]}.webp`,f[1]);$('#sword-image-button').setAttribute('aria-label','查看高清：'+f[1]);$('#sword-name').textContent=f[1];$('#sword-description').textContent=f[3];}if(b.dataset.character!==undefined){characterIndex=+b.dataset.character;const f=characters[characterIndex];$$('[data-character]').forEach((el,i)=>el.setAttribute('aria-pressed',i===characterIndex));swapImage($('#character-image'),`${A}p${f[0]}.webp`,f[1]);$('#character-image-button').setAttribute('aria-label','查看高清：'+f[1]);$('#character-image-button').dataset.characterView=characterIndex;$('#character-view-number').textContent=`0${characterIndex+1} / 04`;$('#character-name').textContent=f[1];$('#character-description').textContent=f[3];}if(b.dataset.motif!==undefined)showGallery(motifs,+b.dataset.motif);if(b.dataset.type!==undefined)showGallery([[94,'剑成 · 书法',null,'朱红书法，用于片名与情绪转场。'],[92,'亮剑 · 书法',null,'白色书法压题，完成最终亮剑。']],+b.dataset.type);if(b.dataset.color!==undefined)jumpToColor(+b.dataset.color);});
-$('#concept-view').onclick=()=>showGallery(conceptItems,conceptIndex);$('#sword-image-button').onclick=()=>showGallery(swords,swordIndex);$('#character-image-button').onclick=()=>showGallery(characters,characterIndex);
+$('#sword-image-button').onclick=()=>showGallery(swords,swordIndex);$('#character-image-button').onclick=()=>showGallery(characters,characterIndex);
 const countsObserver=new IntersectionObserver(entries=>{for(const e of entries){if(!e.isIntersecting)continue;countsObserver.unobserve(e.target);if(matchMedia('(prefers-reduced-motion: reduce)').matches)continue;const start=performance.now();const items=[...e.target.querySelectorAll('[data-count]')];function tick(now){const x=Math.min(1,(now-start)/1600),ease=1-Math.pow(1-x,3);items.forEach(el=>el.textContent=(+el.dataset.count*ease).toFixed(+el.dataset.decimals||0));if(x<1)requestAnimationFrame(tick)}requestAnimationFrame(tick)}},{threshold:.35});countsObserver.observe($('.results-grid'));setupReveal();setupNavigation();
 let touchStartX=0;$('.gallery-image-wrap').addEventListener('touchstart',e=>{touchStartX=e.changedTouches[0].clientX},{passive:true});$('.gallery-image-wrap').addEventListener('touchend',e=>{if($('.gallery-image-wrap').classList.contains('zoomed'))return;const dx=e.changedTouches[0].clientX-touchStartX;if(Math.abs(dx)>70)(dx<0?$('#gallery-next'):$('#gallery-prev')).click()},{passive:true});
 document.addEventListener('visibilitychange',syncActVideos);
@@ -106,13 +106,10 @@ $$('dialog').forEach(d=>d.addEventListener('close',()=>{document.body.classList.
 
 // Load only visible excerpts; retain the original still if autoplay is unavailable.
 const conceptReduced=matchMedia('(prefers-reduced-motion: reduce)'),conceptVideos=$$('.concept-video'),conceptVisible=new Set();
-let conceptMotion=!conceptReduced.matches;
 function pauseConceptVideos(){conceptVideos.forEach(v=>v.pause());}
 function syncConceptVideos(){
- $('#concept-motion-toggle').textContent=conceptMotion?'暂停片段':'播放片段';
- $('#concept-motion-toggle').setAttribute('aria-pressed',String(conceptMotion));
  conceptVideos.forEach(v=>{
-  if(!conceptMotion||document.hidden||document.querySelector('dialog[open]')||!conceptVisible.has(v)){v.pause();return;}
+  if(conceptReduced.matches||document.hidden||document.querySelector('dialog[open]')||!conceptVisible.has(v)){v.pause();return;}
   if(!v.getAttribute('src')){v.src=v.dataset.src+'?v=87739b36fce6';v.load();}
   v.muted=true;v.defaultMuted=true;v.play().catch(()=>{});
  });
@@ -122,9 +119,8 @@ if('IntersectionObserver' in window){
  const observer=new IntersectionObserver(entries=>{entries.forEach(e=>e.isIntersecting?conceptVisible.add(e.target):conceptVisible.delete(e.target));syncConceptVideos();},{threshold:.15});
  conceptVideos.forEach(v=>observer.observe(v));
 }else{conceptVideos.forEach(v=>conceptVisible.add(v));syncConceptVideos();}
-$('#concept-motion-toggle').addEventListener('click',()=>{conceptMotion=!conceptMotion;syncConceptVideos();});
 document.addEventListener('visibilitychange',syncConceptVideos);
-conceptReduced.addEventListener('change',()=>{conceptMotion=!conceptReduced.matches;syncConceptVideos();});
+conceptReduced.addEventListener('change',syncConceptVideos);
 $$('dialog').forEach(d=>d.addEventListener('close',syncConceptVideos));
 syncConceptVideos();
 

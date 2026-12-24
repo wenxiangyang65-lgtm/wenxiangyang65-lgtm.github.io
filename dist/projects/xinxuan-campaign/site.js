@@ -358,8 +358,8 @@ const lists=[
   ['food','食品零食','原有三列网格，金边与红色标签重复出现。','新版保留三列，改为浅底商品卡。源图的英文副标题仍沿用美妆个护文案。'],
   ['entry','直播入口','结尾提示到直播间查看商品。','新版补了搜索账号和关注主播两步实机指引。']
 ];
-function listLongView(key,title,note){
-  return '<figure><figcaption><strong>'+words(title)+'</strong><small>'+words(note)+'</small></figcaption>'+
+function listLongView(key,title){
+  return '<figure><figcaption><strong>'+words(title)+'</strong></figcaption>'+
     '<div class="list-long-window" tabindex="0" role="region" aria-label="'+words(title)+'">'+
     '<img src="'+src(key)+'" alt="'+words(title)+'" loading="lazy" decoding="async"></div></figure>';
 }
@@ -370,8 +370,8 @@ $('list-panel').innerHTML='<div class="list-comparison" aria-label="商品清单
     '<p><strong>问题</strong> '+words(oldNote)+'</p></div>'+
     '<div class="list-version is-revised">'+art([key+'-new',title+' · 改后','','','改后'])+
     '<p><strong>改法</strong> '+words(newNote)+'</p></div></section>').join('')+'</div>';
-$('list-full').innerHTML=listLongView('campaign-list-original','改前完整原图','活动首屏到直播入口')+
-  listLongView('campaign-list-revised','改后完整长图','五个存档模块按页面顺序汇总');
+$('list-full').innerHTML=listLongView('campaign-list-original','改前完整原图')+
+  listLongView('campaign-list-revised','改后完整长图');
 const screenGroups=[
   {key:'special',title:'主题专场',picks:['screen-clothing-event','screen-themed-moon','screen-themed-supermarket','screen-themed-store']},
   {key:'storefronts',title:'品牌场景店铺',scrollable:true}

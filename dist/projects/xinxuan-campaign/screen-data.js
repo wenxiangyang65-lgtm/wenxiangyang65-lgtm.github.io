@@ -366,25 +366,21 @@ const screenWork = {
     {
       "key": "screen-xiaodu-triple-gapped",
       "title": "小度",
-      "note": "同类商品屏参考。",
       "kind": "横向分屏效果图"
     },
     {
       "key": "screen-youl-triple-gapped",
       "title": "优理氏",
-      "note": "同类商品屏参考。",
       "kind": "横向分屏效果图"
     },
     {
       "key": "screen-rice-triple-gapped",
       "title": "大米",
-      "note": "同类商品屏参考。",
       "kind": "横向分屏效果图"
     },
     {
       "key": "screen-ear-triple-gapped",
       "title": "欧莱雅",
-      "note": "横向展示同类商品屏的原始分屏。",
       "kind": "横向分屏效果图"
     }
   ],
